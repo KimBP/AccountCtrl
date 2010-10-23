@@ -11,6 +11,7 @@
 
 #include "includes.h"
 #include "MainComponent.h"
+#include "DataBase.h"
 
 //==============================================================================
 /** 
@@ -18,12 +19,12 @@
     show a component from the MainComponent.cpp file (you can open this file using
     the Jucer to edit it).
 */
-class HelloWorldWindow  : public DocumentWindow
+class AccountCtrlMainWindow  : public DocumentWindow
 {
 public:
     //==============================================================================
-    HelloWorldWindow() 
-        : DocumentWindow (T("JUCE Hello World!"),
+	AccountCtrlMainWindow(DataBase& db)
+        : DocumentWindow (T("Account Control"),
                           Colours::lightgrey, 
                           DocumentWindow::allButtons,
                           true)
@@ -31,7 +32,7 @@ public:
         // Create an instance of our main content component, and add it 
         // to our window.
 
-        MainComponent* const contentComponent = new MainComponent();
+        MainComponent* const contentComponent = new MainComponent(db);
 
         setContentComponent (contentComponent, true, true);
 
@@ -40,7 +41,7 @@ public:
         setVisible (true);
     }
 
-    ~HelloWorldWindow()
+    ~AccountCtrlMainWindow()
     {
         // (the content component will be deleted automatically, so no need to do it here)
     }
@@ -59,7 +60,7 @@ public:
 /** This is the application object that is started up when Juce starts. It handles
     the initialisation and shutdown of the whole application.
 */
-class JUCEHelloWorldApplication : public JUCEApplication
+class AccountCtrlApplication : public JUCEApplication
 {
     /* Important! NEVER embed objects directly inside your JUCEApplication class! Use
        ONLY pointers to objects, which you should create during the initialise() method
@@ -69,18 +70,19 @@ class JUCEHelloWorldApplication : public JUCEApplication
        This is because the application object gets created before Juce has been properly
        initialised, so any embedded objects would also get constructed too soon.
    */
-    HelloWorldWindow* helloWorldWindow;
+	AccountCtrlMainWindow* accountCtrlMainWindow;
+	DataBase * db;
 
 public:
     //==============================================================================
-    JUCEHelloWorldApplication()
-        : helloWorldWindow (0)
+    AccountCtrlApplication()
+        : accountCtrlMainWindow (0)
     {
         // NEVER do anything in here that could involve any Juce function being called
         // - leave all your startup tasks until the initialise() method.
     }
 
-    ~JUCEHelloWorldApplication()
+    ~AccountCtrlApplication()
     {
         // Your shutdown() method should already have done all the things necessary to
         // clean up this app object, so you should never need to put anything in
@@ -92,8 +94,16 @@ public:
     //==============================================================================
     void initialise (const String& commandLine)
     {
+    	// Fetch data or initialize empty database
+    	db = new DataBase;
+
+    	if (!db->load())
+    	{
+    		// Something failed
+    	}
+
         // just create the main window...
-        helloWorldWindow = new HelloWorldWindow();
+    	accountCtrlMainWindow = new AccountCtrlMainWindow(*db);
 
         /*  ..and now return, which will fall into to the main event
             dispatch loop, and this will run until something calls
@@ -108,19 +118,22 @@ public:
     {
         // clear up..
 
-        if (helloWorldWindow != 0)
-            delete helloWorldWindow;
+        if (accountCtrlMainWindow != 0)
+            delete accountCtrlMainWindow;
+
+        if (db != 0)
+        	delete db;
     }
 
     //==============================================================================
     const String getApplicationName()
     {
-        return T("Hello World for JUCE");
+        return T("Account Control");
     }
 
     const String getApplicationVersion()
     {
-        return T("1.0");
+        return T("0.01");
     }
 
     bool moreThanOneInstanceAllowed()
@@ -136,4 +149,4 @@ public:
 
 //==============================================================================
 // This macro creates the application's main() function..
-START_JUCE_APPLICATION (JUCEHelloWorldApplication)
+START_JUCE_APPLICATION (AccountCtrlApplication)

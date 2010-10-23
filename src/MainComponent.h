@@ -3,13 +3,13 @@
 
   This is an automatically generated file created by the Jucer!
 
-  Creation date:  14 Apr 2008 11:28:13 am
+  Creation date:  23 Oct 2010 1:37:40 pm
 
   Be careful when adding custom code to these files, as only the code within
   the "//[xyz]" and "//[/xyz]" sections will be retained when the file is loaded
   and re-saved.
 
-  Jucer version: 1.11
+  Jucer version: 1.12
 
   ------------------------------------------------------------------------------
 
@@ -19,11 +19,14 @@
   ==============================================================================
 */
 
-#ifndef __JUCER_HEADER_MAINCOMPONENT_MAINCOMPONENT_D0F6CD31__
-#define __JUCER_HEADER_MAINCOMPONENT_MAINCOMPONENT_D0F6CD31__
+#ifndef __JUCER_HEADER_MAINCOMPONENT_MAINCOMPONENT_6AA12A02__
+#define __JUCER_HEADER_MAINCOMPONENT_MAINCOMPONENT_6AA12A02__
 
 //[Headers]     -- You can add your own extra header files here --
 #include "includes.h"
+#include "DataBase.h"
+#include "AccountView.h"
+
 //[/Headers]
 
 
@@ -37,11 +40,12 @@
                                                                     //[/Comments]
 */
 class MainComponent  : public Component,
-                       public ButtonListener
+                       public ButtonListener,
+                       public ComboBoxListener
 {
 public:
     //==============================================================================
-    MainComponent ();
+    MainComponent (DataBase& db);
     ~MainComponent();
 
     //==============================================================================
@@ -51,6 +55,7 @@ public:
     void paint (Graphics& g);
     void resized();
     void buttonClicked (Button* buttonThatWasClicked);
+    void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
 
 
     //==============================================================================
@@ -58,12 +63,17 @@ public:
 
 private:
     //[UserVariables]   -- You can add your own custom variables in this section.
+    DataBase& db;
     //[/UserVariables]
 
     //==============================================================================
-    Label* helloWorldLabel;
     TextButton* quitButton;
-    Path internalPath1;
+    TextButton* addButtonMbr;
+    TextButton* backupButtonMbr;
+    ComboBox* comboAccountMbr;
+    GroupComponent* groupAccountsMbr;
+    GroupComponent* groupVirtAccountsMbr;
+    AccountView* accountViewMbr;
 
     //==============================================================================
     // (prevent copy constructor and operator= being generated..)
@@ -72,4 +82,4 @@ private:
 };
 
 
-#endif   // __JUCER_HEADER_MAINCOMPONENT_MAINCOMPONENT_D0F6CD31__
+#endif   // __JUCER_HEADER_MAINCOMPONENT_MAINCOMPONENT_6AA12A02__

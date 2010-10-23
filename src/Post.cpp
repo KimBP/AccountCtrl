@@ -1,0 +1,37 @@
+/*
+ * Post.cpp
+ *
+ *  Created on: 23/10/2010
+ *      Author: kbp
+ */
+
+#include "Post.h"
+
+Post::~Post() {
+	// TODO Auto-generated destructor stub
+}
+
+Post::Post(float val, String desc, String user)
+: checked(false) {
+	description = desc;
+	this->user = user;
+	value = val;
+}
+
+void Post::check(){
+	checked=true;
+};
+bool Post::isChecked(){
+	return checked;
+};
+float Post::getValue(){
+	return value;
+};
+
+String Post::getDesc(){
+	return description;
+}
+
+String Post::getUser() {
+	return user;
+}
