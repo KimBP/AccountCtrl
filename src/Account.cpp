@@ -7,7 +7,7 @@
 
 #include "Account.h"
 
-Account::Account(String name, float startVal)
+Account::Account(String name, double startVal)
 : name(name), startVal(startVal), startValUnchecked(0), endVal(0){
 	// TODO Auto-generated constructor stub
 
@@ -20,13 +20,13 @@ Account::~Account() {
 void Account::addPost(Post *post) {
 	postArr.add(post);
 }
-float Account::endValGet() {
+double Account::endValGet() {
 	return endVal;
 }
-float Account::startValGet() {
+double Account::startValGet() {
 	return startVal;
 }
-float Account::startValUncheckedGet() {
+double Account::startValUncheckedGet() {
 	return startValUnchecked;
 }
 

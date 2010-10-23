@@ -16,16 +16,16 @@ class Post {
 private:
 	String description; // Textual description of transaction
 	String user;		// User doing the transaction
-	float  value;		// Amount of money add/removed
+	double  value;		// Amount of money add/removed
 	bool   checked;		// Post is checked/verifyed
 
 public:
-	Post(float val, String desc, String user=T(""));
+	Post(double val, String desc, String user=T(""));
 	virtual ~Post();
 
 	void check();
 	bool isChecked();
-	float getValue();
+	double getValue();
 	String getDesc();
 	String getUser();
 

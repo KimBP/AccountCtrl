@@ -74,7 +74,7 @@ MainComponent::MainComponent (DataBase& db)
     addAndMakeVisible (groupVirtAccountsMbr = new GroupComponent (T("groupVirtAccounts"),
                                                                   T("Virtual Accounts")));
 
-    addAndMakeVisible (accountViewMbr = new AccountView (db.virtAccountGet(0)));
+    accountViewMbr = new AccountView (this, db.virtAccountGet(0));
 
     DBG(accountViewMbr->isVisible()?"accountView is visible":"accountView not visible");
     //[UserPreSize]
@@ -123,7 +123,7 @@ void MainComponent::resized()
     groupAccountsMbr->setBounds (16, 16, 256, 175);
     comboAccountMbr->setBounds (280, 24, 150, 24);
     groupVirtAccountsMbr->setBounds (16, 200, 248, 150);
-    accountViewMbr->setBounds(400, 200, 200,200);
+    accountViewMbr->setBounds(300, 100, 400,400);
     quitButton->setBounds (getWidth() - 88, getHeight() - 36, 86, 32);
     //[UserResized] Add your own custom resize handling here..
     //[/UserResized]

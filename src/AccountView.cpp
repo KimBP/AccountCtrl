@@ -7,21 +7,22 @@
 
 #include "AccountView.h"
 
-AccountView::AccountView(Account *account)
+AccountView::AccountView(Component *owner, Account *account)
 : account(account)
 {
+	setName(T("AccountView"));
+
 	DBG("Create AccountView");
 	// TODO Auto-generated constructor stub
-	addAndMakeVisible(table = new TableListBox(account->nameGet(), this));
+	owner->addAndMakeVisible(table = new TableListBox(account->nameGet(), this));
 
 	table->setColour(ListBox::outlineColourId, Colours::grey);
 	table->setOutlineThickness(1);
 
-	table->getHeader()->addColumn(T("Desc"), 1, 100, 25,TableHeaderComponent::defaultFlags);
-	table->getHeader()->addColumn(T("User"), 2, 100, 25,TableHeaderComponent::defaultFlags);
-	//table->getHeader()->addColumn(T("Value"), 3, 200, 100,-1);
-	//table->getHeader()->addColumn(T("Balance"), 4, 200, 100,-1);
-    table->getHeader()->setColumnVisible(1,true);
+	table->getHeader()->addColumn(T("Desc"), 1, 200, 100,-1);
+	table->getHeader()->addColumn(T("User"), 2, 50, 25,-1);
+	table->getHeader()->addColumn(T("Value"), 3, 100, 50,-1);
+	table->getHeader()->addColumn(T("Balance"), 4, 100, 50,-1);
 }
 
 AccountView::~AccountView() {
@@ -31,21 +32,16 @@ AccountView::~AccountView() {
 }
 
 void AccountView::paint(Graphics &g){
-	DBG("AccountView::paint");
 	repaint();
 }
 
 void AccountView::resized(){
-	DBG("AccountView::resized");
-	table->setBounds(400,200,300,200);
+	table->setBounds(300,100,400,400);
 }
 
 
 int AccountView::getNumRows() {
-//	return 10;
-	DBG("AccountView::getNumRows");
-	return account->size();
-
+	return account->size()+2;
 }
 
 void AccountView::paintRowBackground (	Graphics& g,
@@ -54,7 +50,6 @@ void AccountView::paintRowBackground (	Graphics& g,
 										int height,
 										bool rowIsSelected)
 {
-	DBG("PAintRowBackground");
     if (rowIsSelected)
            g.fillAll (Colours::lightblue);
 }
@@ -66,28 +61,34 @@ void AccountView::paintCell (	Graphics &g,
 								int height,
 								bool rowIsSelected)
 {
-	DBG("paintCell");
+    String text=T("");
 	g.setColour (Colours::black);
 
-	/*
-	if (rowNumber == 1)
+	if (rowNumber == 0)
 	{
+		if (columnId == 1)
+		{
+			text=T("Primo Balance");
+		}
 		if (columnId == 4)
 		{
-			g.drawText(String(account->startValUncheckedGet(),2),2,0,width-4, height, Justification::centredLeft, true);
+			text=String(account->startValUncheckedGet(),2);
 		}
 	}
 	else if (rowNumber == getNumRows()-1)
 	{
+		if (columnId == 1)
+		{
+			text=T("Balance");
+		}
 		if (columnId = 4)
 		{
-			g.drawText(String(account->startValUncheckedGet(),2),2,0,width-4, height, Justification::centredLeft, true);
+			text=String(account->startValUncheckedGet(),2);
 		}
 	}
 	else
 	{
 		Post *post = account->postGet(rowNumber-1);
-		String text = String(columnId);
 		switch (columnId)
 		{
 		case 1:
@@ -105,11 +106,8 @@ void AccountView::paintCell (	Graphics &g,
 		default:
 			text= T("error");
 		}
-		g.drawText(text,2,0,width-4, height, Justification::centredLeft, true);
-
 	}
-	*/
-	g.drawText(T("SSS"),2,0,width-4, height, Justification::centredLeft, true);
+	g.drawText(text,2,0,width-4, height, Justification::centredLeft, true);
 	g.fillRect (width-1,0,1,height);
 	g.setColour(Colours::black.withAlpha(0.2f));
 

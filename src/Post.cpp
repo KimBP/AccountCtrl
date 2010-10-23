@@ -11,7 +11,7 @@ Post::~Post() {
 	// TODO Auto-generated destructor stub
 }
 
-Post::Post(float val, String desc, String user)
+Post::Post(double val, String desc, String user)
 : checked(false) {
 	description = desc;
 	this->user = user;
@@ -24,7 +24,7 @@ void Post::check(){
 bool Post::isChecked(){
 	return checked;
 };
-float Post::getValue(){
+double Post::getValue(){
 	return value;
 };
 

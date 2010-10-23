@@ -19,7 +19,7 @@ private:
 	TableListBox *table;
 
 public:
-	AccountView(Account *account);
+	AccountView(Component *owner, Account *account);
 	virtual ~AccountView();
 
 	// OVerloades
