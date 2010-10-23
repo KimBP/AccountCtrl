@@ -1,8 +1,10 @@
 /*
   ==============================================================================
 
-   Demonstration "Hello World" application in JUCE
-   Copyright 2008 by Julian Storer.
+   Account Control - an attempt from KBP to replace
+   a spreadsheet
+
+   Copyright 2010 by Kim Bøndergaard.
 
   ==============================================================================
 */

@@ -9,4 +9,4 @@
 */
 
 #include "juce_AppConfig.h"
-#include "../../../juce/juce_amalgamated.cpp"
+#include "../../juce/juce_amalgamated.cpp"

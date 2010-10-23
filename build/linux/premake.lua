@@ -1,12 +1,12 @@
 
-project.name = "JuceExample"
+project.name = "AccountCtrl"
 project.bindir = "build"
 project.libdir = "build"
 
 project.configs = { "Debug", "Release" }
 
 package = newpackage()
-package.name = "JuceExample"
+package.name = "AccountCtrl"
 package.kind = "winexe"
 package.language = "c++"
 
@@ -19,7 +19,7 @@ package.config["Debug"].buildoptions = { "-D_DEBUG -ggdb" }
 
 package.config["Release"].defines   = { "LINUX=1", "NDEBUG=1" };
 
-package.target = "juceexample"
+package.target = "AccountCtrl"
 
 package.includepaths = { 
     "/usr/include",
