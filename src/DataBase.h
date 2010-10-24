@@ -14,6 +14,11 @@
 
 
 class DataBase {
+public:
+	typedef enum {
+		RealAccount,
+		VirtualAccount
+	} AccountType ;
 private:
 	OwnedArray<Account> realAccounts;
 	OwnedArray<Account> virtAccounts;
@@ -22,16 +27,13 @@ public:
 	DataBase();
 	virtual ~DataBase();
 
-	int realCntGet();
-	int virtCntGet();
+	int size(AccountType accType);
 
-	bool realAccountCreate(String accountName, float startVal=0);
-	bool virtAccountCreate(String accountName, float startVal=0);
+	bool accountCreate(AccountType accType, String accountName, float startVal=0);
 
 	bool load();
 
-	Account* realAccountGet(int index);
-	Account* virtAccountGet(int index);
+	Account* accountGet(AccountType accType, int index);
 };
 
 #endif /* DATABASE_H_ */

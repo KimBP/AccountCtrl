@@ -14,36 +14,41 @@ DataBase::DataBase()
 DataBase::~DataBase() {
 }
 
-int DataBase::realCntGet()
+int DataBase::size(AccountType accType)
 {
-	return realAccounts.size();
-}
-int DataBase::virtCntGet()
-{
-	return virtAccounts.size();
+	if (RealAccount == accType)
+	{
+		return realAccounts.size();
+	}
+	else
+	{
+		return virtAccounts.size();
+	}
 }
 
-bool DataBase::realAccountCreate(String accountName, float startVal)
+bool DataBase::accountCreate(AccountType accType,String accountName, float startVal)
 {
-    realAccounts.add(new Account(accountName, startVal));
-	return true;
+	if (RealAccount == accType)
+	{
+		realAccounts.add(new Account(accountName, startVal));
+		return true;
+	}
+	else
+	{
+		virtAccounts.add(new Account(accountName, startVal));
+		return true;
+	}
 };
 
-bool DataBase::virtAccountCreate(String accountName, float startVal)
-{
-	virtAccounts.add(new Account(accountName, startVal));
-	return true;
-}
 
 bool DataBase::load()
 {
-	DBG(T("Loading database"));
-	realAccountCreate("Bank",12354);
-	realAccountCreate("Mastercard",-8000);
-	realAccountCreate("Jet");
+	accountCreate(RealAccount,"Bank",12354);
+	accountCreate(RealAccount,"Mastercard",-8000);
+	accountCreate(RealAccount,"Jet");
 
-	virtAccountCreate("Forbrug");
-	virtAccountCreate("Budget");
+	accountCreate(VirtualAccount,"Forbrug");
+	accountCreate(VirtualAccount,"Budget");
 
 	// Setup some fake postings
 	realAccounts[0]->addPost(new Post(23456.78,T("Løn"),T("KBP")));
@@ -68,19 +73,22 @@ bool DataBase::load()
 	return true;
 }
 
-Account* DataBase::realAccountGet(int index)
+Account* DataBase::accountGet(AccountType accType,int index)
 {
-	if (index < realAccounts.size())
+	if (RealAccount == accType)
 	{
-		return realAccounts[index];
+		if (index < realAccounts.size())
+		{
+			return realAccounts[index];
+		}
+		return NULL;
 	}
-	return NULL;
-}
-Account* DataBase::virtAccountGet(int index)
-{
-	if (index < virtAccounts.size())
+	else
 	{
-		return virtAccounts[index];
+		if (index < virtAccounts.size())
+		{
+			return virtAccounts[index];
+		}
+		return NULL;
 	}
-	return NULL;
 }

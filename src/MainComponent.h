@@ -26,6 +26,7 @@
 #include "includes.h"
 #include "DataBase.h"
 #include "AccountView.h"
+#include "AccountOverview.h"
 
 //[/Headers]
 
@@ -71,9 +72,10 @@ private:
     TextButton* addButtonMbr;
     TextButton* backupButtonMbr;
     ComboBox* comboAccountMbr;
-    GroupComponent* groupAccountsMbr;
+    //GroupComponent* groupAccountsMbr;
     GroupComponent* groupVirtAccountsMbr;
     AccountView* accountViewMbr;
+    AccountOverview* accountOverviewMbr;
 
     //==============================================================================
     // (prevent copy constructor and operator= being generated..)
