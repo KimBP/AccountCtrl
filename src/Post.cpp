@@ -11,8 +11,8 @@ Post::~Post() {
 	// TODO Auto-generated destructor stub
 }
 
-Post::Post(double val, String desc, String user)
-: checked(false) {
+Post::Post(double val, String desc, String user, bool checked)
+: checked(checked) {
 	description = desc;
 	this->user = user;
 	value = val;

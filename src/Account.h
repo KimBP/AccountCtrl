@@ -15,10 +15,9 @@ class Account {
 private:
 	String name;                // Name of account
 	OwnedArray<Post> postArr;   // Array containing all posts for this account
-	double startVal;				// The value at the account without any accounts
-	double startValUnchecked;	// The value at the account after
-								// having added checked accounts
-	double endVal;				// The value when all account are
+	double startVal;			// The value at the account without any accounts
+	double endVal;				// The value when all account values are added to startVal
+
 public:
 	Account(String name, double startVal=0);
 	virtual ~Account();
@@ -26,10 +25,11 @@ public:
 	void addPost(Post *post);
 	double endValGet();
 	double startValGet();
-	double startValUncheckedGet();
 
 	String nameGet();
-	int size();
+	int size();           		// Returns total number of posts
+
+    void checkPost(Post *post); // Checks specified post
 
     Post *postGet(int index);
 };

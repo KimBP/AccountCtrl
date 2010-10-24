@@ -15,15 +15,8 @@
 
 class DataBase {
 private:
-    const static int realAbsMax=10;
-    const static int virtAbsMax=10;
-
-private:
-	Account *realAccounts[realAbsMax];
-	Account *virtAccounts[virtAbsMax];
-
-	int realCnt;
-	int virtCnt;
+	OwnedArray<Account> realAccounts;
+	OwnedArray<Account> virtAccounts;
 
 public:
 	DataBase();

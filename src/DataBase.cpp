@@ -7,55 +7,37 @@
 
 #include "DataBase.h"
 
-DataBase::DataBase() : realCnt(0), virtCnt(0)
+DataBase::DataBase()
 {
-	// TODO Auto-generated constructor stub
-
 }
 
 DataBase::~DataBase() {
-	// TODO Auto-generated destructor stub
-	while (realCnt)
-	{
-		delete realAccounts[--realCnt];
-	}
-	while (virtCnt)
-	{
-		delete virtAccounts[--virtCnt];
-	}
 }
 
 int DataBase::realCntGet()
 {
-	return realCnt;
+	return realAccounts.size();
 }
 int DataBase::virtCntGet()
 {
-	return virtCnt;
+	return virtAccounts.size();
 }
 
 bool DataBase::realAccountCreate(String accountName, float startVal)
 {
-	if (realCnt < realAbsMax)
-	{
-		realAccounts[realCnt++]=new Account(accountName, startVal);
-		return true;
-	}
-	return false;
+    realAccounts.add(new Account(accountName, startVal));
+	return true;
 };
 
 bool DataBase::virtAccountCreate(String accountName, float startVal)
 {
-	if (virtCnt < virtAbsMax)
-	{
-		virtAccounts[virtCnt++]=new Account(accountName, startVal);
-		return true;
-	}
-	return false;
+	virtAccounts.add(new Account(accountName, startVal));
+	return true;
 }
 
 bool DataBase::load()
 {
+	DBG(T("Loading database"));
 	realAccountCreate("Bank",12354);
 	realAccountCreate("Mastercard",-8000);
 	realAccountCreate("Jet");
@@ -66,12 +48,15 @@ bool DataBase::load()
 	// Setup some fake postings
 	realAccounts[0]->addPost(new Post(23456.78,T("Løn"),T("KBP")));
 	realAccounts[0]->addPost(new Post(17654.32,T("Løn"),T("LLJ")));
+	realAccounts[0]->addPost(new Post(-100,T("Kvickly"),T("LLJ"),true));
 	realAccounts[0]->addPost(new Post(-3456.55,T("Mastercard")));
+	realAccounts[0]->addPost(new Post(-100,T("Telmore"),T("KBP"),true));
 
 	realAccounts[1]->addPost(new Post(-123.45,T("DSB"),T("KBP")));
 	realAccounts[1]->addPost(new Post(3456.55,T("Indbetalt")));
 
 	realAccounts[1]->addPost(new Post(-455.67,T("Oddervej"),T("KBP")));
+	realAccounts[1]->addPost(new Post(-512.13,T("Oddervej"),T("KBP"),true));
 
 	virtAccounts[0]->addPost(new Post(-413.43,T("Mad"),T("KBP")));
 	virtAccounts[0]->addPost(new Post(-814.99,T("Mad"),T("LLJ")));
@@ -85,7 +70,7 @@ bool DataBase::load()
 
 Account* DataBase::realAccountGet(int index)
 {
-	if (index < realCnt)
+	if (index < realAccounts.size())
 	{
 		return realAccounts[index];
 	}
@@ -93,7 +78,7 @@ Account* DataBase::realAccountGet(int index)
 }
 Account* DataBase::virtAccountGet(int index)
 {
-	if (index < virtCnt)
+	if (index < virtAccounts.size())
 	{
 		return virtAccounts[index];
 	}

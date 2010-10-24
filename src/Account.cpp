@@ -8,26 +8,30 @@
 #include "Account.h"
 
 Account::Account(String name, double startVal)
-: name(name), startVal(startVal), startValUnchecked(0), endVal(0){
-	// TODO Auto-generated constructor stub
-
+: name(name)
+  , startVal(startVal)
+  , endVal(0)
+{
 }
 
 Account::~Account() {
-	// TODO Auto-generated destructor stub
 }
 
 void Account::addPost(Post *post) {
 	postArr.add(post);
+	endVal += post->getValue();
 }
+
+
+void Account::checkPost(Post *post) {
+	post->check();
+}
+
 double Account::endValGet() {
 	return endVal;
 }
 double Account::startValGet() {
 	return startVal;
-}
-double Account::startValUncheckedGet() {
-	return startValUnchecked;
 }
 
 String Account::nameGet() {

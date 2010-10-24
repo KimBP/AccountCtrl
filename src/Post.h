@@ -20,7 +20,7 @@ private:
 	bool   checked;		// Post is checked/verifyed
 
 public:
-	Post(double val, String desc, String user=T(""));
+	Post(double val, String desc, String user=T(""),bool checked=false);
 	virtual ~Post();
 
 	void check();

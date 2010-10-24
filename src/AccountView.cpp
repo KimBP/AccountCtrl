@@ -7,12 +7,17 @@
 
 #include "AccountView.h"
 
-AccountView::AccountView(Component *owner, Account *account)
+AccountView::AccountView(Component *owner, Account *account, int xMin,int yMin, int xBorder, int yBorder)
 : account(account)
+  , startVal(account->startValGet())
+  , owner(owner)
+  , xMin(xMin)
+  , yMin(yMin)
+  , xBorder(xBorder)
+  , yBorder(yBorder)
 {
-	setName(T("AccountView"));
+	setName(T("AccountView")+account->nameGet());
 
-	DBG("Create AccountView");
 	// TODO Auto-generated constructor stub
 	owner->addAndMakeVisible(table = new TableListBox(account->nameGet(), this));
 
@@ -23,12 +28,30 @@ AccountView::AccountView(Component *owner, Account *account)
 	table->getHeader()->addColumn(T("User"), 2, 50, 25,-1);
 	table->getHeader()->addColumn(T("Value"), 3, 100, 50,-1);
 	table->getHeader()->addColumn(T("Balance"), 4, 100, 50,-1);
+
+	for(int i=0; i< account->size(); i++)
+	{
+		Post* post = account->postGet(i);
+		if(post->isChecked())
+		{
+			startVal += post->getValue();
+		}
+		else
+		{
+			postViewArr.add(new PostView(post));
+		}
+	}
+	double curBalance = startVal;
+	for(int i=0; i < postViewArr.size();i++)
+	{
+		curBalance = postViewArr[i]->balanceSet(curBalance);
+	}
 }
 
 AccountView::~AccountView() {
-	// TODO Auto-generated destructor stub
+	owner->removeChildComponent(table);
 	deleteAllChildren();
-
+	delete table;
 }
 
 void AccountView::paint(Graphics &g){
@@ -36,12 +59,15 @@ void AccountView::paint(Graphics &g){
 }
 
 void AccountView::resized(){
-	table->setBounds(300,100,400,400);
+	int xlen = owner->getWidth() - xMin - xBorder;
+	int ylen = owner->getHeight() - yMin - yBorder;
+
+	table->setBounds(xMin,yMin,xlen,ylen);
 }
 
 
 int AccountView::getNumRows() {
-	return account->size()+2;
+	return postViewArr.size() + 1;
 }
 
 void AccountView::paintRowBackground (	Graphics& g,
@@ -72,36 +98,25 @@ void AccountView::paintCell (	Graphics &g,
 		}
 		if (columnId == 4)
 		{
-			text=String(account->startValUncheckedGet(),2);
-		}
-	}
-	else if (rowNumber == getNumRows()-1)
-	{
-		if (columnId == 1)
-		{
-			text=T("Balance");
-		}
-		if (columnId = 4)
-		{
-			text=String(account->startValUncheckedGet(),2);
+			text=String(startVal,2);
 		}
 	}
 	else
 	{
-		Post *post = account->postGet(rowNumber-1);
+		PostView *postView = postViewArr[rowNumber-1];
 		switch (columnId)
 		{
 		case 1:
-			text = post->getDesc();
+			text = postView->post->getDesc();
 			break;
 		case 2:
-			text = post->getUser();
+			text = postView->post->getUser();
 			break;
 		case 3:
-			text = String(post->getValue());
+			text = String(postView->post->getValue(),2);
 			break;
 		case 4:
-			text= T("to come");
+			text= String(postView->balance,2);
 			break;
 		default:
 			text= T("error");
@@ -110,7 +125,5 @@ void AccountView::paintCell (	Graphics &g,
 	g.drawText(text,2,0,width-4, height, Justification::centredLeft, true);
 	g.fillRect (width-1,0,1,height);
 	g.setColour(Colours::black.withAlpha(0.2f));
-
-
 }
 
