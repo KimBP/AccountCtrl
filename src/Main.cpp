@@ -39,6 +39,9 @@ public:
         centreWithSize (getWidth(), getHeight());
 
         setVisible (true);
+        setResizable(true, true);
+        setConstrainer(contentComponent->getConstrains());
+        setUsingNativeTitleBar(true);
     }
 
     ~AccountCtrlMainWindow()

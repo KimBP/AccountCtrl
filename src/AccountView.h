@@ -40,17 +40,11 @@ private:
 	OwnedArray<PostView> postViewArr;
 	double startVal;
 
-	Component* owner;
-	int xMin;	// Upper left corner
-	int yMin;	// Upper left corner
-	int xBorder;	// Distance to stay from right edge
-	int yBorder;	// Distance to stay from lower edge
-
 public:
-	AccountView(Component *owner, Account *account, int xMin,int yMin, int xBorder, int yBorder);
+	AccountView(Account *account);
 	virtual ~AccountView();
 
-	// OVerloades
+	// Overloads
 	int getNumRows();
 	void paintRowBackground (Graphics& g, int rowNumber, int width, int height, bool rowIsSelected);
 	void paintCell (Graphics &g, int rowNumber, int columnId, int width, int height, bool rowIsSelected);

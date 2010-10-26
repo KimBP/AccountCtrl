@@ -11,27 +11,38 @@
 #include "includes.h"
 #include "DataBase.h"
 
-class AccountOverview :  public ListBox, public ListBoxModel
+class AccountOverview :  public Component, public TableListBoxModel
 {
 private:
-	Component *owner;
 	DataBase *db;
 	DataBase::AccountType accType;
-	int xMin;
-	int yMin;
-	int xLen;
-	int yLen;
+	TableListBox *table;
+	GroupComponent *groupComponent;
+	double balance;
+	Label *balanceLabel;
 
 public:
-	AccountOverview(Component *owner, DataBase* db, DataBase::AccountType accType, int xMin, int yMin, int xLen, int yLen );
+	AccountOverview(DataBase* db, DataBase::AccountType accType);
 
 	virtual ~AccountOverview();
 
 	int getNumRows();
+	void resized();
 
-	void paintListBoxItem(int rowNumber, Graphics& g, int width, int height, bool rowIsSelected);
+	void paintRowBackground (	Graphics& g,
+								int rowNumber,
+								int width,
+								int height,
+								bool rowIsSelected)
+	{/* empty */};
+
+	void paintCell(Graphics& g, int rowNumber, int columnId,
+			int width,	int height,	bool isRowSelected);
 
 	void paint ( Graphics& g);
+
+private:
+	double calcBalance();
 };
 
 #endif /* ACCOUNTOVERVIEW_H_ */

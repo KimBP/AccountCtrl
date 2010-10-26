@@ -10,7 +10,7 @@
 Account::Account(String name, double startVal)
 : name(name)
   , startVal(startVal)
-  , endVal(0)
+  , endVal(startVal)
 {
 }
 
@@ -20,6 +20,7 @@ Account::~Account() {
 void Account::addPost(Post *post) {
 	postArr.add(post);
 	endVal += post->getValue();
+	DBG(name + T("endVal= ")+String(endVal,2));
 }
 
 

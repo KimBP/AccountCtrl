@@ -7,19 +7,13 @@
 
 #include "AccountView.h"
 
-AccountView::AccountView(Component *owner, Account *account, int xMin,int yMin, int xBorder, int yBorder)
+AccountView::AccountView(Account *account)
 : account(account)
-  , startVal(account->startValGet())
-  , owner(owner)
-  , xMin(xMin)
-  , yMin(yMin)
-  , xBorder(xBorder)
-  , yBorder(yBorder)
+, startVal(account->startValGet())
 {
 	setName(T("AccountView")+account->nameGet());
 
-	// TODO Auto-generated constructor stub
-	owner->addAndMakeVisible(table = new TableListBox(account->nameGet(), this));
+	addAndMakeVisible(table = new TableListBox(account->nameGet(), this));
 
 	table->setColour(ListBox::outlineColourId, Colours::grey);
 	table->setOutlineThickness(1);
@@ -48,21 +42,19 @@ AccountView::AccountView(Component *owner, Account *account, int xMin,int yMin, 
 	}
 }
 
-AccountView::~AccountView() {
-	owner->removeChildComponent(table);
-	deleteAllChildren();
-	delete table;
+AccountView::~AccountView()
+{
+	deleteAndZero(table);
 }
 
-void AccountView::paint(Graphics &g){
-	repaint();
+void AccountView::paint(Graphics &g)
+{
+//	table->paint();
 }
 
-void AccountView::resized(){
-	int xlen = owner->getWidth() - xMin - xBorder;
-	int ylen = owner->getHeight() - yMin - yBorder;
-
-	table->setBounds(xMin,yMin,xlen,ylen);
+void AccountView::resized()
+{
+	table->setBounds(0,0,getWidth(),getHeight());
 }
 
 
@@ -90,6 +82,8 @@ void AccountView::paintCell (	Graphics &g,
     String text=T("");
 	g.setColour (Colours::black);
 
+	Justification just = Justification::centredLeft;
+
 	if (rowNumber == 0)
 	{
 		if (columnId == 1)
@@ -98,7 +92,8 @@ void AccountView::paintCell (	Graphics &g,
 		}
 		if (columnId == 4)
 		{
-			text=String(startVal,2);
+			text=String(startVal,2)+T("  ");
+			just = Justification::centredRight;
 		}
 	}
 	else
@@ -113,16 +108,18 @@ void AccountView::paintCell (	Graphics &g,
 			text = postView->post->getUser();
 			break;
 		case 3:
-			text = String(postView->post->getValue(),2);
+			text = String(postView->post->getValue(),2)+T("  ");
+			just = Justification::centredRight;
 			break;
 		case 4:
-			text= String(postView->balance,2);
+			text= String(postView->balance,2)+T("  ");
+			just = Justification::centredRight;
 			break;
 		default:
 			text= T("error");
 		}
 	}
-	g.drawText(text,2,0,width-4, height, Justification::centredLeft, true);
+	g.drawText(text,2,0,width-4, height, just, true);
 	g.fillRect (width-1,0,1,height);
 	g.setColour(Colours::black.withAlpha(0.2f));
 }

@@ -14,14 +14,13 @@
 //==============================================================================
 MainComponent::MainComponent (DataBase& db)
     : quitButton (0),
-      //groupAccountsMbr (0),
       addButtonMbr (0),
       backupButtonMbr (0),
       comboAccountMbr (0),
-      groupVirtAccountsMbr (0),
       accountViewMbr(0),
       db(db),
-      accountOverviewMbr(0)
+      accountOverviewMbr(0),
+      virtAccountOverviewMbr(0)
 {
     addAndMakeVisible (quitButton = new TextButton (String::empty));
     quitButton->setButtonText (T("Quit"));
@@ -51,29 +50,23 @@ MainComponent::MainComponent (DataBase& db)
 
     comboAccountMbr->addListener (this);
 
-//    addAndMakeVisible (groupAccountsMbr = new GroupComponent (T("groupAccounts"),
-//                                                              T("Accounts")));
+    addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,0)));
 
-    addAndMakeVisible (groupVirtAccountsMbr = new GroupComponent (T("groupVirtAccounts"),
-                                                                  T("Virtual Accounts")));
+    addAndMakeVisible(accountOverviewMbr = new AccountOverview(&db, DataBase::RealAccount));
+    addAndMakeVisible(virtAccountOverviewMbr = new AccountOverview(&db, DataBase::VirtualAccount));
 
-    accountViewMbr = new AccountView (this, db.accountGet(DataBase::VirtualAccount,0),300,50,10,40);
-
-    addAndMakeVisible(accountOverviewMbr = new AccountOverview(this, &db, DataBase::RealAccount, 16, 16, 256, 175));
-
-    setSize (1000, 800);
+    setSize (700, 400);
 }
 
 MainComponent::~MainComponent()
 {
     deleteAndZero (quitButton);
-   // deleteAndZero (groupAccountsMbr);
     deleteAndZero (addButtonMbr);
     deleteAndZero (backupButtonMbr);
     deleteAndZero (comboAccountMbr);
-    deleteAndZero (groupVirtAccountsMbr);
     deleteAndZero (accountViewMbr);
     deleteAndZero (accountOverviewMbr);
+    deleteAndZero (virtAccountOverviewMbr);
 }
 
 //==============================================================================
@@ -84,14 +77,20 @@ void MainComponent::paint (Graphics& g)
 
 void MainComponent::resized()
 {
-    quitButton->setBounds (getWidth() - 88, getHeight() - 36, 86, 32);
-    addButtonMbr->setBounds (getWidth() - 265, getHeight() - 36, 86, 32);
-    backupButtonMbr->setBounds (getWidth() - 177, getHeight() - 36, 86, 32);
-    //groupAccountsMbr->setBounds (16, 16, 256, 175);
-    groupVirtAccountsMbr->setBounds (16, 200, 248, 150);
-    comboAccountMbr->setBounds (300, 20, 200, 24);
-    accountViewMbr->resized();
-    accountOverviewMbr->setBounds (16, 16, 256, 175);
+    quitButton->setBounds (getWidth() - boundary-buttonWidth, getHeight() - boundary - buttonHeight, buttonWidth, buttonHeight);
+    backupButtonMbr->setBounds (getWidth() - 2*(buttonWidth+boundary), getHeight() - boundary- buttonHeight, buttonWidth, buttonHeight);
+    addButtonMbr->setBounds (getWidth() - 3*(buttonWidth+boundary), getHeight() - boundary- buttonHeight, buttonWidth, buttonHeight);
+
+    comboAccountMbr->setBounds (boundary*2 + overViewWidth, boundary, comboWidth , buttonHeight);
+
+    accountViewMbr->setBounds(2*boundary+overViewWidth,
+							  2*boundary+buttonHeight,
+							  getWidth()-3*boundary-overViewWidth,
+							  getHeight() -4*boundary-2*buttonHeight);
+
+    int overViewHeight = (getHeight() - 3*boundary)/2;
+    accountOverviewMbr->setBounds (boundary, boundary, overViewWidth, overViewHeight);
+    virtAccountOverviewMbr->setBounds (boundary, boundary*2+overViewHeight, overViewWidth, overViewHeight);
 }
 
 void MainComponent::buttonClicked (Button* buttonThatWasClicked)
@@ -113,23 +112,29 @@ void MainComponent::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 {
     if (comboBoxThatHasChanged == comboAccountMbr)
     {
-    	delete accountViewMbr;
+    	deleteAndZero(accountViewMbr);
+    	//delete accountViewMbr;
 
     	int id = comboAccountMbr->getSelectedId();
     	if (id > db.size(DataBase::RealAccount))
     	{ // It's a virtual account
           id = id - db.size(DataBase::RealAccount)-1;
-          accountViewMbr = new AccountView (this, db.accountGet(DataBase::VirtualAccount,id),300,50,10,40);
+          addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,id)));
     	}
     	else
     	{
     		id -= 1; // To get index starting from 0
-            accountViewMbr = new AccountView (this, db.accountGet(DataBase::RealAccount,id),300,50,10,40);
+          addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::RealAccount,id)));
     	}
     	resized();
     }
 }
 
+ComponentBoundsConstrainer *const MainComponent::getConstrains()
+{
+	constrains.setMinimumSize(overViewWidth + comboWidth +8*boundary, 8*boundary+8*buttonHeight );
+	return &constrains;
+}
 
 
 

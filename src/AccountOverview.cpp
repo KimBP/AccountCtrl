@@ -7,20 +7,43 @@
 
 #include "AccountOverview.h"
 
-AccountOverview::AccountOverview(Component *owner, DataBase* db, DataBase::AccountType accType, int xMin, int yMin, int xLen, int yLen )
-: ListBox(T("AccountOverView")+String(accType),0)
-  ,owner(owner)
-  ,db(db)
-  ,accType(accType)
-  ,xMin(xMin)
-  ,yMin(yMin)
-  ,xLen(xLen)
-  ,yLen(yLen)
+AccountOverview::AccountOverview(DataBase* db, DataBase::AccountType accType)
+: db(db)
+, accType(accType)
+, groupComponent(0)
+, table(0)
+, balance(0)
+, balanceLabel(0)
 {
-	setModel(this);
+	addAndMakeVisible(groupComponent = new GroupComponent(T("GroupComponent")+String(accType),accType == DataBase::RealAccount ? T("Accounts") : T("Virtual Accounts")));
+	addAndMakeVisible(table = new TableListBox(T("table"), this));
+	table->setColour(ListBox::backgroundColourId,Colour(0xffc1d0ff));
+	table->getHeader()->addColumn(T("Account"), 1, 200, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(T("Balance"), 2, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->setHeaderHeight(0);
+
+	balance=calcBalance();
+	addAndMakeVisible(balanceLabel = new Label(T("balance"), String(balance,2)+T("  ")));
 }
 
 AccountOverview::~AccountOverview() {
+	deleteAndZero(groupComponent);
+	deleteAndZero(table);
+}
+
+void AccountOverview::resized()
+{
+	static const int balanceHeight = 20;
+	static const int boundary = 20;
+	static const int balanceWidth = 75;
+
+	groupComponent->setBounds(0,0,getWidth(),getHeight());
+	table->setBounds(boundary,boundary,getWidth()-2*boundary,getHeight()-2*boundary-balanceHeight);
+	table->getHeader()->setColumnWidth(1,getWidth()-balanceWidth - 2*boundary);
+	table->getHeader()->setColumnWidth(2,balanceWidth);
+	balanceLabel->setBounds(boundary, getHeight()-boundary-balanceHeight,getWidth()-2*boundary, balanceHeight);
+	balanceLabel->setFont(balanceHeight*0.7f);
+	balanceLabel->setJustificationType(Justification::centredRight);
 }
 
 int AccountOverview::getNumRows()
@@ -28,26 +51,40 @@ int AccountOverview::getNumRows()
 	return db->size(accType);
 }
 
-void AccountOverview::paintListBoxItem(int rowNumber, Graphics& g, int width, int height, bool rowIsSelected)
+void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
+								int width,	int height,	bool isRowSelected)
 {
-//	if (rowIsSelected)
-//	{
-//		g.fillAll (Colours::lightblue);
-//	}
-
 	g.setColour(Colours::black);
 	g.setFont (height * 0.7f);
 
-
-	String text=db->accountGet(accType,rowNumber)->nameGet()
-			+ " : "
-			+ String(db->accountGet(accType,rowNumber)->endValGet(),2);
-	g.drawText (text, 5,0,width,height, Justification::centredLeft,true);
+	Account * acc = db->accountGet(accType,rowNumber);
+	if (1 == columnId)
+	{
+		String text = acc->nameGet();
+		g.drawText(text,5,0,width,height, Justification::centredLeft,true);
+	}
+	if (2 == columnId)
+	{
+		String text= String (acc->endValGet(),2)+T("  ");
+		g.drawText (text,5,0,width, height, Justification::centredRight, true);
+	}
 }
+
 
 
 void AccountOverview::paint ( Graphics& g)
 {
-	g.fillAll (Colour (0xffc1d0ff));
-	//g.fillAll (Colours::white.withAlpha (0.7f));
+    table->paint(g);
+    groupComponent->paint(g);
+}
+
+double AccountOverview::calcBalance()
+{
+	double balance=0;
+
+	for(int i=0; i< db->size(accType);i++ )
+	{
+		balance = balance + db->accountGet(accType,i)->endValGet();
+	}
+	return balance;
 }
