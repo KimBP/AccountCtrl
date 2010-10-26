@@ -1,0 +1,32 @@
+Completed features:
+=============================================================================
+* Main window with one visible account open. It must be selectable using a 
+  drop down. Only unchecked posts are shown
+
+* An overview of the balance of all accounts.
+
+
+
+
+Feature backlog:
+=============================================================================
+* A number showing difference between real and virtual accounts
+
+* Date on posts
+
+* Add post feature.Suggested a pop up with a drop down for real and drop 
+  down for virtual accounts. When an amount is entered for real it is 
+  automatically transferred to virtual - but can be changed. 
+  Entering 0 in any of them result in no post for actual account.
+  Pressing OK removed pop up. Pressing OK-More restarts scenario
+
+* Short cuts for different text columns. Maybe on a per account basis. 
+  E.g. press F1 in user inserts "KBP" or F1 in Desc for account 
+  "Forbrug" is "Mad"
+
+* Number of columns visible configurable per account
+
+* Right clicking an account in overview opens a pop up providing certain 
+  features for the chosen account like, 'See all posts', 'check posts', 
+  'clean posts'
+
