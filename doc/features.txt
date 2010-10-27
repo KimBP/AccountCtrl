@@ -5,12 +5,13 @@ Completed features:
 
 * An overview of the balance of all accounts.
 
+* A number showing difference between real and virtual accounts
 
 
 
 Feature backlog:
 =============================================================================
-* A number showing difference between real and virtual accounts
+* Add menu in header
 
 * Date on posts
 

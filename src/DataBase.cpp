@@ -59,7 +59,6 @@ bool DataBase::load()
 
 	realAccounts[1]->addPost(new Post(-123.45,T("DSB"),T("KBP")));
 	realAccounts[1]->addPost(new Post(3456.55,T("Indbetalt")));
-
 	realAccounts[1]->addPost(new Post(-455.67,T("Oddervej"),T("KBP")));
 	realAccounts[1]->addPost(new Post(-512.13,T("Oddervej"),T("KBP"),true));
 
@@ -91,4 +90,25 @@ Account* DataBase::accountGet(AccountType accType,int index)
 		}
 		return NULL;
 	}
+}
+
+double DataBase::accountGroupBalance(AccountType accType)
+{
+	double sum=0;
+
+	if (RealAccount == accType)
+	{
+		for(int i=0; i<realAccounts.size();i++)
+		{
+			sum += realAccounts[i]->endValGet();
+		}
+	}
+	else
+	{
+		for(int i=0; i<virtAccounts.size();i++)
+		{
+			sum += virtAccounts[i]->endValGet();
+		}
+	}
+	return sum;
 }

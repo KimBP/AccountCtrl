@@ -34,6 +34,7 @@ public:
 	bool load();
 
 	Account* accountGet(AccountType accType, int index);
+	double accountGroupBalance(AccountType accType);
 };
 
 #endif /* DATABASE_H_ */

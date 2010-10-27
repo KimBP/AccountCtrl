@@ -18,7 +18,6 @@ private:
 	DataBase::AccountType accType;
 	TableListBox *table;
 	GroupComponent *groupComponent;
-	double balance;
 	Label *balanceLabel;
 
 public:
@@ -41,8 +40,6 @@ public:
 
 	void paint ( Graphics& g);
 
-private:
-	double calcBalance();
 };
 
 #endif /* ACCOUNTOVERVIEW_H_ */

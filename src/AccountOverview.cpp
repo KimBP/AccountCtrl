@@ -12,7 +12,6 @@ AccountOverview::AccountOverview(DataBase* db, DataBase::AccountType accType)
 , accType(accType)
 , groupComponent(0)
 , table(0)
-, balance(0)
 , balanceLabel(0)
 {
 	addAndMakeVisible(groupComponent = new GroupComponent(T("GroupComponent")+String(accType),accType == DataBase::RealAccount ? T("Accounts") : T("Virtual Accounts")));
@@ -22,8 +21,7 @@ AccountOverview::AccountOverview(DataBase* db, DataBase::AccountType accType)
 	table->getHeader()->addColumn(T("Balance"), 2, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
 	table->setHeaderHeight(0);
 
-	balance=calcBalance();
-	addAndMakeVisible(balanceLabel = new Label(T("balance"), String(balance,2)+T("  ")));
+	addAndMakeVisible(balanceLabel = new Label(T("balance"), String(db->accountGroupBalance(accType),2)+T("  ")));
 }
 
 AccountOverview::~AccountOverview() {
@@ -44,8 +42,8 @@ void AccountOverview::resized()
 	balanceLabel->setBounds(boundary, getHeight()-boundary-balanceHeight,getWidth()-2*boundary, balanceHeight);
 	balanceLabel->setFont(balanceHeight*0.7f);
 	balanceLabel->setJustificationType(Justification::centredRight);
-}
 
+}
 int AccountOverview::getNumRows()
 {
 	return db->size(accType);
@@ -78,13 +76,3 @@ void AccountOverview::paint ( Graphics& g)
     groupComponent->paint(g);
 }
 
-double AccountOverview::calcBalance()
-{
-	double balance=0;
-
-	for(int i=0; i< db->size(accType);i++ )
-	{
-		balance = balance + db->accountGet(accType,i)->endValGet();
-	}
-	return balance;
-}

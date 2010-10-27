@@ -20,7 +20,6 @@ Account::~Account() {
 void Account::addPost(Post *post) {
 	postArr.add(post);
 	endVal += post->getValue();
-	DBG(name + T("endVal= ")+String(endVal,2));
 }
 
 

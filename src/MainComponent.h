@@ -13,7 +13,7 @@
 #include "DataBase.h"
 #include "AccountView.h"
 #include "AccountOverview.h"
-
+#include "UnboundGroup.h"
 
 
 
@@ -44,6 +44,7 @@ private:
 	static const int buttonHeight = 30;
 	static const int overViewWidth = 250;
 	static const int comboWidth = 200;
+	static const int unboundHeigth = 50;
 
 private:
     DataBase& db;
@@ -56,6 +57,7 @@ private:
     AccountView* accountViewMbr;
     AccountOverview* accountOverviewMbr;
     AccountOverview* virtAccountOverviewMbr;
+    UnboundGroup* unboundGroupMbr;
 
     //==============================================================================
     // (prevent copy constructor and operator= being generated..)

@@ -20,7 +20,8 @@ MainComponent::MainComponent (DataBase& db)
       accountViewMbr(0),
       db(db),
       accountOverviewMbr(0),
-      virtAccountOverviewMbr(0)
+      virtAccountOverviewMbr(0),
+      unboundGroupMbr(0)
 {
     addAndMakeVisible (quitButton = new TextButton (String::empty));
     quitButton->setButtonText (T("Quit"));
@@ -55,6 +56,9 @@ MainComponent::MainComponent (DataBase& db)
     addAndMakeVisible(accountOverviewMbr = new AccountOverview(&db, DataBase::RealAccount));
     addAndMakeVisible(virtAccountOverviewMbr = new AccountOverview(&db, DataBase::VirtualAccount));
 
+    addAndMakeVisible(unboundGroupMbr = new UnboundGroup(T("Unbound")));
+    unboundGroupMbr->setVal(db.accountGroupBalance(DataBase::RealAccount)-db.accountGroupBalance(DataBase::VirtualAccount));
+
     setSize (700, 400);
 }
 
@@ -67,6 +71,7 @@ MainComponent::~MainComponent()
     deleteAndZero (accountViewMbr);
     deleteAndZero (accountOverviewMbr);
     deleteAndZero (virtAccountOverviewMbr);
+    deleteAndZero (unboundGroupMbr);
 }
 
 //==============================================================================
@@ -88,9 +93,10 @@ void MainComponent::resized()
 							  getWidth()-3*boundary-overViewWidth,
 							  getHeight() -4*boundary-2*buttonHeight);
 
-    int overViewHeight = (getHeight() - 3*boundary)/2;
+    int overViewHeight = (getHeight() - 4*boundary - unboundHeigth)/2;
     accountOverviewMbr->setBounds (boundary, boundary, overViewWidth, overViewHeight);
     virtAccountOverviewMbr->setBounds (boundary, boundary*2+overViewHeight, overViewWidth, overViewHeight);
+    unboundGroupMbr->setBounds(boundary, overViewHeight*2+3*boundary, overViewWidth, unboundHeigth);
 }
 
 void MainComponent::buttonClicked (Button* buttonThatWasClicked)
