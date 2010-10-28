@@ -12,52 +12,7 @@
 #include "includes.h"
 #include "MainComponent.h"
 #include "DataBase.h"
-
-//==============================================================================
-/** 
-    This is the top-level window that we'll pop up. Inside it, we'll create and
-    show a component from the MainComponent.cpp file (you can open this file using
-    the Jucer to edit it).
-*/
-class AccountCtrlMainWindow  : public DocumentWindow
-{
-public:
-    //==============================================================================
-	AccountCtrlMainWindow(DataBase& db)
-        : DocumentWindow (T("Account Control"),
-                          Colours::lightgrey, 
-                          DocumentWindow::allButtons,
-                          true)
-    {
-        // Create an instance of our main content component, and add it 
-        // to our window.
-
-        MainComponent* const contentComponent = new MainComponent(db);
-
-        setContentComponent (contentComponent, true, true);
-
-        centreWithSize (getWidth(), getHeight());
-
-        setVisible (true);
-        setResizable(true, true);
-        setConstrainer(contentComponent->getConstrains());
-        setUsingNativeTitleBar(true);
-    }
-
-    ~AccountCtrlMainWindow()
-    {
-        // (the content component will be deleted automatically, so no need to do it here)
-    }
-
-    //==============================================================================
-    void closeButtonPressed()
-    {
-        // When the user presses the close button, we'll tell the app to quit. This 
-        // window will be deleted by our HelloWorldApplication::shutdown() method
-        // 
-        JUCEApplication::quit();
-    }
-};
+#include "MainWindow.h"
 
 //==============================================================================
 /** This is the application object that is started up when Juce starts. It handles
@@ -73,13 +28,13 @@ class AccountCtrlApplication : public JUCEApplication
        This is because the application object gets created before Juce has been properly
        initialised, so any embedded objects would also get constructed too soon.
    */
-	AccountCtrlMainWindow* accountCtrlMainWindow;
+	MainWindow* mainWindow;
 	DataBase * db;
 
 public:
     //==============================================================================
     AccountCtrlApplication()
-        : accountCtrlMainWindow (0)
+        : mainWindow (0)
     {
         // NEVER do anything in here that could involve any Juce function being called
         // - leave all your startup tasks until the initialise() method.
@@ -106,7 +61,7 @@ public:
     	}
 
         // just create the main window...
-    	accountCtrlMainWindow = new AccountCtrlMainWindow(*db);
+    	mainWindow = new MainWindow(*db);
 
         /*  ..and now return, which will fall into to the main event
             dispatch loop, and this will run until something calls
@@ -121,8 +76,8 @@ public:
     {
         // clear up..
 
-        if (accountCtrlMainWindow != 0)
-            delete accountCtrlMainWindow;
+        if (mainWindow != 0)
+            delete mainWindow;
 
         if (db != 0)
         	delete db;

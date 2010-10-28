@@ -12,7 +12,7 @@
 
 
 //==============================================================================
-MainComponent::MainComponent (DataBase& db)
+MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
     : quitButton (0),
       addButtonMbr (0),
       backupButtonMbr (0),
@@ -21,7 +21,8 @@ MainComponent::MainComponent (DataBase& db)
       db(db),
       accountOverviewMbr(0),
       virtAccountOverviewMbr(0),
-      unboundGroupMbr(0)
+      unboundGroupMbr(0),
+      mainWindow(0)
 {
     addAndMakeVisible (quitButton = new TextButton (String::empty));
     quitButton->setButtonText (T("Quit"));
@@ -136,6 +137,79 @@ void MainComponent::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
     }
 }
 
+
+//==============================================================================
+const StringArray MainComponent::getMenuBarNames()
+{
+    const tchar* const names[] = { T("File"), T("Edit"), T("Help"), 0 };
+
+    return StringArray ((const tchar**) names);
+
+}
+
+const PopupMenu MainComponent::getMenuForIndex(int menuIndex, const String& menuName)
+{
+    ApplicationCommandManager* const commandManager = mainWindow->commandManager;
+
+    PopupMenu menu;
+
+    switch (menuIndex)
+    {
+		case 0:
+		{
+			menu.addCommandItem (commandManager, showOpen);
+			menu.addCommandItem (commandManager, showSave);
+
+			menu.addSeparator();
+			menu.addCommandItem (commandManager, StandardApplicationCommandIDs::quit);
+			break;
+		}
+		case 1:
+		{
+			menu.addCommandItem (commandManager, showAddPost);
+
+			break;
+		}
+		case 2:
+		{
+			menu.addCommandItem (commandManager, showHelp);
+			menu.addCommandItem (commandManager, showAbout);
+
+			break;
+		}
+		default:
+			DBG(T("Error in mainmenu"));
+			break;
+    }
+}
+
+void MainComponent::menuItemSelected(int menuItemID, int topLevelMenuIndex)
+{
+
+}
+
+
+//==============================================================================
+ApplicationCommandTarget* MainComponent::getNextCommandTarget()
+{
+
+}
+
+void MainComponent::getAllCommands(Array<CommandID>& commands)
+{
+
+}
+void MainComponent::getCommandInfo(CommandID commandID, ApplicationCommandInfo & result)
+{
+
+}
+
+bool MainComponent::perform(const InvocationInfo& info)
+{
+
+}
+
+//==============================================================================
 ComponentBoundsConstrainer *const MainComponent::getConstrains()
 {
 	constrains.setMinimumSize(overViewWidth + comboWidth +8*boundary, 8*boundary+8*buttonHeight );

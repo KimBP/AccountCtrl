@@ -14,29 +14,56 @@
 #include "AccountView.h"
 #include "AccountOverview.h"
 #include "UnboundGroup.h"
-
+#include "MainWindow.h"
 
 
 //==============================================================================
 class MainComponent  : public Component,
                        public ButtonListener,
-                       public ComboBoxListener
+                       public ComboBoxListener,
+                       public MenuBarModel,
+                       public ApplicationCommandTarget
 {
 public:
     //==============================================================================
-    MainComponent (DataBase& db);
+    MainComponent (MainWindow* mainWindow, DataBase& db);
     ~MainComponent();
 
     //==============================================================================
 
     void paint (Graphics& g);
     void resized();
-    void buttonClicked (Button* buttonThatWasClicked);
     void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
+    void buttonClicked (Button* buttonThatWasClicked);
 
     ComponentBoundsConstrainer *const getConstrains();
     //==============================================================================
     juce_UseDebuggingNewOperator
+
+private:
+    enum CommandIDs
+    {
+        showOpen     = 0x2000,
+   		showSave = 0x2001,
+   		showAddPost = 0x2010,
+   		showHelp = 0x2020,
+   		showAbout = 0x2021
+    };
+
+public:
+    //==============================================================================
+    // MenuBarModel overrides
+    const StringArray getMenuBarNames();
+    const PopupMenu   getMenuForIndex(int menuIndex, const String& menuName);
+    void menuItemSelected(int menuItemID, int topLevelMenuIndex);
+
+public:
+    //==============================================================================
+    // ApplicationCommandTarget overrides
+    ApplicationCommandTarget* getNextCommandTarget();
+    void getAllCommands(Array<CommandID>& commands);
+    void getCommandInfo(CommandID commandID, ApplicationCommandInfo & result);
+    bool perform(const InvocationInfo& info);
 
 private:
 	static const int boundary = 10;
@@ -58,6 +85,7 @@ private:
     AccountOverview* accountOverviewMbr;
     AccountOverview* virtAccountOverviewMbr;
     UnboundGroup* unboundGroupMbr;
+    MainWindow* mainWindow;
 
     //==============================================================================
     // (prevent copy constructor and operator= being generated..)
