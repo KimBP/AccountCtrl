@@ -22,7 +22,7 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
       accountOverviewMbr(0),
       virtAccountOverviewMbr(0),
       unboundGroupMbr(0),
-      mainWindow(0)
+      mainWindow(mainWindow)
 {
     addAndMakeVisible (quitButton = new TextButton (String::empty));
     quitButton->setButtonText (T("Quit"));
@@ -178,36 +178,108 @@ const PopupMenu MainComponent::getMenuForIndex(int menuIndex, const String& menu
 			break;
 		}
 		default:
-			DBG(T("Error in mainmenu"));
+			DBG(T("Error in main menu"));
 			break;
     }
+    return menu;
 }
 
 void MainComponent::menuItemSelected(int menuItemID, int topLevelMenuIndex)
 {
+	String text = T("menuItemSelected: ")+String(menuItemID);
 
+	text += T("Toplevel : ")+ String(topLevelMenuIndex);
+	DBG(text);
+    // all our menu items are invoked automatically as commands, so no need to do
+    // anything in this callback
 }
 
 
 //==============================================================================
 ApplicationCommandTarget* MainComponent::getNextCommandTarget()
 {
-
+    // this will return the next parent component that is an ApplicationCommandTarget (in this
+    // case, there probably isn't one, but it's best to use this method in your own apps).
+    return findFirstTargetParentComponent();
 }
 
 void MainComponent::getAllCommands(Array<CommandID>& commands)
 {
+    const CommandID ids[] = { 	showOpen,
+								showSave,
+								showAddPost,
+								showHelp,
+								showAbout    };
+
+    DBG(T("getNextCommandTarget called"));
+    commands.addArray (ids, numElementsInArray (ids));
 
 }
 void MainComponent::getCommandInfo(CommandID commandID, ApplicationCommandInfo & result)
 {
+    const String generalCategory (T("General"));
 
+    DBG(T("getCommandInfo called ")+String(commandID));
+    switch (commandID)
+    {
+    case showOpen:
+        result.setInfo (T("Open file"), T("Open file to read AccountCtrl data from"), generalCategory, 0);
+        result.addDefaultKeypress (T('O'), ModifierKeys::commandModifier);
+        break;
+
+    case showSave:
+        result.setInfo (T("Save file"), T("Save current AccountCtrl data"), generalCategory, 0);
+        result.addDefaultKeypress (T('S'), ModifierKeys::commandModifier);
+        break;
+
+    case showAddPost:
+        result.setInfo (T("Add post"), T("Add new posts"), generalCategory, 0);
+        result.addDefaultKeypress (T('A'), ModifierKeys::commandModifier);
+        break;
+
+    case showHelp:
+        result.setInfo (T("Help"), T("Show Help"), generalCategory, 0);
+        result.addDefaultKeypress (T('H'), ModifierKeys::commandModifier);
+        break;
+
+    case showAbout:
+        result.setInfo (T("About"), T("Show Credits"), generalCategory, 0);
+        result.addDefaultKeypress (T('C'), ModifierKeys::commandModifier);
+        break;
+
+    default:
+    	break;
+    }
 }
 
 bool MainComponent::perform(const InvocationInfo& info)
 {
+    DBG(T("perform called ")+String(info.commandID));
+    switch (info.commandID)
+    {
+    case showOpen:
+    	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
+        break;
+    case showSave:
+    	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
+        break;
+    case showAddPost:
+    	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
+        break;
+    case showHelp:
+    	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
+        break;
+    case showAbout:
+    	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
+        break;
 
+    default:
+        return false;
+    };
+
+    return true;
 }
+
 
 //==============================================================================
 ComponentBoundsConstrainer *const MainComponent::getConstrains()

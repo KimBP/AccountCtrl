@@ -14,16 +14,28 @@ MainWindow::MainWindow(DataBase& db)
                   DocumentWindow::allButtons,
                   true)
 {
-	//commandManager = new ApplicationCommandManager();
+	commandManager = new ApplicationCommandManager();
 
 	// Create an instance of our main content component, and add it
 	// to our window.
 	MainComponent* const contentComponent = new MainComponent(this, db);
 
-	//commandManager->registerAllCommandsForTarget (contentComponent);
-	//commandManager->registerAllCommandsForTarget (JUCEApplication::getInstance());
+	commandManager->registerAllCommandsForTarget (contentComponent);
+	commandManager->registerAllCommandsForTarget (JUCEApplication::getInstance());
+
+    // this lets the command manager use keypresses that arrive in our window to send
+    // out commands
+    addKeyListener (commandManager->getKeyMappings());
 
 	setContentComponent (contentComponent, true, true);
+
+    // this tells the DocumentWindow to automatically create and manage a MenuBarComponent
+    // which uses our contentComp as its MenuBarModel
+    setMenuBar (contentComponent);
+
+    // tells our menu bar model that it should watch this command manager for
+    // changes, and send change messages accordingly.
+    contentComponent->setApplicationCommandManagerToWatch (commandManager);
 
 	centreWithSize (getWidth(), getHeight());
 
