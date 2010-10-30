@@ -1,0 +1,66 @@
+/*
+ * NewPostCom.h
+ *
+ *  Created on: 29/10/2010
+ *      Author: kbp
+ */
+
+#ifndef NEWPOSTCOM_H_
+#define NEWPOSTCOM_H_
+
+#include "includes.h"
+#include "DataBase.h"
+#include "Post.h"
+#include "Account.h"
+
+class NewPostCom; // Forward declaration
+
+// =========================================================
+class NewPostComListener
+{
+public:
+	NewPostComListener(){};
+	virtual ~NewPostComListener(){};
+
+	virtual void valChanged(NewPostCom* newPostCom, double val) = 0;
+};
+// =========================================================
+class NewPostCom :  public Component,
+					public ComboBoxListener,
+					public TextEditorListener
+{
+
+private:
+	TextEditor* valEditor;
+	TextEditor* descEditor;
+	ComboBox*   accCombo;
+	DataBase* db;
+	DataBase::AccountType accType;
+	NewPostComListener *newPostComListener;
+	double val;
+
+public:
+	NewPostCom(DataBase *db,DataBase::AccountType accType);
+	virtual ~NewPostCom();
+
+    void paint (Graphics& g);
+    void resized();
+
+    void setVal(double val);
+    void addListener(NewPostComListener *listener);
+
+	// ==============================================================
+	// ComboBoxListener
+	void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
+
+	bool doPost();
+
+	// ==============================================================
+	// TextEditorListener
+	void textEditorTextChanged(TextEditor &editor);
+	void textEditorReturnKeyPressed(TextEditor &editor);
+	void textEditorEscapeKeyPressed(TextEditor &editor);
+	void textEditorFocusLost(TextEditor &editor);
+};
+
+#endif /* NEWPOSTCOM_H_ */

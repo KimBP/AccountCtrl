@@ -40,6 +40,7 @@ public:
 
 	void paint ( Graphics& g);
 
+	void update();
 };
 
 #endif /* ACCOUNTOVERVIEW_H_ */

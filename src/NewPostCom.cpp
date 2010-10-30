@@ -1,0 +1,122 @@
+/*
+ * NewPostCom.cpp
+ *
+ *  Created on: 29/10/2010
+ *      Author: kbp
+ */
+
+#include "NewPostCom.h"
+
+
+NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
+  : db(db)
+  , valEditor(0)
+  , descEditor(0)
+  , accCombo(0)
+  , accType(accType)
+  , newPostComListener(0)
+  , val(0)
+{
+	addAndMakeVisible(valEditor = new TextEditor(T("valEditor")));
+	valEditor->setMultiLine(false);
+	valEditor->setText(String(val,2));
+	valEditor->setSelectAllWhenFocused(true);
+	valEditor->setInputRestrictions(0,String("0123456789.-,"));
+	valEditor->addListener(this);
+
+	addAndMakeVisible(descEditor = new TextEditor(T("descEditor")));
+	descEditor->setMultiLine(false);
+	descEditor->setText(T("Enter your text here"));
+	descEditor->setSelectAllWhenFocused(true);
+
+    addAndMakeVisible(accCombo = new ComboBox(T("accCombo")));
+	for(int i=0; i < db->size(accType);i++)
+	{
+		accCombo->addItem(db->accountGet(accType,i)->nameGet(),i+1);
+	}
+	accCombo->setSelectedId(1);
+
+	centreWithSize(500,200);
+	setVisible(true);
+	setAlwaysOnTop(true);
+}
+
+NewPostCom::~NewPostCom() {
+	  deleteAndZero(valEditor);
+	  deleteAndZero(descEditor);
+	  deleteAndZero(accCombo);
+}
+
+void NewPostCom::paint (Graphics& g)
+{
+}
+
+void NewPostCom::resized()
+{
+	static const int buttonWidth = 80;
+	static const int buttonHeight = 30;
+	static const int boundary = 10;
+	static const int valWidth = 80;
+	static const int descWidth = 160;
+
+  valEditor->setBounds(getWidth()-valWidth,0,valWidth, buttonHeight);
+  descEditor->setBounds(getWidth()-boundary-valWidth-descWidth,0,descWidth, buttonHeight);
+  accCombo->setBounds(0, 0, getWidth()-2*boundary-valWidth-descWidth, buttonHeight);
+}
+
+void NewPostCom::addListener(NewPostComListener *listener)
+{
+	newPostComListener=listener;
+}
+
+void NewPostCom::setVal(double val)
+{
+	valEditor->setText(String(val,2),true);
+}
+
+bool NewPostCom::doPost()
+{
+	double val = valEditor->getText().getDoubleValue();
+	if (0 == val)
+	{
+	  return false;
+	}
+	db->accountGet(accType,
+					accCombo->getSelectedId()-1)->addPost(
+								new Post(val,descEditor->getText(), T("Some user")));
+	valEditor->setText("0.00");
+	return true;
+}
+
+// ==============================================================
+// ComboBoxListener
+void NewPostCom::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
+{
+	// Do nothing
+}
+
+// ==============================================================
+// TextEditorListener
+void NewPostCom::textEditorTextChanged(TextEditor &editor){}
+void NewPostCom::textEditorReturnKeyPressed(TextEditor &editor){}
+void NewPostCom::textEditorEscapeKeyPressed(TextEditor &editor){}
+void NewPostCom::textEditorFocusLost(TextEditor &editor)
+{
+	if (&editor == valEditor)
+	{
+		// Better convert ',' to '.'
+		String valText = valEditor->getText().replaceCharacter(juce_wchar(','),juce_wchar('.'));
+		double newVal = valText.getDoubleValue();
+		valEditor->setText(String(newVal,2));
+		if (newVal != val)
+		{
+			val = newVal;
+			if (newPostComListener != 0 )
+			{
+				newPostComListener->valChanged(this,val);
+			}
+		}
+	}
+}
+
+

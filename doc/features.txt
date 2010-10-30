@@ -7,19 +7,28 @@ Completed features:
 
 * A number showing difference between real and virtual accounts
 
-
-
-Feature backlog:
-=============================================================================
 * Add menu in header
-
-* Date on posts
 
 * Add post feature.Suggested a pop up with a drop down for real and drop 
   down for virtual accounts. When an amount is entered for real it is 
   automatically transferred to virtual - but can be changed. 
   Entering 0 in any of them result in no post for actual account.
   Pressing OK removed pop up. Pressing OK-More restarts scenario
+
+
+Feature backlog:
+=============================================================================
+* Better naviagation in "add Posts"
+
+* In add Posts, only update virt account with real accout value first time real
+  account is changed
+
+* Add/Remove accounts
+
+* Make handlers to menubar
+
+* Date on posts
+
 
 * Short cuts for different text columns. Maybe on a per account basis. 
   E.g. press F1 in user inserts "KBP" or F1 in Desc for account 
@@ -31,3 +40,4 @@ Feature backlog:
   features for the chosen account like, 'See all posts', 'check posts', 
   'clean posts'
 
+* Real load and save of data

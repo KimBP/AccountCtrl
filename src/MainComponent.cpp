@@ -8,14 +8,13 @@
 
 
 #include "MainComponent.h"
+#include "NewPostDialog.h"
 
 
 
 //==============================================================================
 MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
-    : quitButton (0),
-      addButtonMbr (0),
-      backupButtonMbr (0),
+    : backupButtonMbr (0),
       comboAccountMbr (0),
       accountViewMbr(0),
       db(db),
@@ -24,13 +23,6 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
       unboundGroupMbr(0),
       mainWindow(mainWindow)
 {
-    addAndMakeVisible (quitButton = new TextButton (String::empty));
-    quitButton->setButtonText (T("Quit"));
-    quitButton->addButtonListener (this);
-
-    addAndMakeVisible (addButtonMbr = new TextButton (T("addButton")));
-    addButtonMbr->setButtonText (T("Add"));
-    addButtonMbr->addButtonListener (this);
 
     addAndMakeVisible (backupButtonMbr = new TextButton (T("backupButton")));
     backupButtonMbr->setButtonText (T("Backup"));
@@ -39,8 +31,7 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
     addAndMakeVisible (comboAccountMbr = new ComboBox (T("comboAccount")));
     comboAccountMbr->setEditableText (false);
     comboAccountMbr->setJustificationType (Justification::centredLeft);
-    comboAccountMbr->setTextWhenNothingSelected (db.accountGet(DataBase::VirtualAccount,0)->nameGet());
-    comboAccountMbr->setTextWhenNoChoicesAvailable (T("(no choices)"));
+ //   comboAccountMbr->setTextWhenNoChoicesAvailable (T("(no choices)"));
     for(int i=0; i<db.size(DataBase::RealAccount);i++)
     {
     	comboAccountMbr->addItem (db.accountGet(DataBase::RealAccount,i)->nameGet(),i+1);
@@ -51,6 +42,7 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
     }
 
     comboAccountMbr->addListener (this);
+    comboAccountMbr->setSelectedId (db.size(DataBase::RealAccount)+1);
 
     addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,0)));
 
@@ -65,8 +57,6 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
 
 MainComponent::~MainComponent()
 {
-    deleteAndZero (quitButton);
-    deleteAndZero (addButtonMbr);
     deleteAndZero (backupButtonMbr);
     deleteAndZero (comboAccountMbr);
     deleteAndZero (accountViewMbr);
@@ -83,9 +73,7 @@ void MainComponent::paint (Graphics& g)
 
 void MainComponent::resized()
 {
-    quitButton->setBounds (getWidth() - boundary-buttonWidth, getHeight() - boundary - buttonHeight, buttonWidth, buttonHeight);
     backupButtonMbr->setBounds (getWidth() - 2*(buttonWidth+boundary), getHeight() - boundary- buttonHeight, buttonWidth, buttonHeight);
-    addButtonMbr->setBounds (getWidth() - 3*(buttonWidth+boundary), getHeight() - boundary- buttonHeight, buttonWidth, buttonHeight);
 
     comboAccountMbr->setBounds (boundary*2 + overViewWidth, boundary, comboWidth , buttonHeight);
 
@@ -102,15 +90,9 @@ void MainComponent::resized()
 
 void MainComponent::buttonClicked (Button* buttonThatWasClicked)
 {
-    if (buttonThatWasClicked == quitButton)
-    {
-        JUCEApplication::quit();
-    }
-    else if (buttonThatWasClicked == addButtonMbr)
-    {
-    	repaint();
-    }
-    else if (buttonThatWasClicked == backupButtonMbr)
+
+//        JUCEApplication::quit();
+	if (buttonThatWasClicked == backupButtonMbr)
     {
     }
 }
@@ -119,9 +101,11 @@ void MainComponent::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 {
     if (comboBoxThatHasChanged == comboAccountMbr)
     {
+    	DBG("Combobox changed");
     	deleteAndZero(accountViewMbr);
     	//delete accountViewMbr;
 
+    	DBG(T("Get selected id"));
     	int id = comboAccountMbr->getSelectedId();
     	if (id > db.size(DataBase::RealAccount))
     	{ // It's a virtual account
@@ -178,7 +162,6 @@ const PopupMenu MainComponent::getMenuForIndex(int menuIndex, const String& menu
 			break;
 		}
 		default:
-			DBG(T("Error in main menu"));
 			break;
     }
     return menu;
@@ -189,7 +172,6 @@ void MainComponent::menuItemSelected(int menuItemID, int topLevelMenuIndex)
 	String text = T("menuItemSelected: ")+String(menuItemID);
 
 	text += T("Toplevel : ")+ String(topLevelMenuIndex);
-	DBG(text);
     // all our menu items are invoked automatically as commands, so no need to do
     // anything in this callback
 }
@@ -211,7 +193,6 @@ void MainComponent::getAllCommands(Array<CommandID>& commands)
 								showHelp,
 								showAbout    };
 
-    DBG(T("getNextCommandTarget called"));
     commands.addArray (ids, numElementsInArray (ids));
 
 }
@@ -219,7 +200,6 @@ void MainComponent::getCommandInfo(CommandID commandID, ApplicationCommandInfo &
 {
     const String generalCategory (T("General"));
 
-    DBG(T("getCommandInfo called ")+String(commandID));
     switch (commandID)
     {
     case showOpen:
@@ -254,7 +234,6 @@ void MainComponent::getCommandInfo(CommandID commandID, ApplicationCommandInfo &
 
 bool MainComponent::perform(const InvocationInfo& info)
 {
-    DBG(T("perform called ")+String(info.commandID));
     switch (info.commandID)
     {
     case showOpen:
@@ -264,8 +243,9 @@ bool MainComponent::perform(const InvocationInfo& info)
     	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
     case showAddPost:
-    	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
-        break;
+    	DialogWindow::showModalDialog(T("Add posts"), new NewPostDialog(&db), this, Colour (0xffc1d0ff),true);
+    	update();
+    	break;
     case showHelp:
     	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
@@ -290,3 +270,10 @@ ComponentBoundsConstrainer *const MainComponent::getConstrains()
 
 
 
+void MainComponent::update()
+{
+	accountOverviewMbr->update();
+	virtAccountOverviewMbr->update();
+	comboBoxChanged(comboAccountMbr);
+    unboundGroupMbr->setVal(db.accountGroupBalance(DataBase::RealAccount)-db.accountGroupBalance(DataBase::VirtualAccount));
+}

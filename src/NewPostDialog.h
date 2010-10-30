@@ -1,0 +1,48 @@
+/*
+ * NewPostCom.h
+ *
+ *  Created on: 29/10/2010
+ *      Author: kbp
+ */
+
+#ifndef NEWPOSTDIALOG_H_
+#define NEWPOSTDIALOG_H_
+
+#include "includes.h"
+#include "DataBase.h"
+#include "NewPostCom.h"
+
+
+class NewPostDialog :  public Component,
+					   public ButtonListener,
+					   public NewPostComListener
+{
+
+private:
+	TextButton* addButton;
+	TextButton* endButton;
+	NewPostCom* realPost;
+	NewPostCom* virtPost;
+	DataBase*   db;
+
+public:
+	NewPostDialog(DataBase *db);
+	virtual ~NewPostDialog();
+
+    void paint (Graphics& g);
+    void resized();
+
+	// ==============================================================
+	// ComboBoxListener
+	//void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
+
+	// ==============================================================
+	// ButtonListener
+    void buttonClicked (Button* buttonThatWasClicked);
+
+	// ==============================================================
+	// NewPostComListener
+    void valChanged (NewPostCom* newPostCom, double val);
+};
+
+#endif /* NEWPOSTDIALOG_H_ */

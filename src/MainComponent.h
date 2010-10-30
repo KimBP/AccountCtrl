@@ -65,6 +65,7 @@ public:
     void getCommandInfo(CommandID commandID, ApplicationCommandInfo & result);
     bool perform(const InvocationInfo& info);
 
+
 private:
 	static const int boundary = 10;
 	static const int buttonWidth = 80;
@@ -77,8 +78,6 @@ private:
     DataBase& db;
     ComponentBoundsConstrainer constrains;
     //==============================================================================
-    TextButton* quitButton;
-    TextButton* addButtonMbr;
     TextButton* backupButtonMbr;
     ComboBox* comboAccountMbr;
     AccountView* accountViewMbr;
@@ -86,6 +85,9 @@ private:
     AccountOverview* virtAccountOverviewMbr;
     UnboundGroup* unboundGroupMbr;
     MainWindow* mainWindow;
+
+private:
+    void update();
 
     //==============================================================================
     // (prevent copy constructor and operator= being generated..)

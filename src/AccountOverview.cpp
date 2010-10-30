@@ -68,7 +68,13 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
 	}
 }
 
-
+void AccountOverview::update()
+{
+	table->updateContent();
+	DBG(T("Balance: ")+String(db->accountGroupBalance(accType),2));
+	balanceLabel->setText( String ( db->accountGroupBalance(accType),2) +T("  "),true);
+	repaint();
+}
 
 void AccountOverview::paint ( Graphics& g)
 {
