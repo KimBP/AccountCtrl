@@ -15,20 +15,22 @@ Completed features:
   Entering 0 in any of them result in no post for actual account.
   Pressing OK removed pop up. Pressing OK-More restarts scenario
 
+* In add Posts, only update virt account with real accout value first time real
+  account is changed
+
+* Add Add Account
 
 Feature backlog:
 =============================================================================
 * Better naviagation in "add Posts"
 
-* In add Posts, only update virt account with real accout value first time real
-  account is changed
+* Remove accounts - what if account balance is not 0?
 
-* Add/Remove accounts
+* Shortcuts to menubar
 
-* Make handlers to menubar
+* Shortcut to account combo
 
-* Date on posts
-
+* Date and user on posts
 
 * Short cuts for different text columns. Maybe on a per account basis. 
   E.g. press F1 in user inserts "KBP" or F1 in Desc for account 
@@ -41,3 +43,13 @@ Feature backlog:
   'clean posts'
 
 * Real load and save of data
+
+* Support for sub accounts ? 
+
+* Budget feature 1: Apply an amount (individual) to each virtual account. 
+
+* Budget feature 2: Exactly one virtual account must have predefined expenses per month.
+
+* Internally operate on "ører" (100ører = 1 kr) to avoid caarying around doubles
+
+* Detect when scrollbars are shown in accountViews and shrink width of table

@@ -45,6 +45,7 @@ public:
 
     void paint (Graphics& g);
     void resized();
+    void visibilityChanged();
 
     void setVal(double val);
     void addListener(NewPostComListener *listener);

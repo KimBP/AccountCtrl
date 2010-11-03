@@ -24,14 +24,19 @@ private:
 	NewPostCom* realPost;
 	NewPostCom* virtPost;
 	DataBase*   db;
+	bool		firstTimeRealValChanged;
 
 public:
 	NewPostDialog(DataBase *db);
 	virtual ~NewPostDialog();
 
+
+	// ==============================================================
+	// Component
+	void focusGained(FocusChangeType cause);
     void paint (Graphics& g);
     void resized();
-
+    void visibilityChanged();
 	// ==============================================================
 	// ComboBoxListener
 	//void comboBoxChanged (ComboBox* comboBoxThatHasChanged);

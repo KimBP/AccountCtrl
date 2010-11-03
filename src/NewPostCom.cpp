@@ -23,11 +23,15 @@ NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
 	valEditor->setSelectAllWhenFocused(true);
 	valEditor->setInputRestrictions(0,String("0123456789.-,"));
 	valEditor->addListener(this);
+    //valEditor->setExplicitFocusOrder(getExplicitFocusOrder()+9);
+    //valEditor->setWantsKeyboardFocus(true);
 
 	addAndMakeVisible(descEditor = new TextEditor(T("descEditor")));
 	descEditor->setMultiLine(false);
 	descEditor->setText(T("Enter your text here"));
 	descEditor->setSelectAllWhenFocused(true);
+	//descEditor->setExplicitFocusOrder(getExplicitFocusOrder()+8);
+	//descEditor->setWantsKeyboardFocus(true);
 
     addAndMakeVisible(accCombo = new ComboBox(T("accCombo")));
 	for(int i=0; i < db->size(accType);i++)
@@ -35,6 +39,8 @@ NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
 		accCombo->addItem(db->accountGet(accType,i)->nameGet(),i+1);
 	}
 	accCombo->setSelectedId(1);
+    accCombo->setWantsKeyboardFocus(true);
+    //accCombo->setExplicitFocusOrder(getExplicitFocusOrder()+1);
 
 	centreWithSize(500,200);
 	setVisible(true);
@@ -62,6 +68,15 @@ void NewPostCom::resized()
   valEditor->setBounds(getWidth()-valWidth,0,valWidth, buttonHeight);
   descEditor->setBounds(getWidth()-boundary-valWidth-descWidth,0,descWidth, buttonHeight);
   accCombo->setBounds(0, 0, getWidth()-2*boundary-valWidth-descWidth, buttonHeight);
+}
+
+void NewPostCom::visibilityChanged()
+{
+	if (isVisible())
+	{
+		DBG(T("NewPostcom visible"));
+		grabKeyboardFocus();
+	}
 }
 
 void NewPostCom::addListener(NewPostComListener *listener)

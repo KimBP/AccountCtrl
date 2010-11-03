@@ -30,16 +30,34 @@ bool DataBase::accountCreate(AccountType accType,String accountName, float start
 {
 	if (RealAccount == accType)
 	{
-		realAccounts.add(new Account(accountName, startVal));
-		return true;
+		if (0 == getByName(realAccounts, accountName))
+		{
+			realAccounts.add(new Account(accountName, startVal));
+			return true;
+		}
 	}
 	else
 	{
-		virtAccounts.add(new Account(accountName, startVal));
-		return true;
+		if (0 == getByName(virtAccounts, accountName))
+		{
+			virtAccounts.add(new Account(accountName, startVal));
+			return true;
+		}
 	}
+	return false;
 };
 
+Account *DataBase::getByName(OwnedArray<Account> &accArr,String accountName)
+{
+	for (int i=0; i < accArr.size(); i++)
+	{
+		if (accArr[i]->nameGet() == accountName)
+		{
+			return accArr[i];
+		}
+	}
+	return 0;
+}
 
 bool DataBase::load()
 {

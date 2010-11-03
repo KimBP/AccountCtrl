@@ -43,12 +43,27 @@ public:
 private:
     enum CommandIDs
     {
-        showOpen     = 0x2000,
-   		showSave = 0x2001,
-   		showAddPost = 0x2010,
-   		showHelp = 0x2020,
-   		showAbout = 0x2021
+    	showStartNotUsed = 0x2000,
+        showOpen,
+   		showSave,
+   		showAddPost ,
+   		showAddAccount,
+   		showDeleteAccount,
+   		showHelp,
+   		showAbout,
+   		showEndNotUsed
     };
+
+    enum MenuBarIds
+    {
+    	menuFile = 0,
+    	menuEdit,
+    	menuHelp,
+
+    	menuTotalSize
+    };
+
+
 
 public:
     //==============================================================================
@@ -88,7 +103,7 @@ private:
 
 private:
     void update();
-
+    void updateComboAccount();
     //==============================================================================
     // (prevent copy constructor and operator= being generated..)
     MainComponent (const MainComponent&);

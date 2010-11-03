@@ -9,6 +9,7 @@
 
 #include "MainComponent.h"
 #include "NewPostDialog.h"
+#include "AddAccountDialog.h"
 
 
 
@@ -29,20 +30,10 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
     backupButtonMbr->addButtonListener (this);
 
     addAndMakeVisible (comboAccountMbr = new ComboBox (T("comboAccount")));
+    updateComboAccount();
     comboAccountMbr->setEditableText (false);
     comboAccountMbr->setJustificationType (Justification::centredLeft);
- //   comboAccountMbr->setTextWhenNoChoicesAvailable (T("(no choices)"));
-    for(int i=0; i<db.size(DataBase::RealAccount);i++)
-    {
-    	comboAccountMbr->addItem (db.accountGet(DataBase::RealAccount,i)->nameGet(),i+1);
-    }
-    for(int i=0; i<db.size(DataBase::VirtualAccount);i++)
-    {
-    	comboAccountMbr->addItem (db.accountGet(DataBase::VirtualAccount,i)->nameGet(),i+1+db.size(DataBase::RealAccount));
-    }
-
     comboAccountMbr->addListener (this);
-    comboAccountMbr->setSelectedId (db.size(DataBase::RealAccount)+1);
 
     addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,0)));
 
@@ -125,9 +116,14 @@ void MainComponent::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 //==============================================================================
 const StringArray MainComponent::getMenuBarNames()
 {
-    const tchar* const names[] = { T("File"), T("Edit"), T("Help"), 0 };
+	// Order must follow MenuBarIds
+    const tchar* const menuText[] = {
+    		T("File"),
+    		T("Edit"),
+    		T("Help"),
+    		0 };
 
-    return StringArray ((const tchar**) names);
+    return StringArray ((const tchar**) menuText);
 
 }
 
@@ -139,7 +135,7 @@ const PopupMenu MainComponent::getMenuForIndex(int menuIndex, const String& menu
 
     switch (menuIndex)
     {
-		case 0:
+		case menuFile:
 		{
 			menu.addCommandItem (commandManager, showOpen);
 			menu.addCommandItem (commandManager, showSave);
@@ -148,13 +144,15 @@ const PopupMenu MainComponent::getMenuForIndex(int menuIndex, const String& menu
 			menu.addCommandItem (commandManager, StandardApplicationCommandIDs::quit);
 			break;
 		}
-		case 1:
+		case menuEdit:
 		{
 			menu.addCommandItem (commandManager, showAddPost);
-
+			menu.addSeparator();
+			menu.addCommandItem (commandManager, showAddAccount);
+			menu.addCommandItem (commandManager, showDeleteAccount);
 			break;
 		}
-		case 2:
+		case menuHelp:
 		{
 			menu.addCommandItem (commandManager, showHelp);
 			menu.addCommandItem (commandManager, showAbout);
@@ -187,13 +185,17 @@ ApplicationCommandTarget* MainComponent::getNextCommandTarget()
 
 void MainComponent::getAllCommands(Array<CommandID>& commands)
 {
-    const CommandID ids[] = { 	showOpen,
-								showSave,
-								showAddPost,
-								showHelp,
-								showAbout    };
+//    const CommandID ids[] = { 	showOpen,
+//								showSave,
+//								showAddPost,
+//								showHelp,
+//								showAbout    };
 
-    commands.addArray (ids, numElementsInArray (ids));
+    for(int i= showStartNotUsed+1; i < showEndNotUsed; i++)
+    {
+    	commands.add(i);
+    }
+    //commands.addArray (ids, numElementsInArray (ids));
 
 }
 void MainComponent::getCommandInfo(CommandID commandID, ApplicationCommandInfo & result)
@@ -216,6 +218,16 @@ void MainComponent::getCommandInfo(CommandID commandID, ApplicationCommandInfo &
         result.setInfo (T("Add post"), T("Add new posts"), generalCategory, 0);
         result.addDefaultKeypress (T('A'), ModifierKeys::commandModifier);
         break;
+
+    case showAddAccount:
+    	result.setInfo(T("Add Account"),T("Create a new account"), generalCategory, 0);
+    	result.addDefaultKeypress (T('N'), ModifierKeys::commandModifier);
+    	break;
+
+    case showDeleteAccount:
+    	result.setInfo(T("Delete Account"),T("Delete an account"), generalCategory, 0);
+    	result.addDefaultKeypress (T('D'), ModifierKeys::commandModifier);
+    	break;
 
     case showHelp:
         result.setInfo (T("Help"), T("Show Help"), generalCategory, 0);
@@ -244,8 +256,17 @@ bool MainComponent::perform(const InvocationInfo& info)
         break;
     case showAddPost:
     	DialogWindow::showModalDialog(T("Add posts"), new NewPostDialog(&db), this, Colour (0xffc1d0ff),true);
+    	//grabKeyboardFocus();
     	update();
     	break;
+    case showAddAccount:
+    	DialogWindow::showModalDialog(T("Add account"), new AddAccountDialog(&db), this, Colour(0xffc1d0ff),true );
+    	update();
+    	break;
+    case showDeleteAccount:
+    	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
+        break;
+
     case showHelp:
     	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
@@ -274,6 +295,24 @@ void MainComponent::update()
 {
 	accountOverviewMbr->update();
 	virtAccountOverviewMbr->update();
+	updateComboAccount();
 	comboBoxChanged(comboAccountMbr);
     unboundGroupMbr->setVal(db.accountGroupBalance(DataBase::RealAccount)-db.accountGroupBalance(DataBase::VirtualAccount));
+}
+
+void MainComponent::updateComboAccount()
+{
+	// If not first time - better remove all entries first
+	comboAccountMbr->clear();
+
+	// Add entries
+    for(int i=0; i<db.size(DataBase::RealAccount);i++)
+    {
+    	comboAccountMbr->addItem (db.accountGet(DataBase::RealAccount,i)->nameGet(),i+1);
+    }
+    for(int i=0; i<db.size(DataBase::VirtualAccount);i++)
+    {
+    	comboAccountMbr->addItem (db.accountGet(DataBase::VirtualAccount,i)->nameGet(),i+1+db.size(DataBase::RealAccount));
+    }
+    comboAccountMbr->setSelectedId (db.size(DataBase::RealAccount)+1);
 }

@@ -1,0 +1,110 @@
+/*
+ * AddAccountDialog.cpp
+ *
+ *  Created on: 01/11/2010
+ *      Author: kbp
+ */
+
+#include "AddAccountDialog.h"
+#include "Account.h"
+
+AddAccountDialog::AddAccountDialog(DataBase* db, DataBase::AccountType selected)
+ : db(db)
+ , applyButton(0)
+ , cancelButton(0)
+ , accNameEditor(0)
+ , typeCombo(0)
+{
+	addAndMakeVisible(applyButton = new TextButton(T("Apply")));
+    applyButton->addButtonListener(this);
+
+	addAndMakeVisible(cancelButton = new TextButton(T("Cancel")));
+    cancelButton->addButtonListener(this);
+
+	addAndMakeVisible(accNameEditor = new TextEditor(T("accNameEditor")));
+	accNameEditor->setMultiLine(false);
+	accNameEditor->setText(T("enter name of new account"));
+	accNameEditor->setSelectAllWhenFocused(true);
+
+	addAndMakeVisible(typeCombo = new ComboBox(T("typeCombo")));
+	typeCombo->addItem(T("Real"),1);
+	typeCombo->addItem(T("Virtual"),2);
+	typeCombo->setSelectedId(selected == DataBase::RealAccount ? 1: 2);
+    typeCombo->setWantsKeyboardFocus(true);
+
+	centreWithSize(500,200);
+	setVisible(true);
+    setAlwaysOnTop(true);
+}
+
+AddAccountDialog::~AddAccountDialog()
+{
+	deleteAndZero(applyButton);
+	deleteAndZero(cancelButton);
+	deleteAndZero(accNameEditor);
+	deleteAndZero(typeCombo);
+}
+
+
+// =================================================
+// Component
+void AddAccountDialog::focusGained(FocusChangeType cause)
+{
+
+}
+void AddAccountDialog::paint (Graphics& g)
+{
+
+}
+void AddAccountDialog::resized()
+{
+	static const int buttonWidth = 80;
+	static const int buttonHeight = 30;
+	static const int boundary = 10;
+
+	applyButton->setBounds(getWidth()-2*(boundary+buttonWidth), getHeight()-(boundary+buttonHeight), buttonWidth, buttonHeight);
+	cancelButton->setBounds(getWidth()-(boundary+buttonWidth), getHeight()-(boundary+buttonHeight), buttonWidth, buttonHeight);
+	accNameEditor->setBounds(boundary,boundary, getWidth()-2*boundary,buttonHeight);
+	typeCombo->setBounds(boundary, 2*boundary+buttonHeight, getWidth()-2*boundary,buttonHeight);
+}
+
+void AddAccountDialog::visibilityChanged()
+{
+
+}
+
+// ==============================================================
+// ButtonListener
+void AddAccountDialog::buttonClicked (Button* buttonThatWasClicked)
+{
+	bool terminate = true;
+
+	if (applyButton == buttonThatWasClicked)
+	{
+		DataBase::AccountType accType = (typeCombo->getSelectedId() == 1 ? DataBase::RealAccount : DataBase::VirtualAccount);
+
+		String accountName = accNameEditor->getText();
+
+		if (false == db->accountCreate(accType, accountName))
+		{
+			AlertWindow::showMessageBox(AlertWindow::NoIcon,
+										T("Create account failed"),
+					                    T("Something failed while creating the account"),
+					                    T("OK"));
+		}
+		terminate = false;
+	}
+    // No need to check for cancelButton at the moment
+
+	if (terminate)
+	{
+		DialogWindow* dw = findParentComponentOfClass ((DialogWindow*) 0);
+
+		if (dw != 0)
+		{
+			dw->exitModalState (1234);
+		}
+	}
+}
+
+

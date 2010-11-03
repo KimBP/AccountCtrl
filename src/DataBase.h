@@ -35,6 +35,9 @@ public:
 
 	Account* accountGet(AccountType accType, int index);
 	double accountGroupBalance(AccountType accType);
+
+private:
+	Account *getByName(OwnedArray<Account> &accArr,String accountName);
 };
 
 #endif /* DATABASE_H_ */
