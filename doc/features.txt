@@ -20,11 +20,18 @@ Completed features:
 
 * Add Add Account
 
+* While deleting posts it is easy to provoce a segmentation fault. Yes if deleting an account and then moving dialog window a paint() on main window is called. This will fail while trying to update deleted account. Solution is to only allow deletion of one account at a time
+
 Feature backlog:
 =============================================================================
-* Better naviagation in "add Posts"
 
-* Remove accounts - what if account balance is not 0?
+* Decide whether e.g. add post and delete posts should have an apply or an OK button
+
+* Better navigation in "add Posts"
+
+* Remove accounts - what if account balance is not 0? Make a type selector, a checkbox saying
+  whether delete of acconts with balance differen from 0 is allowed, 
+  and a combobox containing the relevant accounts determined by the other components
 
 * Shortcuts to menubar
 

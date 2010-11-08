@@ -23,7 +23,9 @@ package.target = "AccountCtrl"
 
 package.includepaths = { 
     "/usr/include",
-    "/usr/include/freetype2"
+    "/usr/include/freetype2",
+    "../../../../yaml-cpp-0.2.5/include",
+    "../../../../yaml-cpp-0.2.5/src"
 }
 
 package.libpaths = { 
@@ -43,6 +45,8 @@ package.linkflags = { "static-runtime" }
 
 package.files = { matchfiles (
     "../../src/*.h",
-    "../../src/*.cpp"
+    "../../src/*.cpp",
+    "../../../../yaml-cpp-0.2.5/src/*.cpp",
+    "../../../../yaml-cpp-0.2.5/src/*.h"
     )
 }

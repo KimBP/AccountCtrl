@@ -55,7 +55,6 @@ NewPostDialog::~NewPostDialog() {
 
 void NewPostDialog::focusGained(FocusChangeType cause)
 {
-	DBG("NewPostDialog gained focus");
 }
 
 void NewPostDialog::visibilityChanged()
@@ -63,12 +62,9 @@ void NewPostDialog::visibilityChanged()
 	if (isVisible())
 	{
 
-		DBG(T("Is visible"));
-	//	addButton->grabKeyboardFocus();
 	}
 	else
 	{
-		DBG(T("IS not visible"));
 	}
 }
 void NewPostDialog::paint (Graphics& g)
@@ -81,13 +77,10 @@ void NewPostDialog::resized()
 	static const int buttonHeight = 30;
 	static const int boundary = 10;
 
-
-   DBG(T("NewPostDialog Focus order: ")+String(getExplicitFocusOrder()));
-  addButton->setBounds(getWidth()-2*buttonWidth-2*boundary ,getHeight()-boundary-buttonHeight, buttonWidth,buttonHeight);
-  endButton->setBounds(getWidth()-1*buttonWidth-1*boundary ,getHeight()-boundary-buttonHeight, buttonWidth,buttonHeight);
-  realPost->setBounds(boundary,boundary,getWidth()-2*boundary,buttonHeight);
-  virtPost->setBounds(boundary,2*boundary+buttonHeight,getWidth()-2*boundary,buttonHeight);
-
+	addButton->setBounds(getWidth()-2*buttonWidth-2*boundary ,getHeight()-boundary-buttonHeight, buttonWidth,buttonHeight);
+	endButton->setBounds(getWidth()-1*buttonWidth-1*boundary ,getHeight()-boundary-buttonHeight, buttonWidth,buttonHeight);
+	realPost->setBounds(boundary,boundary,getWidth()-2*boundary,buttonHeight);
+	virtPost->setBounds(boundary,2*boundary+buttonHeight,getWidth()-2*boundary,buttonHeight);
 }
 
 // ==============================================================
@@ -105,11 +98,9 @@ void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
 	{
 		realPost->doPost();
 		virtPost->doPost();
-		DBG(T("Add button clicked"));
 	}
 	else if (endButton == buttonThatWasClicked)
 	{
-		DBG(T("End button clicked"));
     	DialogWindow* dw = findParentComponentOfClass ((DialogWindow*) 0);
 
         if (dw != 0)

@@ -10,6 +10,7 @@
 #include "MainComponent.h"
 #include "NewPostDialog.h"
 #include "AddAccountDialog.h"
+#include "DeleteAccountDialog.h"
 
 
 
@@ -28,20 +29,26 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
     addAndMakeVisible (backupButtonMbr = new TextButton (T("backupButton")));
     backupButtonMbr->setButtonText (T("Backup"));
     backupButtonMbr->addButtonListener (this);
+    DBG(T("backup button created"));
 
     addAndMakeVisible (comboAccountMbr = new ComboBox (T("comboAccount")));
     updateComboAccount();
     comboAccountMbr->setEditableText (false);
     comboAccountMbr->setJustificationType (Justification::centredLeft);
     comboAccountMbr->addListener (this);
+    DBG(T("combo created"));
 
     addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,0)));
+    DBG(T("account view created"));
 
     addAndMakeVisible(accountOverviewMbr = new AccountOverview(&db, DataBase::RealAccount));
+    DBG(T("real account overview created"));
     addAndMakeVisible(virtAccountOverviewMbr = new AccountOverview(&db, DataBase::VirtualAccount));
+    DBG(T("vrtual account overview created"));
 
     addAndMakeVisible(unboundGroupMbr = new UnboundGroup(T("Unbound")));
     unboundGroupMbr->setVal(db.accountGroupBalance(DataBase::RealAccount)-db.accountGroupBalance(DataBase::VirtualAccount));
+    DBG(T("unbound overview created"));
 
     setSize (700, 400);
 }
@@ -92,11 +99,9 @@ void MainComponent::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 {
     if (comboBoxThatHasChanged == comboAccountMbr)
     {
-    	DBG("Combobox changed");
     	deleteAndZero(accountViewMbr);
     	//delete accountViewMbr;
 
-    	DBG(T("Get selected id"));
     	int id = comboAccountMbr->getSelectedId();
     	if (id > db.size(DataBase::RealAccount))
     	{ // It's a virtual account
@@ -252,7 +257,8 @@ bool MainComponent::perform(const InvocationInfo& info)
     	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
     case showSave:
-    	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
+    	db.save();
+    	//AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
     case showAddPost:
     	DialogWindow::showModalDialog(T("Add posts"), new NewPostDialog(&db), this, Colour (0xffc1d0ff),true);
@@ -264,7 +270,8 @@ bool MainComponent::perform(const InvocationInfo& info)
     	update();
     	break;
     case showDeleteAccount:
-    	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
+    	DialogWindow::showModalDialog(T("Delete account"), new DeleteAccountDialog(&db), this, Colour(0xffc1d0ff), true);
+    	update();
         break;
 
     case showHelp:

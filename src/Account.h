@@ -8,6 +8,7 @@
 #ifndef ACCOUNT_H_
 #define ACCOUNT_H_
 
+#include "yaml.h"
 #include "includes.h"
 #include "Post.h"
 
@@ -19,19 +20,29 @@ private:
 	double endVal;				// The value when all account values are added to startVal
 
 public:
+	Account();
 	Account(String name, double startVal=0);
 	virtual ~Account();
 
 	void addPost(Post *post);
-	double endValGet();
-	double startValGet();
+	const double endValGet() const;
+	const double startValGet() const;
 
-	String nameGet();
-	int size();           		// Returns total number of posts
+	void nameSet(String name);
+	void startValSet(double startVal);
+
+	const String nameGet() const;
+	const int size() const;           		// Returns total number of posts
 
     void checkPost(Post *post); // Checks specified post
 
-    Post *postGet(int index);
+    Post *postGet(int index) const ;
 };
+
+YAML::Emitter& operator << (YAML::Emitter& emitter, const Account& acc);
+YAML::Emitter& operator << (YAML::Emitter& emitter, const Account* acc);
+
+//void operator >> (const YAML::Node& node, Account& acc);
+void operator >> (const YAML::Node& node, Account* acc);
 
 #endif /* ACCOUNT_H_ */

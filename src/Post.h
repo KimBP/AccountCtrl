@@ -10,6 +10,7 @@
 #ifndef POST_H_
 #define POST_H_
 
+#include "yaml.h"
 #include "includes.h"
 
 class Post {
@@ -24,11 +25,16 @@ public:
 	virtual ~Post();
 
 	void check();
-	bool isChecked();
-	double getValue();
-	String getDesc();
-	String getUser();
+	const bool isChecked() const;
+	const double getValue() const;
+	const String getDesc() const ;
+	const String getUser() const ;
+
+
 
 };
+
+YAML::Emitter& operator << (YAML::Emitter& emitter, const Post& post);
+YAML::Emitter& operator << (YAML::Emitter& emitter, const Post* post);
 
 #endif /* POST_H_ */

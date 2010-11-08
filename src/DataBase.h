@@ -22,22 +22,29 @@ public:
 private:
 	OwnedArray<Account> realAccounts;
 	OwnedArray<Account> virtAccounts;
+    bool dataChanged;
+    String currFile;
 
 public:
 	DataBase();
 	virtual ~DataBase();
 
-	int size(AccountType accType);
+	int size(AccountType accType) const;
 
 	bool accountCreate(AccountType accType, String accountName, float startVal=0);
+	bool accountDelete(AccountType accType, String accountName);
 
-	bool load();
+	bool load(); // Load database from file
+	bool save(); // Save database to file
 
-	Account* accountGet(AccountType accType, int index);
-	double accountGroupBalance(AccountType accType);
+	Account* accountGet(AccountType accType, int index) const;
+	double accountGroupBalance(AccountType accType) const;
+
+	bool isDataChanged() const;
 
 private:
-	Account *getByName(OwnedArray<Account> &accArr,String accountName);
+	Account *getByName(OwnedArray<Account> &accArr,String accountName) const;
 };
+
 
 #endif /* DATABASE_H_ */

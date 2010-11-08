@@ -9,36 +9,42 @@
 
 AccountView::AccountView(Account *account)
 : account(account)
-, startVal(account->startValGet())
+, startVal(0)
+, table(0)
 {
-	setName(T("AccountView")+account->nameGet());
+	setName(T("AccountView"));
 
-	addAndMakeVisible(table = new TableListBox(account->nameGet(), this));
-
-	table->setColour(ListBox::outlineColourId, Colours::grey);
-	table->setOutlineThickness(1);
-
-	table->getHeader()->addColumn(T("Desc"), 1, 200, 100,-1);
-	table->getHeader()->addColumn(T("User"), 2, 50, 25,-1);
-	table->getHeader()->addColumn(T("Value"), 3, 100, 50,-1);
-	table->getHeader()->addColumn(T("Balance"), 4, 100, 50,-1);
-
-	for(int i=0; i< account->size(); i++)
+	if (account)
 	{
-		Post* post = account->postGet(i);
-		if(post->isChecked())
+		addAndMakeVisible(table = new TableListBox(account->nameGet(), this));
+
+		startVal = account->startValGet();
+
+		table->setColour(ListBox::outlineColourId, Colours::grey);
+		table->setOutlineThickness(1);
+
+		table->getHeader()->addColumn(T("Desc"), 1, 200, 100,-1);
+		table->getHeader()->addColumn(T("User"), 2, 50, 25,-1);
+		table->getHeader()->addColumn(T("Value"), 3, 100, 50,-1);
+		table->getHeader()->addColumn(T("Balance"), 4, 100, 50,-1);
+
+		for(int i=0; i< account->size(); i++)
 		{
-			startVal += post->getValue();
+			Post* post = account->postGet(i);
+			if(post->isChecked())
+			{
+				startVal += post->getValue();
+			}
+			else
+			{
+				postViewArr.add(new PostView(post));
+			}
 		}
-		else
+		double curBalance = startVal;
+		for(int i=0; i < postViewArr.size();i++)
 		{
-			postViewArr.add(new PostView(post));
+			curBalance = postViewArr[i]->balanceSet(curBalance);
 		}
-	}
-	double curBalance = startVal;
-	for(int i=0; i < postViewArr.size();i++)
-	{
-		curBalance = postViewArr[i]->balanceSet(curBalance);
 	}
 }
 
@@ -49,17 +55,26 @@ AccountView::~AccountView()
 
 void AccountView::paint(Graphics &g)
 {
-//	table->paint();
 }
 
 void AccountView::resized()
 {
-	table->setBounds(0,0,getWidth(),getHeight());
+	if (table)
+	{
+		table->setBounds(0,0,getWidth(),getHeight());
+	}
 }
 
 
 int AccountView::getNumRows() {
-	return postViewArr.size() + 1;
+	if (table)
+	{
+		return postViewArr.size() + 1;
+	}
+	else
+	{
+		return 0;
+	}
 }
 
 void AccountView::paintRowBackground (	Graphics& g,
@@ -98,25 +113,29 @@ void AccountView::paintCell (	Graphics &g,
 	}
 	else
 	{
-		PostView *postView = postViewArr[rowNumber-1];
-		switch (columnId)
+		if (table)
 		{
-		case 1:
-			text = postView->post->getDesc();
-			break;
-		case 2:
-			text = postView->post->getUser();
-			break;
-		case 3:
-			text = String(postView->post->getValue(),2)+T("  ");
-			just = Justification::centredRight;
-			break;
-		case 4:
-			text= String(postView->balance,2)+T("  ");
-			just = Justification::centredRight;
-			break;
-		default:
-			text= T("error");
+			PostView *postView = postViewArr[rowNumber-1];
+			switch (columnId)
+			{
+			case 1:
+				text = postView->post->getDesc();
+				break;
+			case 2:
+				text = postView->post->getUser();
+				break;
+			case 3:
+				text = String(postView->post->getValue(),2)+T("  ");
+				just = Justification::centredRight;
+				break;
+			case 4:
+				text= String(postView->balance,2)+T("  ");
+				just = Justification::centredRight;
+				break;
+			default:
+				text= T("error");
+			}
+
 		}
 	}
 	g.drawText(text,2,0,width-4, height, just, true);

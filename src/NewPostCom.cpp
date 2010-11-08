@@ -74,7 +74,6 @@ void NewPostCom::visibilityChanged()
 {
 	if (isVisible())
 	{
-		DBG(T("NewPostcom visible"));
 		grabKeyboardFocus();
 	}
 }

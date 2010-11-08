@@ -21,17 +21,43 @@ Post::Post(double val, String desc, String user, bool checked)
 void Post::check(){
 	checked=true;
 };
-bool Post::isChecked(){
+const bool Post::isChecked() const
+{
 	return checked;
 };
-double Post::getValue(){
+const double Post::getValue() const
+{
 	return value;
 };
 
-String Post::getDesc(){
+const String Post::getDesc() const
+{
 	return description;
 }
 
-String Post::getUser() {
+const String Post::getUser() const
+{
 	return user;
+}
+
+YAML::Emitter& operator << (YAML::Emitter& emitter, const Post& post)
+{
+	emitter << YAML::BeginMap;
+	emitter << YAML::Key << "User" << YAML::Value << post.getUser().toUTF8();
+	emitter << YAML::Key << "Text" << YAML::Value << post.getDesc().toUTF8();
+	emitter << YAML::Key << "Value" << YAML::Value << String(post.getValue(),2).toUTF8();
+	emitter << YAML::EndMap;
+
+	return emitter;
+}
+
+YAML::Emitter& operator << (YAML::Emitter& emitter, const Post* post)
+{
+	emitter << YAML::BeginMap;
+	emitter << YAML::Key << "User" << YAML::Value << post->getUser().toUTF8();
+	emitter << YAML::Key << "Text" << YAML::Value << post->getDesc().toUTF8();
+	emitter << YAML::Key << "Value" << YAML::Value << String(post->getValue(),2).toUTF8();
+	emitter << YAML::EndMap;
+
+	return emitter;
 }
