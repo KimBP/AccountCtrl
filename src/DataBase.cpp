@@ -99,49 +99,41 @@ bool DataBase::isDataChanged() const
 
 bool DataBase::load()
 {
-	DBG(T("In load"));
     std::ifstream fin(currFile);
 
     YAML::Parser parser(fin);
-	DBG(T("Parsed file"));
-
     YAML::Node doc;
     parser.GetNextDocument(doc);
-   	DBG(T("PARsing a document size ")+ String(doc.size()));
 
    	for(int i=0;i < doc.size();i++)
    	{
-    	DBG(T("Looking at type ")+String(i));
+   		if(doc[i].FindValue("Accounts"))
+   		{
 			const YAML::Node& accNodes = doc[i]["Accounts"];
-			DBG(T("Created accNodes"));
 			for(int j=0; j < accNodes.size();j++)
 			{
-				DBG(T("Streaming Acc no ")+String(j));
 				Account *acc = new Account();
 				accNodes[j] >> acc;
 				if (doc[i]["Type"]=="Real")
 				{
-					DBG(T("Adding to real"));
-
 					realAccounts.add(acc);
 				}
 				else
 				{
-					DBG(T("Adding to virt"));
 					virtAccounts.add(acc);
 				}
 			}
+   		}
    	}
-	DBG(T("Ending load"));
 
-	accountCreate(RealAccount,"Bank",12354);
-	accountCreate(RealAccount,"Mastercard",-8000);
-	accountCreate(RealAccount,"Jet");
+//	accountCreate(RealAccount,"Bank",12354);
+//	accountCreate(RealAccount,"Mastercard",-8000);
+//	accountCreate(RealAccount,"Jet");
 
-	accountCreate(VirtualAccount,"Forbrug");
-	accountCreate(VirtualAccount,"Budget");
-	accountCreate(VirtualAccount,"Kim");
-	accountCreate(VirtualAccount,"Lise Lotte");
+//	accountCreate(VirtualAccount,"Forbrug");
+//	accountCreate(VirtualAccount,"Budget");
+//	accountCreate(VirtualAccount,"Kim");
+//	accountCreate(VirtualAccount,"Lise Lotte");
 /*
 	// Setup some fake postings
 	realAccounts[0]->addPost(new Post(23456.78,T("Løn"),T("KBP")));

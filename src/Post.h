@@ -21,6 +21,7 @@ private:
 	bool   checked;		// Post is checked/verifyed
 
 public:
+	Post();
 	Post(double val, String desc, String user=T(""),bool checked=false);
 	virtual ~Post();
 
@@ -29,12 +30,14 @@ public:
 	const double getValue() const;
 	const String getDesc() const ;
 	const String getUser() const ;
-
+	void setValue(double val);
+	void setDesc(String desc);
+	void setUser(String user);
 
 
 };
 
-YAML::Emitter& operator << (YAML::Emitter& emitter, const Post& post);
+//YAML::Emitter& operator << (YAML::Emitter& emitter, const Post& post);
 YAML::Emitter& operator << (YAML::Emitter& emitter, const Post* post);
-
+void operator >> (const YAML::Node& node, Post* post);
 #endif /* POST_H_ */

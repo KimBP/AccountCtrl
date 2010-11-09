@@ -22,8 +22,13 @@ Completed features:
 
 * While deleting posts it is easy to provoce a segmentation fault. Yes if deleting an account and then moving dialog window a paint() on main window is called. This will fail while trying to update deleted account. Solution is to only allow deletion of one account at a time
 
+* Real load and save of data
+
+
 Feature backlog:
 =============================================================================
+
+* Support danish characters
 
 * Decide whether e.g. add post and delete posts should have an apply or an OK button
 
@@ -48,8 +53,6 @@ Feature backlog:
 * Right clicking an account in overview opens a pop up providing certain 
   features for the chosen account like, 'See all posts', 'check posts', 
   'clean posts'
-
-* Real load and save of data
 
 * Support for sub accounts ? 
 

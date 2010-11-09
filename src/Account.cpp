@@ -133,13 +133,24 @@ void operator >> (const YAML::Node& node, Account* acc)
 
 	DBG(T("Acco operator >> #2"));
 	node["Name"] >> name;
-	DBG(T("Name streaming done:"));
+	DBG(T("Name streaming done:")+String(name.c_str()));
 	node["StartVal"] >>startVal;
 	DBG(T("Streaming done:"));
 
 	acc->nameSet(name.c_str());
 	acc->startValSet(startVal);
 	DBG(T("Exiting acco operator >> #2"));
+
+	if (node.FindValue("Posts"))
+	{
+		const YAML::Node& postNodes = node["Posts"];
+		for(int i=0; i < postNodes.size();i++)
+		{
+			Post *post = new Post();
+			postNodes[i] >> post;
+			acc->addPost(post);
+		}
+	}
 }
 
 
