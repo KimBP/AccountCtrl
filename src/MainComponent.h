@@ -44,6 +44,7 @@ private:
     enum CommandIDs
     {
     	showStartNotUsed = 0x2000,
+    //	appQuit,
         showOpen,
    		showSave,
    		showAddPost ,

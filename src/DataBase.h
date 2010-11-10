@@ -41,6 +41,7 @@ public:
 	double accountGroupBalance(AccountType accType) const;
 
 	bool isDataChanged() const;
+	void setDataChanged(bool changed);
 
 private:
 	Account *getByName(OwnedArray<Account> &accArr,String accountName) const;

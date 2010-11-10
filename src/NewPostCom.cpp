@@ -99,6 +99,7 @@ bool NewPostCom::doPost()
 					accCombo->getSelectedId()-1)->addPost(
 								new Post(val,descEditor->getText(), T("Some user")));
 	valEditor->setText("0.00");
+	db->setDataChanged(true);
 	return true;
 }
 

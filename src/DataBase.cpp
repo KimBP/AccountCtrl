@@ -92,6 +92,11 @@ Account *DataBase::getByName(OwnedArray<Account> &accArr,String accountName) con
 	return 0;
 }
 
+void DataBase::setDataChanged(bool changed)
+{
+	dataChanged = changed;
+}
+
 bool DataBase::isDataChanged() const
 {
 	return dataChanged;

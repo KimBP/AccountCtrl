@@ -24,19 +24,29 @@ Completed features:
 
 * Real load and save of data
 
+* Remove accounts - what if account balance is not 0? Make a type selector, a checkbox saying
+  whether delete of acconts with balance differen from 0 is allowed, 
+  and a combobox containing the relevant accounts determined by the other components
+
+* Decide whether e.g. add post and delete posts should have an apply or an OK button
+
 
 Feature backlog:
 =============================================================================
 
+* Make account overview height dependent of number of accounts
+
+* Make accoount overview width dependent of existence of scrollbar
+
+* While adding post - add checkbox telling whether discrepancy is allowed.
+
+* While adding post - if discrepancy add another virtual account row
+
 * Support danish characters
 
-* Decide whether e.g. add post and delete posts should have an apply or an OK button
+* Make negative numbers red in account overview
 
 * Better navigation in "add Posts"
-
-* Remove accounts - what if account balance is not 0? Make a type selector, a checkbox saying
-  whether delete of acconts with balance differen from 0 is allowed, 
-  and a combobox containing the relevant accounts determined by the other components
 
 * Shortcuts to menubar
 
@@ -54,7 +64,9 @@ Feature backlog:
   features for the chosen account like, 'See all posts', 'check posts', 
   'clean posts'
 
-* Support for sub accounts ? 
+* Support for sub a* Make negative numbers red in account overview
+
+ccounts ? 
 
 * Budget feature 1: Apply an amount (individual) to each virtual account. 
 

@@ -147,6 +147,7 @@ const PopupMenu MainComponent::getMenuForIndex(int menuIndex, const String& menu
 
 			menu.addSeparator();
 			menu.addCommandItem (commandManager, StandardApplicationCommandIDs::quit);
+			//menu.addCommandItem (commandManager, appQuit);
 			break;
 		}
 		case menuEdit:
@@ -200,6 +201,7 @@ void MainComponent::getAllCommands(Array<CommandID>& commands)
     {
     	commands.add(i);
     }
+    //commands.add(StandardApplicationCommandIDs::quit);
     //commands.addArray (ids, numElementsInArray (ids));
 
 }
@@ -280,6 +282,13 @@ bool MainComponent::perform(const InvocationInfo& info)
     case showAbout:
     	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
+    case StandardApplicationCommandIDs::quit:
+    	DBG(T("Std quit called"));
+//    	break;
+//    case appQuit:
+//    	DBG(T("AppQuit called"));
+    	// Override standard quit behavior
+    	break;
 
     default:
         return false;

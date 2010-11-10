@@ -83,6 +83,24 @@ public:
         	delete db;
     }
 
+    void systemRequestedQuit()
+    {
+    	DBG(T("Requested quit"));
+    	if (db->isDataChanged())
+    	{
+    		DBG(T("Data changed"));
+    		if (AlertWindow::showOkCancelBox(AlertWindow::NoIcon,
+											T("Save changes?"),
+											T("Press OK to save changes you've made")
+											,T("OK")))
+    		{
+    			db->save();
+    		}
+    	}
+   		JUCEApplication::getInstance()->quit();
+
+
+    }
     //==============================================================================
     const String getApplicationName()
     {
