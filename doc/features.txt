@@ -30,13 +30,13 @@ Completed features:
 
 * Decide whether e.g. add post and delete posts should have an apply or an OK button
 
-
-Feature backlog:
-=============================================================================
-
 * Make account overview height dependent of number of accounts
 
 * Make accoount overview width dependent of existence of scrollbar
+
+
+Feature backlog:
+=============================================================================
 
 * While adding post - add checkbox telling whether discrepancy is allowed.
 

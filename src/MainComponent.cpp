@@ -80,10 +80,13 @@ void MainComponent::resized()
 							  getWidth()-3*boundary-overViewWidth,
 							  getHeight() -4*boundary-2*buttonHeight);
 
-    int overViewHeight = (getHeight() - 4*boundary - unboundHeigth)/2;
-    accountOverviewMbr->setBounds (boundary, boundary, overViewWidth, overViewHeight);
-    virtAccountOverviewMbr->setBounds (boundary, boundary*2+overViewHeight, overViewWidth, overViewHeight);
-    unboundGroupMbr->setBounds(boundary, overViewHeight*2+3*boundary, overViewWidth, unboundHeigth);
+    int overViewHeightTot = (getHeight() - 4*boundary - unboundHeigth);
+    int accountsTotal = db.size(DataBase::RealAccount)+db.size(DataBase::VirtualAccount)+6 ;// For balance and borders
+    int heightReal = overViewHeightTot * (db.size(DataBase::RealAccount)+3)/accountsTotal;
+
+    accountOverviewMbr->setBounds (boundary, boundary, overViewWidth, heightReal);
+    virtAccountOverviewMbr->setBounds (boundary, boundary*2+heightReal, overViewWidth, overViewHeightTot-heightReal);
+    unboundGroupMbr->setBounds(boundary, overViewHeightTot+3*boundary, overViewWidth, unboundHeigth);
 }
 
 void MainComponent::buttonClicked (Button* buttonThatWasClicked)

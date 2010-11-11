@@ -34,12 +34,17 @@ void AccountOverview::resized()
 	static const int balanceHeight = 20;
 	static const int boundary = 20;
 	static const int balanceWidth = 75;
-
+	int nameWidth = getWidth()-balanceWidth -2*boundary;
+	int scrollbarWidth = 0;
 	groupComponent->setBounds(0,0,getWidth(),getHeight());
 	table->setBounds(boundary,boundary,getWidth()-2*boundary,getHeight()-2*boundary-balanceHeight);
-	table->getHeader()->setColumnWidth(1,getWidth()-balanceWidth - 2*boundary);
+	if(table->getVisibleContentWidth() < getWidth()-2*boundary)
+	{
+		scrollbarWidth = table->getVerticalScrollBar()->getWidth();
+	}
+	table->getHeader()->setColumnWidth(1,nameWidth-scrollbarWidth);
 	table->getHeader()->setColumnWidth(2,balanceWidth);
-	balanceLabel->setBounds(boundary, getHeight()-boundary-balanceHeight,getWidth()-2*boundary, balanceHeight);
+	balanceLabel->setBounds(boundary, getHeight()-boundary-balanceHeight,getWidth()-2*boundary-scrollbarWidth, balanceHeight);
 	balanceLabel->setFont(balanceHeight*0.7f);
 	balanceLabel->setJustificationType(Justification::centredRight);
 
