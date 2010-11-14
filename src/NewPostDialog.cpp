@@ -36,7 +36,7 @@ NewPostDialog::NewPostDialog(DataBase *db)
 	//virtPost->setExplicitFocusOrder(60);
 	//virtPost->setWantsKeyboardFocus(true);
 
-	centreWithSize(500,200);
+	centreWithSize(800,200);
 	setVisible(true);
 	setAlwaysOnTop(true);
 	//setFocusContainer(true);
@@ -79,17 +79,10 @@ void NewPostDialog::resized()
 
 	addButton->setBounds(getWidth()-2*buttonWidth-2*boundary ,getHeight()-boundary-buttonHeight, buttonWidth,buttonHeight);
 	endButton->setBounds(getWidth()-1*buttonWidth-1*boundary ,getHeight()-boundary-buttonHeight, buttonWidth,buttonHeight);
-	realPost->setBounds(boundary,boundary,getWidth()-2*boundary,buttonHeight);
-	virtPost->setBounds(boundary,2*boundary+buttonHeight,getWidth()-2*boundary,buttonHeight);
+	realPost->setBounds(0,0,getWidth(),buttonHeight);
+	virtPost->setBounds(0,2*boundary+buttonHeight,getWidth(),buttonHeight);
 }
 
-// ==============================================================
-// ComboBoxListener
-/*void NewPostCom::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
-{
-
-}
-*/
 // ==============================================================
 // ButtonListener
 void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
@@ -98,6 +91,7 @@ void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
 	{
 		realPost->doPost();
 		virtPost->doPost();
+		firstTimeRealValChanged = true;
 	}
 	else if (endButton == buttonThatWasClicked)
 	{
@@ -117,7 +111,7 @@ void NewPostDialog::valChanged (NewPostCom* newPostCom, double val)
 {
 	if (newPostCom == realPost)
 	{
-		if (firstTimeRealValChanged)
+		if (firstTimeRealValChanged && val != 0)
 		{
 			virtPost->setVal(val);
 			firstTimeRealValChanged = false;

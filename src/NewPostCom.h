@@ -33,6 +33,7 @@ class NewPostCom :  public Component,
 private:
 	TextEditor* valEditor;
 	TextEditor* descEditor;
+	TextEditor* userEditor;
 	ComboBox*   accCombo;
 	DataBase* db;
 	DataBase::AccountType accType;

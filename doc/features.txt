@@ -34,9 +34,12 @@ Completed features:
 
 * Make accoount overview width dependent of existence of scrollbar
 
+* user on posts
 
 Feature backlog:
 =============================================================================
+
+* Remember window size while quitting
 
 * While adding post - add checkbox telling whether discrepancy is allowed.
 
@@ -52,7 +55,7 @@ Feature backlog:
 
 * Shortcut to account combo
 
-* Date and user on posts
+* Date on posts
 
 * Short cuts for different text columns. Maybe on a per account basis. 
   E.g. press F1 in user inserts "KBP" or F1 in Desc for account 

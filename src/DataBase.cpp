@@ -104,7 +104,7 @@ bool DataBase::isDataChanged() const
 
 bool DataBase::load()
 {
-    std::ifstream fin(currFile);
+    std::ifstream fin(currFile.toUTF8());
 
     YAML::Parser parser(fin);
     YAML::Node doc;
@@ -173,22 +173,17 @@ bool DataBase::save()
 	out << YAML::BeginMap;
 	out << YAML::Key << "Type";
 	out << YAML::Value << "Real";
-	//out << YAML::BeginMap;
 	out << YAML::Key <<  "Accounts";
 	out << YAML::Value ;
-	DBG(T("Saving Real accounts"));
 	if (realAccounts.size() > 0)
 	{
 		out << YAML::BeginSeq;
 		for (int acc = 0; acc < realAccounts.size(); acc++)
 		{
-			DBG("Saving account "+String(acc));
 			out << realAccounts[acc];
-			DBG("Done");
 		}
 		out << YAML::EndSeq;
 	}
-	DBG(T("Real acc. saved"));
 	out << YAML::EndMap;
 
 	out << YAML::BeginMap;
@@ -197,15 +192,12 @@ bool DataBase::save()
 
 	out << YAML::Key <<  "Accounts";
 	out << YAML::Value ;
-	DBG(T("Saving Real accounts"));
 	if (virtAccounts.size() > 0)
 	{
 		out << YAML::BeginSeq;
 		for (int acc = 0; acc < virtAccounts.size(); acc++)
 		{
-			DBG("Saving account"+String(acc));
 			out << virtAccounts[acc];
-			DBG(T("Done"));
 		}
 		out << YAML::EndSeq;
 	}
@@ -214,7 +206,7 @@ bool DataBase::save()
 
     // Output emitter to file (and std out)
 	std::cout << out.c_str() << std::endl;
-	std::ofstream fout(currFile) ;
+	std::ofstream fout(currFile.toUTF8()) ;
 	fout << out.c_str()  << std::endl;
 	fout.close();
 	dataChanged = false;

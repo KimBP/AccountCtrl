@@ -67,7 +67,6 @@ void Account::startValSet(double startVal)
 
 YAML::Emitter& operator << (YAML::Emitter& emitter, const Account& acc)
 {
-	DBG(T("Acco operator << #1"));
 	emitter << YAML::BeginMap;
 	emitter << YAML::Key <<  "Name";
 	emitter << YAML::Value << acc.nameGet().toUTF8();
@@ -89,7 +88,6 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, const Account& acc)
 
 YAML::Emitter& operator << (YAML::Emitter& emitter, const Account* acc)
 {
-	DBG(T("Acco operator << #2"));
 	emitter << YAML::BeginMap;
 	emitter << YAML::Key <<  "Name";
 	emitter << YAML::Value << acc->nameGet().toUTF8();
@@ -102,44 +100,23 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, const Account* acc)
 		emitter << YAML::BeginSeq;
 			for (int post = 0; post < acc->size(); post++)
 			{
-				DBG(T("Saving post ")+String(post));
 				emitter << acc->postGet(post);
-				DBG(T("Done"));
 			}
 			emitter << YAML::EndSeq;
 	}
 	emitter << YAML::EndMap;
-	DBG(T("Acc operator << #2 done"));
 }
-/*
-//void operator >> (const YAML::Node& node, Account& acc)
-{
-	String name;
-	double startVal;
-
-	DBG(T("Acco operator >> #1"));
-	node["Account"] >> name;
-	node["StartVal"] >> startVal;
-
-//	Account acc = new acc(name,startVal);
-
-}
-*/
 
 void operator >> (const YAML::Node& node, Account* acc)
 {
 	std::string name;
 	double startVal;
 
-	DBG(T("Acco operator >> #2"));
 	node["Name"] >> name;
-	DBG(T("Name streaming done:")+String(name.c_str()));
 	node["StartVal"] >>startVal;
-	DBG(T("Streaming done:"));
 
 	acc->nameSet(name.c_str());
 	acc->startValSet(startVal);
-	DBG(T("Exiting acco operator >> #2"));
 
 	if (node.FindValue("Posts"))
 	{

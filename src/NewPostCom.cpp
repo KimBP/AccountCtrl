@@ -15,6 +15,7 @@ NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
   , accCombo(0)
   , accType(accType)
   , newPostComListener(0)
+  , userEditor(0)
   , val(0)
 {
 	addAndMakeVisible(valEditor = new TextEditor(T("valEditor")));
@@ -33,6 +34,11 @@ NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
 	//descEditor->setExplicitFocusOrder(getExplicitFocusOrder()+8);
 	//descEditor->setWantsKeyboardFocus(true);
 
+	addAndMakeVisible(userEditor = new TextEditor(T("userEditor")));
+	userEditor->setMultiLine(false);
+	userEditor->setText(T("User"));
+	userEditor->setSelectAllWhenFocused(true);
+
     addAndMakeVisible(accCombo = new ComboBox(T("accCombo")));
 	for(int i=0; i < db->size(accType);i++)
 	{
@@ -42,7 +48,7 @@ NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
     accCombo->setWantsKeyboardFocus(true);
     //accCombo->setExplicitFocusOrder(getExplicitFocusOrder()+1);
 
-	centreWithSize(500,200);
+	//centreWithSize(800,200);
 	setVisible(true);
 	setAlwaysOnTop(true);
 }
@@ -63,11 +69,18 @@ void NewPostCom::resized()
 	static const int buttonHeight = 30;
 	static const int boundary = 10;
 	static const int valWidth = 80;
-	static const int descWidth = 160;
+    static const int accComboWidth = 160;
+    static const int userWidth = 60;
 
-  valEditor->setBounds(getWidth()-valWidth,0,valWidth, buttonHeight);
-  descEditor->setBounds(getWidth()-boundary-valWidth-descWidth,0,descWidth, buttonHeight);
-  accCombo->setBounds(0, 0, getWidth()-2*boundary-valWidth-descWidth, buttonHeight);
+    int descWidth = getWidth() - 5*boundary-accComboWidth-valWidth-userWidth;
+    int pos = boundary;
+    accCombo->setBounds(pos,0, accComboWidth,buttonHeight);
+    pos += boundary + accComboWidth;
+    userEditor->setBounds(pos,0, userWidth, buttonHeight);
+    pos += boundary + userWidth;
+    descEditor->setBounds(pos,0, descWidth, buttonHeight);
+    pos += boundary + descWidth;
+    valEditor->setBounds(pos,0, valWidth, buttonHeight);
 }
 
 void NewPostCom::visibilityChanged()
