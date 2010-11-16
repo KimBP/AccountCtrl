@@ -13,6 +13,7 @@ AccountOverview::AccountOverview(DataBase* db, DataBase::AccountType accType)
 , groupComponent(0)
 , table(0)
 , balanceLabel(0)
+, accOverviewListener(0)
 {
 	addAndMakeVisible(groupComponent = new GroupComponent(T("GroupComponent")+String(accType),accType == DataBase::RealAccount ? T("Accounts") : T("Virtual Accounts")));
 	addAndMakeVisible(table = new TableListBox(T("table"), this));
@@ -60,6 +61,11 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
 	g.setColour(Colours::black);
 	g.setFont (height * 0.7f);
 
+    if (isRowSelected)
+    {
+           g.fillAll (Colours::lightblue);
+    }
+
 	Account * acc = db->accountGet(accType,rowNumber);
 	if (COL_ACC_NAME == columnId)
 	{
@@ -89,4 +95,34 @@ void AccountOverview::paint ( Graphics& g)
     table->paint(g);
     groupComponent->paint(g);
 }
+
+void AccountOverview::deselectAllRows()
+{
+	table->deselectAllRows();
+
+}
+
+void AccountOverview::selectRow(int row)
+{
+	table->selectRow(row);
+}
+
+void AccountOverview::addListener(AccountOverviewListener *listener)
+{
+	DBG(T("AccountOverViewListener added"));
+	accOverviewListener = listener;
+}
+
+void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
+{
+	DBG(T("Item in accountOverview clicked"));
+	if (e.mods.isLeftButtonDown())
+	{
+		if (accOverviewListener)
+		{
+			accOverviewListener->rowSelected(this, row);
+		}
+	}
+}
+
 

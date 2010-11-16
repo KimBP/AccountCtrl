@@ -11,14 +11,33 @@
 #include "includes.h"
 #include "DataBase.h"
 
-class AccountOverview :  public Component, public TableListBoxModel
+class AccountOverview; // Forward declaration
+
+// =========================================================
+// Listener class
+class AccountOverviewListener
 {
+public:
+	AccountOverviewListener(){};
+	virtual ~AccountOverviewListener(){};
+
+	virtual void rowSelected(AccountOverview* accOverview, int row) = 0;
+};
+
+// =========================================================
+// Overview class
+class AccountOverview :  public Component,
+                         public TableListBoxModel
+{
+public:
+
 private:
 	DataBase *db;
 	DataBase::AccountType accType;
 	TableListBox *table;
 	GroupComponent *groupComponent;
 	Label *balanceLabel;
+	AccountOverviewListener *accOverviewListener;
 
 	enum {
 		COL_ACC_NAME=1,
@@ -46,6 +65,15 @@ public:
 	void paint ( Graphics& g);
 
 	void update();
+
+	// Publish TableListBox Function
+    void deselectAllRows();
+    void selectRow(int row);
+
+    void addListener(AccountOverviewListener *listener);
+	// ================================================
+	// Overrides TableListBoxModel
+	void cellClicked(int row, int colId, const MouseEvent& e);
 };
 
 #endif /* ACCOUNTOVERVIEW_H_ */

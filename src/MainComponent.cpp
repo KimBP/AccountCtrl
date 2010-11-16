@@ -31,16 +31,15 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
     comboAccountMbr->addListener (this);
 
     addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,0)));
-    DBG(T("account view created"));
 
     addAndMakeVisible(accountOverviewMbr = new AccountOverview(&db, DataBase::RealAccount));
-    DBG(T("real account overview created"));
+    accountOverviewMbr->addListener(this);
+
     addAndMakeVisible(virtAccountOverviewMbr = new AccountOverview(&db, DataBase::VirtualAccount));
-    DBG(T("vrtual account overview created"));
+    virtAccountOverviewMbr->addListener(this);
 
     addAndMakeVisible(unboundGroupMbr = new UnboundGroup(T("Unbound")));
     unboundGroupMbr->setVal(db.accountGroupBalance(DataBase::RealAccount)-db.accountGroupBalance(DataBase::VirtualAccount));
-    DBG(T("unbound overview created"));
 
     setSize (700, 400);
 }
@@ -94,11 +93,17 @@ void MainComponent::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
     	{ // It's a virtual account
           id = id - db.size(DataBase::RealAccount)-1;
           addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,id)));
+
+          accountOverviewMbr->deselectAllRows();
+          virtAccountOverviewMbr->selectRow(id);
     	}
     	else
-    	{
-    		id -= 1; // To get index starting from 0
-          addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::RealAccount,id)));
+    	{ // Real account
+     		id -= 1; // To get index starting from 0
+            addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::RealAccount,id)));
+
+    		virtAccountOverviewMbr->deselectAllRows();
+            accountOverviewMbr->selectRow(id);
     	}
     	resized();
     }
@@ -287,7 +292,7 @@ void MainComponent::update()
     unboundGroupMbr->setVal(db.accountGroupBalance(DataBase::RealAccount)-db.accountGroupBalance(DataBase::VirtualAccount));
 }
 
-void MainComponent::updateComboAccount()
+void MainComponent::updateComboAccount(int selectedId)
 {
 	// If not first time - better remove all entries first
 	comboAccountMbr->clear();
@@ -302,5 +307,32 @@ void MainComponent::updateComboAccount()
     {
     	comboAccountMbr->addItem (db.accountGet(DataBase::VirtualAccount,i)->nameGet(),i+1+db.size(DataBase::RealAccount));
     }
-    comboAccountMbr->setSelectedId (db.size(DataBase::RealAccount)+1);
+    if (selectedId == 0)
+    {
+    	selectedId = db.size(DataBase::RealAccount)+1;
+    }
+    comboAccountMbr->setSelectedId (selectedId);
+
+}
+
+
+void MainComponent::rowSelected(AccountOverview* accOverview, int row)
+{
+	DBG(T("rowSelected called"));
+	row++; // To comply with combo id counting
+
+	if(accOverview == accountOverviewMbr)
+	{
+		DBG(T("Selected row in real accs: ")+String(row))
+		virtAccountOverviewMbr->deselectAllRows();
+		updateComboAccount(row);
+		// Update combo
+	}
+	if(accOverview == virtAccountOverviewMbr)
+	{
+		DBG(T("Selected row in virt accs: ")+String(row))
+		accountOverviewMbr->deselectAllRows();
+		updateComboAccount(row+db.size(DataBase::RealAccount));
+		// Update combo
+	}
 }

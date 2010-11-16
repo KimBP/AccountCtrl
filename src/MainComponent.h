@@ -22,7 +22,8 @@ class MainComponent  : public Component,
                        public ButtonListener,
                        public ComboBoxListener,
                        public MenuBarModel,
-                       public ApplicationCommandTarget
+                       public ApplicationCommandTarget,
+                       public AccountOverviewListener
 {
 public:
     //==============================================================================
@@ -103,11 +104,17 @@ private:
 
 private:
     void update();
-    void updateComboAccount();
+    void updateComboAccount(int selectedId = 0); // id=0 means first virtual account
     //==============================================================================
     // (prevent copy constructor and operator= being generated..)
     MainComponent (const MainComponent&);
     const MainComponent& operator= (const MainComponent&);
+
+	// ==============================================================
+	// AccountOverviewListener
+    void rowSelected(AccountOverview* accOverview, int row);
+
+
 };
 
 

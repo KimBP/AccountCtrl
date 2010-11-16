@@ -33,6 +33,8 @@ Feature backlog:
 
 * Click on account in overview to select account view
 
+* Make different panes resizable
+
 * Remember window size while quitting
 
 * While adding post - add checkbox telling whether discrepancy is allowed.
