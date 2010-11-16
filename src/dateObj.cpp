@@ -17,7 +17,7 @@ dateObj::dateObj()
 
 	date_.day = pTm->tm_mday;
 	date_.month = pTm->tm_mon+1; // We go 1-12
-	date_.year = pTm->tm_year - 100; // We go from 2000
+	date_.year = pTm->tm_year + 1900;
 }
 
 dateObj::dateObj(dateType date)
@@ -114,4 +114,33 @@ String dateObj::getDateAsString() const
 
 	}
 	return dateStr;
+}
+
+dateObj dateObj::operator=(dateObj& rVal)
+{
+	date_ = rVal.date_;
+	format_ = rVal.format_;
+	separator_ = rVal.separator_;
+}
+
+YAML::Emitter& operator << (YAML::Emitter& emitter, const dateObj& date)
+{
+	emitter << YAML::Flow;
+	emitter << YAML::BeginSeq;
+		emitter << date.getYear() << date.getMonth() << date.getDay();
+	emitter << YAML::EndSeq;
+}
+
+void operator >> (const YAML::Node& node, dateObj* date)
+{
+	int year;
+	int month;
+	int day;
+
+	node[0] >> year;
+	node[1] >> month;
+	node[2] >> day;
+	date->setYear(year);
+	date->setMonth(month);
+	date->setDay(day);
 }

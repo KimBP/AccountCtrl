@@ -16,8 +16,7 @@
 
 //==============================================================================
 MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
-    : backupButtonMbr (0),
-      comboAccountMbr (0),
+    : comboAccountMbr (0),
       accountViewMbr(0),
       db(db),
       accountOverviewMbr(0),
@@ -25,18 +24,11 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
       unboundGroupMbr(0),
       mainWindow(mainWindow)
 {
-
-    addAndMakeVisible (backupButtonMbr = new TextButton (T("backupButton")));
-    backupButtonMbr->setButtonText (T("Backup"));
-    backupButtonMbr->addButtonListener (this);
-    DBG(T("backup button created"));
-
     addAndMakeVisible (comboAccountMbr = new ComboBox (T("comboAccount")));
     updateComboAccount();
     comboAccountMbr->setEditableText (false);
     comboAccountMbr->setJustificationType (Justification::centredLeft);
     comboAccountMbr->addListener (this);
-    DBG(T("combo created"));
 
     addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,0)));
     DBG(T("account view created"));
@@ -55,7 +47,6 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
 
 MainComponent::~MainComponent()
 {
-    deleteAndZero (backupButtonMbr);
     deleteAndZero (comboAccountMbr);
     deleteAndZero (accountViewMbr);
     deleteAndZero (accountOverviewMbr);
@@ -71,14 +62,12 @@ void MainComponent::paint (Graphics& g)
 
 void MainComponent::resized()
 {
-    backupButtonMbr->setBounds (getWidth() - 2*(buttonWidth+boundary), getHeight() - boundary- buttonHeight, buttonWidth, buttonHeight);
-
     comboAccountMbr->setBounds (boundary*2 + overViewWidth, boundary, comboWidth , buttonHeight);
 
     accountViewMbr->setBounds(2*boundary+overViewWidth,
 							  2*boundary+buttonHeight,
 							  getWidth()-3*boundary-overViewWidth,
-							  getHeight() -4*boundary-2*buttonHeight);
+							  getHeight() -3*boundary-buttonHeight);
 
     int overViewHeightTot = (getHeight() - 4*boundary - unboundHeigth);
     int accountsTotal = db.size(DataBase::RealAccount)+db.size(DataBase::VirtualAccount)+6 ;// For balance and borders
@@ -91,11 +80,6 @@ void MainComponent::resized()
 
 void MainComponent::buttonClicked (Button* buttonThatWasClicked)
 {
-
-//        JUCEApplication::quit();
-	if (buttonThatWasClicked == backupButtonMbr)
-    {
-    }
 }
 
 void MainComponent::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
@@ -179,35 +163,23 @@ void MainComponent::menuItemSelected(int menuItemID, int topLevelMenuIndex)
 	String text = T("menuItemSelected: ")+String(menuItemID);
 
 	text += T("Toplevel : ")+ String(topLevelMenuIndex);
-    // all our menu items are invoked automatically as commands, so no need to do
-    // anything in this callback
 }
 
 
 //==============================================================================
 ApplicationCommandTarget* MainComponent::getNextCommandTarget()
 {
-    // this will return the next parent component that is an ApplicationCommandTarget (in this
-    // case, there probably isn't one, but it's best to use this method in your own apps).
     return findFirstTargetParentComponent();
 }
 
 void MainComponent::getAllCommands(Array<CommandID>& commands)
 {
-//    const CommandID ids[] = { 	showOpen,
-//								showSave,
-//								showAddPost,
-//								showHelp,
-//								showAbout    };
-
     for(int i= showStartNotUsed+1; i < showEndNotUsed; i++)
     {
     	commands.add(i);
     }
-    //commands.add(StandardApplicationCommandIDs::quit);
-    //commands.addArray (ids, numElementsInArray (ids));
-
 }
+
 void MainComponent::getCommandInfo(CommandID commandID, ApplicationCommandInfo & result)
 {
     const String generalCategory (T("General"));
@@ -287,10 +259,6 @@ bool MainComponent::perform(const InvocationInfo& info)
         break;
     case StandardApplicationCommandIDs::quit:
     	DBG(T("Std quit called"));
-//    	break;
-//    case appQuit:
-//    	DBG(T("AppQuit called"));
-    	// Override standard quit behavior
     	break;
 
     default:
@@ -329,6 +297,7 @@ void MainComponent::updateComboAccount()
     {
     	comboAccountMbr->addItem (db.accountGet(DataBase::RealAccount,i)->nameGet(),i+1);
     }
+    comboAccountMbr->addSeparator();
     for(int i=0; i<db.size(DataBase::VirtualAccount);i++)
     {
     	comboAccountMbr->addItem (db.accountGet(DataBase::VirtualAccount,i)->nameGet(),i+1+db.size(DataBase::RealAccount));

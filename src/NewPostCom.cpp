@@ -48,7 +48,6 @@ NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
     accCombo->setWantsKeyboardFocus(true);
     //accCombo->setExplicitFocusOrder(getExplicitFocusOrder()+1);
 
-	//centreWithSize(800,200);
 	setVisible(true);
 	setAlwaysOnTop(true);
 }
@@ -101,16 +100,17 @@ void NewPostCom::setVal(double val)
 	valEditor->setText(String(val,2),true);
 }
 
-bool NewPostCom::doPost()
+bool NewPostCom::doPost(dateObj& date)
 {
 	double val = valEditor->getText().getDoubleValue();
 	if (0 == val)
 	{
 	  return false;
 	}
-	db->accountGet(accType,
-					accCombo->getSelectedId()-1)->addPost(
-								new Post(val,descEditor->getText(), T("Some user")));
+	Post *post = new Post(val,descEditor->getText(), userEditor->getText());
+	post->setDate(date);
+	db->accountGet(accType, accCombo->getSelectedId()-1)->addPost(post);
+
 	valEditor->setText("0.00");
 	db->setDataChanged(true);
 	return true;

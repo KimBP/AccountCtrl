@@ -12,6 +12,7 @@
 #include "DataBase.h"
 #include "Post.h"
 #include "Account.h"
+#include "dateObj.h"
 
 class NewPostCom; // Forward declaration
 
@@ -55,7 +56,7 @@ public:
 	// ComboBoxListener
 	void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
 
-	bool doPost();
+	bool doPost(dateObj& date);
 
 	// ==============================================================
 	// TextEditorListener

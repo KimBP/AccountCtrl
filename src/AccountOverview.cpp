@@ -17,8 +17,8 @@ AccountOverview::AccountOverview(DataBase* db, DataBase::AccountType accType)
 	addAndMakeVisible(groupComponent = new GroupComponent(T("GroupComponent")+String(accType),accType == DataBase::RealAccount ? T("Accounts") : T("Virtual Accounts")));
 	addAndMakeVisible(table = new TableListBox(T("table"), this));
 	table->setColour(ListBox::backgroundColourId,Colour(0xffc1d0ff));
-	table->getHeader()->addColumn(T("Account"), 1, 200, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(T("Balance"), 2, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(T("Account"), COL_ACC_NAME, 200, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(T("Balance"), COL_ACC_BAL, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
 	table->setHeaderHeight(0);
 
 	addAndMakeVisible(balanceLabel = new Label(T("balance"), String(db->accountGroupBalance(accType),2)+T("  ")));
@@ -61,13 +61,17 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
 	g.setFont (height * 0.7f);
 
 	Account * acc = db->accountGet(accType,rowNumber);
-	if (1 == columnId)
+	if (COL_ACC_NAME == columnId)
 	{
 		String text = acc->nameGet();
 		g.drawText(text,5,0,width,height, Justification::centredLeft,true);
 	}
-	if (2 == columnId)
+	if (COL_ACC_BAL == columnId)
 	{
+		if (acc->endValGet() < 0)
+		{
+			g.setColour(Colours::red);
+		}
 		String text= String (acc->endValGet(),2)+T("  ");
 		g.drawText (text,5,0,width, height, Justification::centredRight, true);
 	}

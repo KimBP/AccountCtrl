@@ -20,6 +20,11 @@ private:
 	GroupComponent *groupComponent;
 	Label *balanceLabel;
 
+	enum {
+		COL_ACC_NAME=1,
+		COL_ACC_BAL
+	};
+
 public:
 	AccountOverview(DataBase* db, DataBase::AccountType accType);
 

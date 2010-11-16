@@ -8,6 +8,7 @@
 #ifndef DATEOBJ_H_
 #define DATEOBJ_H_
 
+#include "yaml.h"
 #include "includes.h"
 
 class dateObj
@@ -56,6 +57,10 @@ public:
 
 	void setFormat(formatType format);
 	void setSeparator(separatorType separator);
+	dateObj operator=(dateObj& rVal);
 };
+
+YAML::Emitter& operator << (YAML::Emitter& emitter, const dateObj& date);
+void operator >> (const YAML::Node& node, dateObj* date);
 
 #endif /* DATEOBJ_H_ */

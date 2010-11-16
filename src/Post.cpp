@@ -50,6 +50,11 @@ const String Post::getUser() const
 	return user;
 }
 
+const dateObj& Post::getDate() const
+{
+	return date;
+}
+
 void Post::setValue(double val)
 {
 	value = val;
@@ -62,24 +67,18 @@ void Post::setUser(String user)
 {
 	this->user = user;
 }
-/*
-YAML::Emitter& operator << (YAML::Emitter& emitter, const Post& post)
+void Post::setDate(dateObj& date)
 {
-	emitter << YAML::BeginMap;
-	emitter << YAML::Key << "User" << YAML::Value << post.getUser().toUTF8();
-	emitter << YAML::Key << "Text" << YAML::Value << post.getDesc().toUTF8();
-	emitter << YAML::Key << "Value" << YAML::Value << String(post.getValue(),2).toUTF8();
-	emitter << YAML::EndMap;
-
-	return emitter;
+	this->date = date;
 }
-*/
+
 YAML::Emitter& operator << (YAML::Emitter& emitter, const Post* post)
 {
 	emitter << YAML::BeginMap;
-	emitter << YAML::Key << "User" << YAML::Value << post->getUser().toUTF8();
-	emitter << YAML::Key << "Text" << YAML::Value << post->getDesc().toUTF8();
-	emitter << YAML::Key << "Value" << YAML::Value << String(post->getValue(),2).toUTF8();
+		emitter << YAML::Key << "User" << YAML::Value << post->getUser().toUTF8();
+		emitter << YAML::Key << "Text" << YAML::Value << post->getDesc().toUTF8();
+		emitter << YAML::Key << "Value" << YAML::Value << String(post->getValue(),2).toUTF8();
+		emitter << YAML::Key << "Date" << YAML::Value << post->getDate();
 	emitter << YAML::EndMap;
 	return emitter;
 }
@@ -104,6 +103,12 @@ void operator >> (const YAML::Node& node, Post* post)
 		double value;
 		node["Value"]>>value;
 		post->setValue(value);
+	}
+	if (node.FindValue("Date"))
+	{
+		dateObj date;
+		node["Date"] >> &date;
+		post->setDate(date);
 	}
 
 }

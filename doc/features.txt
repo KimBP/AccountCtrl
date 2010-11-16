@@ -2,42 +2,36 @@ Completed features:
 =============================================================================
 * Main window with one visible account open. It must be selectable using a 
   drop down. Only unchecked posts are shown
-
 * An overview of the balance of all accounts.
-
 * A number showing difference between real and virtual accounts
-
 * Add menu in header
-
 * Add post feature.Suggested a pop up with a drop down for real and drop 
   down for virtual accounts. When an amount is entered for real it is 
   automatically transferred to virtual - but can be changed. 
   Entering 0 in any of them result in no post for actual account.
   Pressing OK removed pop up. Pressing OK-More restarts scenario
-
 * In add Posts, only update virt account with real accout value first time real
   account is changed
-
 * Add Add Account
-
-* While deleting posts it is easy to provoce a segmentation fault. Yes if deleting an account and then moving dialog window a paint() on main window is called. This will fail while trying to update deleted account. Solution is to only allow deletion of one account at a time
-
+* While deleting posts it is easy to provoce a segmentation fault. Yes if deleting an account and
+  then moving dialog window a paint() on main window is called. This will fail while trying to 
+  update deleted account. Solution is to only allow deletion of one account at a time
 * Real load and save of data
-
 * Remove accounts - what if account balance is not 0? Make a type selector, a checkbox saying
   whether delete of acconts with balance differen from 0 is allowed, 
   and a combobox containing the relevant accounts determined by the other components
-
 * Decide whether e.g. add post and delete posts should have an apply or an OK button
-
 * Make account overview height dependent of number of accounts
-
 * Make accoount overview width dependent of existence of scrollbar
-
 * user on posts
+* Date on posts
+* Separator in account drop down between real and virtual
+* Make negative numbers red in account overview
 
 Feature backlog:
 =============================================================================
+
+* Click on account in overview to select account view
 
 * Remember window size while quitting
 
@@ -47,15 +41,11 @@ Feature backlog:
 
 * Support danish characters
 
-* Make negative numbers red in account overview
-
 * Better navigation in "add Posts"
 
 * Shortcuts to menubar
 
 * Shortcut to account combo
-
-* Date on posts
 
 * Short cuts for different text columns. Maybe on a per account basis. 
   E.g. press F1 in user inserts "KBP" or F1 in Desc for account 
@@ -67,14 +57,14 @@ Feature backlog:
   features for the chosen account like, 'See all posts', 'check posts', 
   'clean posts'
 
-* Support for sub a* Make negative numbers red in account overview
+* Support for windows
 
-ccounts ? 
+* Support for sub accounts ? 
 
 * Budget feature 1: Apply an amount (individual) to each virtual account. 
 
 * Budget feature 2: Exactly one virtual account must have predefined expenses per month.
 
-* Internally operate on "ører" (100ører = 1 kr) to avoid caarying around doubles
+* Internally operate on "ører" (100ører = 1 kr) to avoid carrying around doubles
 
-* Detect when scrollbars are shown in accountViews and shrink width of table
+

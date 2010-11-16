@@ -11,6 +11,7 @@
 #include "includes.h"
 #include "DataBase.h"
 #include "NewPostCom.h"
+#include "DateComp.h"
 
 
 class NewPostDialog :  public Component,
@@ -24,6 +25,7 @@ private:
 	NewPostCom* realPost;
 	NewPostCom* virtPost;
 	DataBase*   db;
+	DateComp*   dateComp;
 	bool		firstTimeRealValChanged;
 
 public:

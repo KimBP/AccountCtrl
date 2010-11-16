@@ -40,6 +40,14 @@ private:
 	OwnedArray<PostView> postViewArr;
 	double startVal;
 
+	enum {
+		COL_DATE = 1,
+		COL_USER,
+		COL_DESC,
+		COL_VAL,
+		COL_BAL
+	};
+
 public:
 	AccountView(Account *account);
 	virtual ~AccountView();

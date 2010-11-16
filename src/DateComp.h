@@ -16,13 +16,30 @@ class DateComp : public Component,
 {
 private:
 	dateObj date_;
+	ComboBox* yearCombo;
+	ComboBox* monthCombo;
+	ComboBox* dayCombo;
+	int yearOffset;
+
 public:
 	DateComp();
-	DateComp(int year, int month, int date);
-
+	//DateComp(int year, int month, int date);
+	//
+	DateComp(dateObj& date);
 	virtual ~DateComp();
 
+    void paint (Graphics& g);
+    void resized();
+    void visibilityChanged();
 
+	// ==============================================================
+	// ComboBoxListener
+	void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
+	String getDateStr();
+	dateObj& getDate();
+
+private:
+	void updateDays();
 };
 
 #endif /* DATECOMP_H_ */

@@ -14,6 +14,7 @@ NewPostDialog::NewPostDialog(DataBase *db)
   , endButton(0)
   , realPost(0)
   , virtPost(0)
+  , dateComp(0)
   , firstTimeRealValChanged(true)
 {
 	addAndMakeVisible(addButton = new TextButton(T("Add"),T("addButton")));
@@ -36,6 +37,8 @@ NewPostDialog::NewPostDialog(DataBase *db)
 	//virtPost->setExplicitFocusOrder(60);
 	//virtPost->setWantsKeyboardFocus(true);
 
+	addAndMakeVisible(dateComp = new DateComp());
+
 	centreWithSize(800,200);
 	setVisible(true);
 	setAlwaysOnTop(true);
@@ -51,6 +54,7 @@ NewPostDialog::~NewPostDialog() {
 	  deleteAndZero(endButton);
 	  deleteAndZero(realPost);
 	  deleteAndZero(virtPost);
+	  deleteAndZero(dateComp);
 }
 
 void NewPostDialog::focusGained(FocusChangeType cause)
@@ -79,8 +83,9 @@ void NewPostDialog::resized()
 
 	addButton->setBounds(getWidth()-2*buttonWidth-2*boundary ,getHeight()-boundary-buttonHeight, buttonWidth,buttonHeight);
 	endButton->setBounds(getWidth()-1*buttonWidth-1*boundary ,getHeight()-boundary-buttonHeight, buttonWidth,buttonHeight);
-	realPost->setBounds(0,0,getWidth(),buttonHeight);
-	virtPost->setBounds(0,2*boundary+buttonHeight,getWidth(),buttonHeight);
+	dateComp->setBounds (0,getHeight()-boundary-buttonHeight, getWidth()-3*boundary-2*buttonWidth, buttonHeight);
+	realPost->setBounds (0,0,getWidth(),buttonHeight);
+	virtPost->setBounds (0,2*boundary+buttonHeight,getWidth(),buttonHeight);
 }
 
 // ==============================================================
@@ -89,8 +94,10 @@ void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
 {
 	if (addButton == buttonThatWasClicked)
 	{
-		realPost->doPost();
-		virtPost->doPost();
+		dateObj& date = dateComp->getDate();
+		DBG(T("Post date is : ")+dateComp->getDateStr());
+		realPost->doPost(date);
+		virtPost->doPost(date);
 		firstTimeRealValChanged = true;
 	}
 	else if (endButton == buttonThatWasClicked)

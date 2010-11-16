@@ -94,7 +94,6 @@ private:
     DataBase& db;
     ComponentBoundsConstrainer constrains;
     //==============================================================================
-    TextButton* backupButtonMbr;
     ComboBox* comboAccountMbr;
     AccountView* accountViewMbr;
     AccountOverview* accountOverviewMbr;

@@ -102,7 +102,7 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, const Account* acc)
 			{
 				emitter << acc->postGet(post);
 			}
-			emitter << YAML::EndSeq;
+		emitter << YAML::EndSeq;
 	}
 	emitter << YAML::EndMap;
 }

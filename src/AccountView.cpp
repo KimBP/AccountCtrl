@@ -23,10 +23,13 @@ AccountView::AccountView(Account *account)
 		table->setColour(ListBox::outlineColourId, Colours::grey);
 		table->setOutlineThickness(1);
 
-		table->getHeader()->addColumn(T("Desc"), 1, 200, 100,-1);
-		table->getHeader()->addColumn(T("User"), 2, 50, 25,-1);
-		table->getHeader()->addColumn(T("Value"), 3, 100, 50,-1);
-		table->getHeader()->addColumn(T("Balance"), 4, 100, 50,-1);
+		int colProperty = TableHeaderComponent::notSortable;
+
+		table->getHeader()->addColumn(T("Date"), COL_DATE, 80, 25,-1,colProperty);
+		table->getHeader()->addColumn(T("User"), COL_USER, 50, 25,-1,colProperty);
+		table->getHeader()->addColumn(T("Desc"), COL_DESC, 200, 100,-1,colProperty);
+		table->getHeader()->addColumn(T("Value"), COL_VAL, 100, 50,-1,colProperty);
+		table->getHeader()->addColumn(T("Balance"), COL_BAL, 100, 50,-1, colProperty);
 
 		for(int i=0; i< account->size(); i++)
 		{
@@ -45,6 +48,7 @@ AccountView::AccountView(Account *account)
 		{
 			curBalance = postViewArr[i]->balanceSet(curBalance);
 		}
+		table->autoSizeAllColumns();
 	}
 }
 
@@ -101,11 +105,11 @@ void AccountView::paintCell (	Graphics &g,
 
 	if (rowNumber == 0)
 	{
-		if (columnId == 1)
+		if (columnId == COL_DESC)
 		{
 			text=T("Primo Balance");
 		}
-		if (columnId == 4)
+		if (columnId == COL_BAL)
 		{
 			text=String(startVal,2)+T("  ");
 			just = Justification::centredRight;
@@ -118,17 +122,20 @@ void AccountView::paintCell (	Graphics &g,
 			PostView *postView = postViewArr[rowNumber-1];
 			switch (columnId)
 			{
-			case 1:
+			case COL_DATE:
+				text = postView->post->getDate().getDateAsString();
+				break;
+			case COL_DESC:
 				text = postView->post->getDesc();
 				break;
-			case 2:
+			case COL_USER:
 				text = postView->post->getUser();
 				break;
-			case 3:
+			case COL_VAL:
 				text = String(postView->post->getValue(),2)+T("  ");
 				just = Justification::centredRight;
 				break;
-			case 4:
+			case COL_BAL:
 				text= String(postView->balance,2)+T("  ");
 				just = Justification::centredRight;
 				break;
