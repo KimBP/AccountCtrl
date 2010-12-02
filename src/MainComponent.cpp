@@ -260,8 +260,17 @@ bool MainComponent::perform(const InvocationInfo& info)
     	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
     case showAbout:
-    	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
+    {
+    	String about;
+    	JUCEApplication *app = JUCEApplication::getInstance();
+    	about = app->getApplicationName() + T(" version ")+app->getApplicationVersion();
+    	about += "\n\n";
+    	about += T("Powered by JUCE\n\n");
+    	about += T("Ikke for kommerciel brug\n\n");
+    	about += T("Copright 2010 - Kim Bøndergaard");
+    	AlertWindow::showMessageBox (AlertWindow::InfoIcon, T("About Account Control"),about,T("OK"));
         break;
+    }
     case StandardApplicationCommandIDs::quit:
     	DBG(T("Std quit called"));
     	break;
@@ -318,19 +327,19 @@ void MainComponent::updateComboAccount(int selectedId)
 
 void MainComponent::rowSelected(AccountOverview* accOverview, int row)
 {
-	DBG(T("rowSelected called"));
+	//DBG(T("rowSelected called"));
 	row++; // To comply with combo id counting
 
 	if(accOverview == accountOverviewMbr)
 	{
-		DBG(T("Selected row in real accs: ")+String(row))
+		//DBG(T("Selected row in real accs: ")+String(row))
 		virtAccountOverviewMbr->deselectAllRows();
 		updateComboAccount(row);
 		// Update combo
 	}
 	if(accOverview == virtAccountOverviewMbr)
 	{
-		DBG(T("Selected row in virt accs: ")+String(row))
+		//DBG(T("Selected row in virt accs: ")+String(row))
 		accountOverviewMbr->deselectAllRows();
 		updateComboAccount(row+db.size(DataBase::RealAccount));
 		// Update combo

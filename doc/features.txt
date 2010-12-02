@@ -27,11 +27,16 @@ Completed features:
 * Date on posts
 * Separator in account drop down between real and virtual
 * Make negative numbers red in account overview
+* Click on account in overview to select account view
+* Make sort possible in AccountViews
 
 Feature backlog:
 =============================================================================
 
-* Click on account in overview to select account view
+* Make a check for polluted accounts at quit
+
+
+* Make a move money function
 
 * Make different panes resizable
 

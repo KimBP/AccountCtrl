@@ -27,7 +27,7 @@ public:
 	Post(double val, String desc, String user=T(""),bool checked=false);
 	virtual ~Post();
 
-	void check();
+	void check(bool check=true);
 	const bool isChecked() const;
 	const double getValue() const;
 	const String getDesc() const ;

@@ -28,8 +28,8 @@ Post::Post(double val, String desc, String user, bool checked)
 {
 }
 
-void Post::check(){
-	checked=true;
+void Post::check(bool check){
+	checked=check;
 };
 const bool Post::isChecked() const
 {
@@ -79,6 +79,7 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, const Post* post)
 		emitter << YAML::Key << "Text" << YAML::Value << post->getDesc().toUTF8();
 		emitter << YAML::Key << "Value" << YAML::Value << String(post->getValue(),2).toUTF8();
 		emitter << YAML::Key << "Date" << YAML::Value << post->getDate();
+		emitter << YAML::Key << "Checked" << YAML::Value << (post->isChecked() ? 1 : 0);
 	emitter << YAML::EndMap;
 	return emitter;
 }
@@ -109,6 +110,12 @@ void operator >> (const YAML::Node& node, Post* post)
 		dateObj date;
 		node["Date"] >> &date;
 		post->setDate(date);
+	}
+	if (node.FindValue("Checked"))
+	{
+		int checked;
+		node["Checked"] >> checked;
+		post->check(checked==1 ? true : false);
 	}
 
 }

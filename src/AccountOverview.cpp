@@ -6,6 +6,7 @@
  */
 
 #include "AccountOverview.h"
+#include "AccountView.h"
 
 AccountOverview::AccountOverview(DataBase* db, DataBase::AccountType accType)
 : db(db)
@@ -115,10 +116,55 @@ void AccountOverview::addListener(AccountOverviewListener *listener)
 
 void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
 {
-	DBG(T("Item in accountOverview clicked"));
-	if (e.mods.isLeftButtonDown())
+
+	if (accOverviewListener)
 	{
-		if (accOverviewListener)
+		accOverviewListener->rowSelected(this, row);
+	}
+
+	enum {
+		LIST_ALL=1,
+		REMOVE_CHECKED
+	};
+	if (e.mods.isRightButtonDown())
+	{
+		int width = 500;
+		int height = 700;
+
+		bool update=false;
+		PopupMenu m;
+		Account* acc = db->accountGet(accType, row);
+
+		m.addItem(LIST_ALL, "List all");
+		m.addItem(REMOVE_CHECKED, "Remove checked");
+		switch (m.showAt(e.getMouseDownScreenX(),e.getMouseDownScreenY()))
+		{
+		case REMOVE_CHECKED:
+		{
+			String infoText = T("This can't be undone\n");
+			       infoText += T("Press 'OK' to continue\n");
+			       infoText += T("Press 'Cancel' to regret\n");
+			bool res = AlertWindow::showOkCancelBox(AlertWindow::WarningIcon, T("Removing checked posts"),infoText);
+			if (res)
+			{
+				acc->removeChecked();
+				update=true;
+			}
+			break;
+		}
+		case LIST_ALL:
+		{
+			AccountView* accountView = new AccountView (acc,true,true,true);
+			accountView->setBounds(0,0,width, height);
+	    	DialogWindow::showModalDialog(acc->nameGet(), accountView, this, Colour (0xffc1d0ff),true,true,true);
+	    	update=true;
+			break;
+		}
+		default:
+			DBG(T("Nothing selected"));
+			break;
+		}
+		if (accOverviewListener && update)
 		{
 			accOverviewListener->rowSelected(this, row);
 		}

@@ -32,9 +32,18 @@ public:
 
     //==============================================================================
 
+
+    //==============================================================================
+    // Component overrides
     void paint (Graphics& g);
     void resized();
+
+    //==============================================================================
+    // ComboBoxListener overrides
     void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
+
+    //==============================================================================
+    // ButtonListener overrides
     void buttonClicked (Button* buttonThatWasClicked);
 
     ComponentBoundsConstrainer *const getConstrains();

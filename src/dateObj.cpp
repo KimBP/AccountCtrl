@@ -123,6 +123,38 @@ dateObj dateObj::operator=(dateObj& rVal)
 	separator_ = rVal.separator_;
 }
 
+bool dateObj::operator<(const dateObj& rVal) const
+{
+	if (date_.year < rVal.date_.year) return true;
+	if (date_.year > rVal.date_.year) return false;
+	// Same year then check month
+	if (date_.month < rVal.date_.month) return true;
+	if (date_.month > rVal.date_.month) return false;
+	// Also same month then check day
+	if (date_.day < rVal.date_.day) return true;
+	return false; // Either same or bigger
+}
+
+bool dateObj::operator>(const dateObj& rVal) const
+{
+	if (date_.year > rVal.date_.year) return true;
+	if (date_.year < rVal.date_.year) return false;
+	// Same year then check month
+	if (date_.month > rVal.date_.month) return true;
+	if (date_.month < rVal.date_.month) return false;
+	// Also same month then check day
+	if (date_.day > rVal.date_.day) return true;
+	return false; // Either same or bigger
+}
+
+bool dateObj::operator==(const dateObj& rVal) const
+{
+	if ((date_.year == rVal.date_.year) &&
+		(date_.month == rVal.date_.month) &&
+		(date_.day == rVal.date_.day)) return true;
+	return false;
+}
+
 YAML::Emitter& operator << (YAML::Emitter& emitter, const dateObj& date)
 {
 	emitter << YAML::Flow;

@@ -58,6 +58,9 @@ public:
 	void setFormat(formatType format);
 	void setSeparator(separatorType separator);
 	dateObj operator=(dateObj& rVal);
+	bool operator<(const dateObj& rVal) const;
+	bool operator>(const dateObj& rVal) const;
+	bool operator==(const dateObj& rVal) const;
 };
 
 YAML::Emitter& operator << (YAML::Emitter& emitter, const dateObj& date);

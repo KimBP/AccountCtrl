@@ -18,6 +18,7 @@ private:
 	OwnedArray<Post> postArr;   // Array containing all posts for this account
 	double startVal;			// The value at the account without any accounts
 	double endVal;				// The value when all account values are added to startVal
+    bool   polluted_;           // True if account data have changed
 
 public:
 	Account();
@@ -37,10 +38,16 @@ public:
     void checkPost(Post *post); // Checks specified post
 
     Post *postGet(int index) const ;
+
+    void removeChecked();
+
+    bool isPolluted() const;
+    void pollute();
+    void unpollute();
 };
 
-YAML::Emitter& operator << (YAML::Emitter& emitter, const Account& acc);
-YAML::Emitter& operator << (YAML::Emitter& emitter, const Account* acc);
+YAML::Emitter& operator << (YAML::Emitter& emitter, Account& acc);
+YAML::Emitter& operator << (YAML::Emitter& emitter, Account* acc);
 
 //void operator >> (const YAML::Node& node, Account& acc);
 void operator >> (const YAML::Node& node, Account* acc);

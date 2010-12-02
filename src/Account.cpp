@@ -11,12 +11,14 @@ Account::Account()
 : name(0)
   , startVal(0)
   , endVal(0)
+  , polluted_(0)
   {}
 
 Account::Account(String name, double startVal)
 : name(name)
   , startVal(startVal)
   , endVal(startVal)
+  , polluted_(0)
 {
 }
 
@@ -26,11 +28,13 @@ Account::~Account() {
 void Account::addPost(Post *post) {
 	postArr.add(post);
 	endVal += post->getValue();
+	polluted_ = true;
 }
 
 
 void Account::checkPost(Post *post) {
 	post->check();
+	polluted_ = true;
 }
 
 const double Account::endValGet() const
@@ -59,13 +63,51 @@ Post *Account::postGet(int index) const
 void Account::nameSet(String name)
 {
 	this->name = name;
+	polluted_=true;
 }
 void Account::startValSet(double startVal)
 {
+	endVal -= this->startVal;
+	endVal += startVal;
 	this->startVal = startVal;
+	polluted_ = true;
 }
 
-YAML::Emitter& operator << (YAML::Emitter& emitter, const Account& acc)
+void Account::removeChecked()
+{
+	int idx=0;
+	Post *post = postArr[idx];
+	while (post)
+	{
+		if (post->isChecked())
+		{
+			startVal += post->getValue();
+			postArr.remove(idx);
+		}
+		else
+		{ // next
+			idx++;
+		}
+		post = postArr[idx];
+	}
+}
+
+bool Account::isPolluted() const
+{
+  return polluted_;
+}
+
+void Account::pollute()
+{
+	polluted_ = true;
+}
+
+void Account::unpollute()
+{
+	polluted_ = false;
+}
+
+YAML::Emitter& operator << (YAML::Emitter& emitter, Account& acc)
 {
 	emitter << YAML::BeginMap;
 	emitter << YAML::Key <<  "Name";
@@ -84,9 +126,10 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, const Account& acc)
 			emitter << YAML::EndSeq;
 	}
 	emitter << YAML::EndMap;
+	acc.unpollute();
 }
 
-YAML::Emitter& operator << (YAML::Emitter& emitter, const Account* acc)
+YAML::Emitter& operator << (YAML::Emitter& emitter, Account* acc)
 {
 	emitter << YAML::BeginMap;
 	emitter << YAML::Key <<  "Name";
@@ -105,6 +148,7 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, const Account* acc)
 		emitter << YAML::EndSeq;
 	}
 	emitter << YAML::EndMap;
+	acc->unpollute();
 }
 
 void operator >> (const YAML::Node& node, Account* acc)
@@ -128,6 +172,7 @@ void operator >> (const YAML::Node& node, Account* acc)
 			acc->addPost(post);
 		}
 	}
+	acc->unpollute();
 }
 
 
