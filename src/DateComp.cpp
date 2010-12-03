@@ -89,7 +89,6 @@ void DateComp::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 {
   if (comboBoxThatHasChanged == yearCombo)
   {
-	  DBG("Year Changed")
 	  date_.setYear(yearCombo->getSelectedId()-1+yearOffset);
 	  updateDays();
   }
@@ -119,10 +118,6 @@ void DateComp::updateDays()
 	dayCombo->setItemEnabled(29,true);
 	dayCombo->setItemEnabled(30,true);
 	dayCombo->setItemEnabled(31,true);
-	DBG(T("UpdateDays: "));
-	DBG(T("      Year: ")+String(date_.getYear()));
-	DBG(T("     Month: ")+String(date_.getMonth()));
-	DBG(T("       Day: ")+String(date_.getDay()));
 
 	int month = date_.getMonth();
 	if (month == 2 || month == 4 || month == 6 || month == 9 || month == 11)

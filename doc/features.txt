@@ -29,14 +29,12 @@ Completed features:
 * Make negative numbers red in account overview
 * Click on account in overview to select account view
 * Make sort possible in AccountViews
+* Make a move money function
 
 Feature backlog:
 =============================================================================
 
 * Make a check for polluted accounts at quit
-
-
-* Make a move money function
 
 * Make different panes resizable
 

@@ -15,8 +15,6 @@ UnboundGroup::UnboundGroup(const String & labelText)
    valLabel->setJustificationType(Justification::centredRight);
    setColour(GroupComponent::outlineColourId, Colours::black);
    setColour(GroupComponent::textColourId, Colours::black);
-
-   //table->setColour(ListBox::backgroundColourId,Colour(0xffc1d0ff));
 }
 
 UnboundGroup::~UnboundGroup() {

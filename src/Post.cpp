@@ -17,7 +17,7 @@ Post::Post()
 }
 
 Post::~Post() {
-	// TODO Auto-generated destructor stub
+
 }
 
 Post::Post(double val, String desc, String user, bool checked)

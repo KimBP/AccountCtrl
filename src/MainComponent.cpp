@@ -11,7 +11,7 @@
 #include "NewPostDialog.h"
 #include "AddAccountDialog.h"
 #include "DeleteAccountDialog.h"
-
+#include "MoveMoneyDialog.h"
 
 
 //==============================================================================
@@ -145,6 +145,7 @@ const PopupMenu MainComponent::getMenuForIndex(int menuIndex, const String& menu
 		case menuEdit:
 		{
 			menu.addCommandItem (commandManager, showAddPost);
+			menu.addCommandItem (commandManager, showMoveMoney);
 			menu.addSeparator();
 			menu.addCommandItem (commandManager, showAddAccount);
 			menu.addCommandItem (commandManager, showDeleteAccount);
@@ -206,6 +207,11 @@ void MainComponent::getCommandInfo(CommandID commandID, ApplicationCommandInfo &
         result.addDefaultKeypress (T('A'), ModifierKeys::commandModifier);
         break;
 
+    case showMoveMoney:
+    	result.setInfo (T("Move Money"), T("Move money between accounts"),generalCategory,0);
+    	result.addDefaultKeypress (T('M'), ModifierKeys::commandModifier);
+    	break;
+
     case showAddAccount:
     	result.setInfo(T("Add Account"),T("Create a new account"), generalCategory, 0);
     	result.addDefaultKeypress (T('N'), ModifierKeys::commandModifier);
@@ -245,6 +251,10 @@ bool MainComponent::perform(const InvocationInfo& info)
     case showAddPost:
     	DialogWindow::showModalDialog(T("Add posts"), new NewPostDialog(&db), this, Colour (0xffc1d0ff),true);
     	//grabKeyboardFocus();
+    	update();
+    	break;
+    case showMoveMoney:
+    	DialogWindow::showModalDialog(T("Move money"), new MoveMoneyDialog(&db), this, Colour(0xffc1d0ff),true);
     	update();
     	break;
     case showAddAccount:
@@ -321,7 +331,6 @@ void MainComponent::updateComboAccount(int selectedId)
     	selectedId = db.size(DataBase::RealAccount)+1;
     }
     comboAccountMbr->setSelectedId (selectedId);
-
 }
 
 

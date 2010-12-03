@@ -109,7 +109,7 @@ public:
 
     const String getApplicationVersion()
     {
-        return T("0.20");
+        return T("0.21");
     }
 
     bool moreThanOneInstanceAllowed()
