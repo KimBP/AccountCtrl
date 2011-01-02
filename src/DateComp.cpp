@@ -43,20 +43,6 @@ DateComp::DateComp()
 	setVisible(true);
 }
 
-/*
-DateComp::DateComp(int year, int month, int date)
-{
-	date_.setYear(year);
-	date_.setMonth(month);
-	date_.setDate(date);
-}
-
-DateComp::DateComp(dateObj& date)
-{
-	date_ = date;
-}
-*/
-
 DateComp::~DateComp() {
 	  deleteAndZero(yearCombo);
 	  deleteAndZero(monthCombo);

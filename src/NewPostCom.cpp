@@ -29,14 +29,14 @@ NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
 
 	addAndMakeVisible(descEditor = new TextEditor(T("descEditor")));
 	descEditor->setMultiLine(false);
-	descEditor->setText(T("Enter your text here"));
+	descEditor->setText(TRANS("Enter your text here"));
 	descEditor->setSelectAllWhenFocused(true);
 	//descEditor->setExplicitFocusOrder(getExplicitFocusOrder()+8);
 	//descEditor->setWantsKeyboardFocus(true);
 
 	addAndMakeVisible(userEditor = new TextEditor(T("userEditor")));
 	userEditor->setMultiLine(false);
-	userEditor->setText(T("User"));
+	userEditor->setText(TRANS("User"));
 	userEditor->setSelectAllWhenFocused(true);
 
     addAndMakeVisible(accCombo = new ComboBox(T("accCombo")));
@@ -46,7 +46,6 @@ NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
 	}
 	accCombo->setSelectedId(1);
     accCombo->setWantsKeyboardFocus(true);
-    //accCombo->setExplicitFocusOrder(getExplicitFocusOrder()+1);
 
 	setVisible(true);
 	setAlwaysOnTop(true);

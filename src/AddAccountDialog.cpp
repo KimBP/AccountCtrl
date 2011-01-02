@@ -15,20 +15,20 @@ AddAccountDialog::AddAccountDialog(DataBase* db, DataBase::AccountType selected)
  , accNameEditor(0)
  , typeCombo(0)
 {
-	addAndMakeVisible(applyButton = new TextButton(T("Apply")));
+	addAndMakeVisible(applyButton = new TextButton(TRANS("Apply")));
     applyButton->addButtonListener(this);
 
-	addAndMakeVisible(cancelButton = new TextButton(T("Cancel")));
+	addAndMakeVisible(cancelButton = new TextButton(TRANS("Cancel")));
     cancelButton->addButtonListener(this);
 
 	addAndMakeVisible(accNameEditor = new TextEditor(T("accNameEditor")));
 	accNameEditor->setMultiLine(false);
-	accNameEditor->setText(T("enter name of new account"));
+	accNameEditor->setText(TRANS("enter name of new account"));
 	accNameEditor->setSelectAllWhenFocused(true);
 
 	addAndMakeVisible(typeCombo = new ComboBox(T("typeCombo")));
-	typeCombo->addItem(T("Real"),1);
-	typeCombo->addItem(T("Virtual"),2);
+	typeCombo->addItem(TRANS("Real"),1);
+	typeCombo->addItem(TRANS("Virtual"),2);
 	typeCombo->setSelectedId(selected == DataBase::RealAccount ? 1: 2);
     typeCombo->setWantsKeyboardFocus(true);
 
@@ -88,9 +88,9 @@ void AddAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 		if (false == db->accountCreate(accType, accountName))
 		{
 			AlertWindow::showMessageBox(AlertWindow::NoIcon,
-										T("Create account failed"),
-					                    T("Something failed while creating the account"),
-					                    T("OK"));
+										TRANS("Create account failed"),
+					                    TRANS("Something failed while creating the account"),
+					                    TRANS("OK"));
 		}
 		terminate = false;
 	}

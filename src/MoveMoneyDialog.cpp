@@ -31,18 +31,18 @@ MoveMoneyDialog::MoveMoneyDialog(DataBase *db)
 
 	addAndMakeVisible(descEditor = new TextEditor(T("descEditor")));
 	descEditor->setMultiLine(false);
-	descEditor->setText(T("Enter your text here"));
+	descEditor->setText(TRANS("Enter your text here"));
 	descEditor->setSelectAllWhenFocused(true);
 
 	addAndMakeVisible(userEditor = new TextEditor(T("userEditor")));
 	userEditor->setMultiLine(false);
-	userEditor->setText(T("User"));
+	userEditor->setText(TRANS("User"));
 	userEditor->setSelectAllWhenFocused(true);
 
-	addAndMakeVisible(addButton = new TextButton(T("Add"),T("addButton")));
+	addAndMakeVisible(addButton = new TextButton(TRANS("Add"),T("addButton")));
 	addButton->addButtonListener(this);
 
-	addAndMakeVisible(endButton = new TextButton(T("End"),T("endButton")));
+	addAndMakeVisible(endButton = new TextButton(TRANS("End"),T("endButton")));
 	endButton->addButtonListener(this);
 
 	addAndMakeVisible(dateComp = new DateComp());
@@ -59,10 +59,10 @@ MoveMoneyDialog::MoveMoneyDialog(DataBase *db)
 	toAccount->setJustificationType (Justification::centredLeft);
 	updateComboAccount(toAccount);
 
-	addAndMakeVisible(fromLabel = new Label (T("fromLabel"), T("from account:")));
+	addAndMakeVisible(fromLabel = new Label (T("fromLabel"), TRANS("from account:")));
 	fromLabel->attachToComponent(fromAccount, true);
 
-	addAndMakeVisible(toLabel = new Label (T("tLabel"), T("to account:")));
+	addAndMakeVisible(toLabel = new Label (T("tLabel"), TRANS("to account:")));
 	toLabel->attachToComponent(toAccount,true);
 
 	centreWithSize(550,5*boundary+4*buttonHeight);
@@ -139,7 +139,6 @@ void MoveMoneyDialog::updateComboAccount(ComboBox* combo, int selectedId)
 
 	if (combo == fromAccount)
 	{ // Add all entries
-		DBG(T("Updating fromAccount"));
 		for(int i=0; i<db->size(DataBase::RealAccount);i++)
 		{
 			combo->addItem (db->accountGet(DataBase::RealAccount,i)->nameGet(),i+1);
@@ -155,29 +154,17 @@ void MoveMoneyDialog::updateComboAccount(ComboBox* combo, int selectedId)
 		}
 		if (selectedId <= db->size(DataBase::RealAccount))
 		{
-			DBG(T("Setting accType to Real"));
 			accType = DataBase::RealAccount;
 		}
 		else
 		{
-			DBG(T("Setting accType to Virtual"));
 			accType = DataBase::VirtualAccount;
 		}
 	}
 	else if (combo == toAccount)
 	{
-		DBG(T("Updating toAccount"));
-		if (accType == DataBase::RealAccount)
-		{
-			DBG(T("accType is Real"));
-		}
-		else
-		{
-			DBG(T("accType is virtual"));
-		}
 		for (int i = 0; i < db->size(accType);i++)
 		{
-			DBG(T("Adding item")+db->accountGet(accType,i)->nameGet());
 			combo->addItem (db->accountGet(accType,i)->nameGet(),i+1);
 		}
 		if (selectedId == 0 || selectedId > db->size(accType))
@@ -194,18 +181,15 @@ void MoveMoneyDialog::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 {
 	if (comboBoxThatHasChanged == fromAccount)
 	{
-		DBG(T("From account changed"));
 		if ((accType == DataBase::RealAccount && fromAccount->getSelectedId() > db->size(accType)) ||
 				(accType == DataBase::VirtualAccount && fromAccount->getSelectedId() <= db->size(DataBase::RealAccount)))
 		{	// We have to change content of toAccount
 			if (accType == DataBase::RealAccount)
 			{
-				DBG(T("Change accType to Virtual"));
 				accType = DataBase::VirtualAccount;
 			}
 			else
 			{
-				DBG(T("Change accType to Real"));
 				accType = DataBase::RealAccount;
 			}
 			updateComboAccount(toAccount, toAccount->getSelectedId());
@@ -221,7 +205,6 @@ void MoveMoneyDialog::buttonClicked (Button* buttonThatWasClicked)
 	if (addButton == buttonThatWasClicked)
 	{
 		dateObj& date = dateComp->getDate();
-		DBG(T("Move date is : ")+dateComp->getDateStr());
 
 		// Better convert ',' to '.'
 		String valText = valEditor->getText().replaceCharacter(juce_wchar(','),juce_wchar('.'));
@@ -241,7 +224,6 @@ void MoveMoneyDialog::buttonClicked (Button* buttonThatWasClicked)
 		{
 			fromId -= db->size(DataBase::RealAccount);
 		}
-		DBG(T("Add from post - id ")+String (fromId));
 
 		db->accountGet(accType, fromId)->addPost(post);
 
@@ -249,7 +231,6 @@ void MoveMoneyDialog::buttonClicked (Button* buttonThatWasClicked)
 		post = new Post(val,descEditor->getText(), userEditor->getText());
 		post->setDate(date);
 		int toId = toAccount->getSelectedId()-1;
-		DBG(T("Add to post - id ")+String (toId));
 		db->accountGet(accType, toId)->addPost(post);
 		valEditor->setText("0.00");
 		db->setDataChanged(true);

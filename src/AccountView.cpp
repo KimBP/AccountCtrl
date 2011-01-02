@@ -32,14 +32,14 @@ AccountView::AccountView(Account *account,bool viewChecked, bool viewCheck, bool
 
 		int colProperty = TableHeaderComponent::defaultFlags;
 
-		table->getHeader()->addColumn(T("Date"), COL_DATE, 80, 25,-1,colProperty);
-		table->getHeader()->addColumn(T("User"), COL_USER, 50, 25,-1,colProperty);
-		table->getHeader()->addColumn(T("Desc"), COL_DESC, 200, 100,-1,colProperty);
-		table->getHeader()->addColumn(T("Value"), COL_VAL, 100, 50,-1,colProperty);
-		table->getHeader()->addColumn(T("Balance"), COL_BAL, 100, 50,-1, colProperty);
+		table->getHeader()->addColumn(TRANS("Date"), COL_DATE, 80, 25,-1,colProperty);
+		table->getHeader()->addColumn(TRANS("User"), COL_USER, 50, 25,-1,colProperty);
+		table->getHeader()->addColumn(TRANS("Desc"), COL_DESC, 200, 100,-1,colProperty);
+		table->getHeader()->addColumn(TRANS("Value"), COL_VAL, 100, 50,-1,colProperty);
+		table->getHeader()->addColumn(TRANS("Balance"), COL_BAL, 100, 50,-1, colProperty);
 		if(viewCheck_)
 		{
-			table->getHeader()->addColumn(T("Checked"), COL_CHECK, 40,40,-1, colProperty);
+			table->getHeader()->addColumn(TRANS("Checked"), COL_CHECK, 40,40,-1, colProperty);
 		}
 
 		if (!viewChecked_)
@@ -134,7 +134,7 @@ void AccountView::paintCell (	Graphics &g,
 	{
 		if (columnId == COL_DESC)
 		{
-			text=T("Primo Balance");
+			text=TRANS("Primo Balance");
 		}
 		if (columnId == COL_BAL)
 		{
@@ -186,20 +186,14 @@ Component *AccountView::refreshComponentForCell(int rowNumber, int columnId, boo
 		if (columnId == COL_CHECK)
 		{
 			PostView *postView = postViewArr[rowNumber-1];
-			//DBG(T("Refresh row: ")+String(rowNumber));
 			PostCheckButton *checkButton = static_cast<PostCheckButton*>(existingComponentToUpdate);
 			if (checkButton == 0)
 			{ // Component not yet created. Let's do that
 				checkButton = new PostCheckButton(postView->post, rowNumber);
 				checkButton->setClickingTogglesState(allowCheck_);
 				checkButton->addButtonListener(this);
-				//postCheckButtonCnt_++;
-				//DBG (T("Creating PostCheckButton number ")+String(postCheckButtonCnt_));
 			}
 			checkButton->setRowNumber(rowNumber);
-			//DBG(T("Post refresh: ")+postView->post->getDesc());
-			String status = (postView->post->isChecked() ? "Checked":"Unchecked");
-			//DBG(T("  State: ")+status);
 			checkButton->setToggleState(postView->post->isChecked(), false );
 			return checkButton;
 		}
@@ -228,13 +222,6 @@ void AccountView::buttonClicked (Button* buttonThatWasClicked)
 
 	Post *post = postViewArr[rowNumber-1]->post;
 	post->check(buttonThatWasClicked->getToggleState());
-
-	//DBG(T("Clicked line: ")+String(rowNumber));
-	//DBG(T("  For post: ")+post->getDesc());
-	String butStat = (buttonThatWasClicked->getToggleState()?"Clicked":"Not clicked");
-	//DBG(T("  Button state")+butStat);
-	String postStat = (post->isChecked() ? "Checked":"Unchecked");
-	//DBG(T("  Post State: ")+postStat);
 
 	account->pollute();
 }

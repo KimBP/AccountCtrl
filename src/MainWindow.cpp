@@ -8,17 +8,18 @@
 #include "MainWindow.h"
 #include "MainComponent.h"
 
-MainWindow::MainWindow(DataBase& db)
+MainWindow::MainWindow(DataBase& db, Options& options)
 : DocumentWindow (T("Account Control"),
                   Colours::lightgrey,
                   DocumentWindow::allButtons,
                   true)
+  , options_(options)
 {
 	commandManager = new ApplicationCommandManager();
 
 	// Create an instance of our main content component, and add it
 	// to our window.
-	MainComponent* const contentComponent = new MainComponent(this, db);
+	MainComponent* const contentComponent = new MainComponent(this, db, options_);
 
 	commandManager->registerAllCommandsForTarget (contentComponent);
 	commandManager->registerAllCommandsForTarget (JUCEApplication::getInstance());
@@ -37,7 +38,8 @@ MainWindow::MainWindow(DataBase& db)
     // changes, and send change messages accordingly.
     contentComponent->setApplicationCommandManagerToWatch (commandManager);
 
-	centreWithSize (getWidth(), getHeight());
+	//centreWithSize (options.widthGet(), options.heightGet());
+    centreWithSize(getWidth(), getHeight());
 
 	setVisible (true);
 	setResizable(true, true);
@@ -48,6 +50,13 @@ MainWindow::MainWindow(DataBase& db)
 
 MainWindow::~MainWindow() {}
 
+void MainWindow::resized()
+{
+	DBG(T("Main window resized:"));
+	DocumentWindow::resized();
+	options_.heightSet(getHeight());
+	options_.widthSet(getWidth());
+}
 //==============================================================================
 void MainWindow::closeButtonPressed()
 {

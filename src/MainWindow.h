@@ -10,21 +10,24 @@
 
 #include "includes.h"
 #include "DataBase.h"
+#include "Options.h"
 
-class MainWindow : 	public DocumentWindow/*,
-					public MenuBarModel,
-					public ApplicationCommandTarget*/
+class MainWindow : 	public DocumentWindow
 
 {
 public:
 	ApplicationCommandManager* commandManager;
 
 public:
-	MainWindow(DataBase &db);
+	MainWindow(DataBase &db,Options &options);
 	virtual ~MainWindow();
+
+	void resized();
 
 	void closeButtonPressed();
 
+private:
+	Options& options_;
 };
 
 #endif /* MAINWINDOW_H_ */

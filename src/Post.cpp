@@ -90,13 +90,15 @@ void operator >> (const YAML::Node& node, Post* post)
 	{
 		std::string user;
 		node["User"]>>user;
-		post->setUser(user.c_str());
+		String juceUser = String::fromUTF8(user.c_str());
+		post->setUser(juceUser);
 	}
 	if (node.FindValue("Text"))
 	{
 		std::string text;
 		node["Text"]>>text;
-		post->setDesc(text.c_str());
+		String juceText = String::fromUTF8(text.c_str());
+		post->setDesc(juceText);
 
 	}
 	if (node.FindValue("Value"))

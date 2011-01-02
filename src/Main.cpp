@@ -13,6 +13,7 @@
 #include "MainComponent.h"
 #include "DataBase.h"
 #include "MainWindow.h"
+#include "Options.h"
 
 //==============================================================================
 /** This is the application object that is started up when Juce starts. It handles
@@ -29,7 +30,8 @@ class AccountCtrlApplication : public JUCEApplication
        initialised, so any embedded objects would also get constructed too soon.
    */
 	MainWindow* mainWindow;
-	DataBase * db;
+	DataBase*   db;
+	Options*    options;
 
 public:
     //==============================================================================
@@ -52,8 +54,11 @@ public:
     //==============================================================================
     void initialise (const String& commandLine)
     {
+    	// Read resourse file
+    	options = new Options();
+
     	// Fetch data or initialize empty database
-    	db = new DataBase;
+    	db = new DataBase(options->dataFileGet());
 
     	if (!db->load())
     	{
@@ -61,7 +66,7 @@ public:
     	}
 
         // just create the main window...
-    	mainWindow = new MainWindow(*db);
+    	mainWindow = new MainWindow(*db, *options);
 
         /*  ..and now return, which will fall into to the main event
             dispatch loop, and this will run until something calls
@@ -81,21 +86,26 @@ public:
 
         if (db != 0)
         	delete db;
+
+        if (options != 0)
+        	delete options;
     }
 
     void systemRequestedQuit()
     {
-    	DBG(T("Requested quit"));
     	if (db->isDataChanged())
     	{
-    		DBG(T("Data changed"));
     		if (AlertWindow::showOkCancelBox(AlertWindow::NoIcon,
-											T("Save changes?"),
-											T("Press OK to save changes you've made")
-											,T("OK")))
+											TRANS("Save changes?"),
+											TRANS("Press OK to save changes you've made")
+											,TRANS("OK")))
     		{
     			db->save();
     		}
+    	}
+    	if (options->isDataChanged())
+    	{
+    		options->save();
     	}
    		JUCEApplication::getInstance()->quit();
 
@@ -109,7 +119,7 @@ public:
 
     const String getApplicationVersion()
     {
-        return T("0.21");
+        return T("0.22");
     }
 
     bool moreThanOneInstanceAllowed()

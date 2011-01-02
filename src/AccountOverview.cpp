@@ -110,7 +110,6 @@ void AccountOverview::selectRow(int row)
 
 void AccountOverview::addListener(AccountOverviewListener *listener)
 {
-	DBG(T("AccountOverViewListener added"));
 	accOverviewListener = listener;
 }
 
@@ -135,16 +134,19 @@ void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
 		PopupMenu m;
 		Account* acc = db->accountGet(accType, row);
 
-		m.addItem(LIST_ALL, "List all");
-		m.addItem(REMOVE_CHECKED, "Remove checked");
+		m.addItem(LIST_ALL, TRANS("List all"));
+		m.addItem(REMOVE_CHECKED, TRANS("Remove checked"));
 		switch (m.showAt(e.getMouseDownScreenX(),e.getMouseDownScreenY()))
 		{
 		case REMOVE_CHECKED:
 		{
-			String infoText = T("This can't be undone\n");
-			       infoText += T("Press 'OK' to continue\n");
-			       infoText += T("Press 'Cancel' to regret\n");
-			bool res = AlertWindow::showOkCancelBox(AlertWindow::WarningIcon, T("Removing checked posts"),infoText);
+			String infoText = TRANS("This can't be undone");
+				   infoText += T("\n");
+			       infoText += TRANS("Press 'OK' to continue");
+				   infoText += T("\n");
+			       infoText += TRANS("Press 'Cancel' to regret");
+				   infoText += T("\n");
+			bool res = AlertWindow::showOkCancelBox(AlertWindow::WarningIcon, TRANS("Removing checked posts"),infoText);
 			if (res)
 			{
 				acc->removeChecked();
@@ -161,7 +163,6 @@ void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
 			break;
 		}
 		default:
-			DBG(T("Nothing selected"));
 			break;
 		}
 		if (accOverviewListener && update)

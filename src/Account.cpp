@@ -158,8 +158,8 @@ void operator >> (const YAML::Node& node, Account* acc)
 
 	node["Name"] >> name;
 	node["StartVal"] >>startVal;
-
-	acc->nameSet(name.c_str());
+	String juceName = String::fromUTF8(name.c_str());
+	acc->nameSet(juceName);
 	acc->startValSet(startVal);
 
 	if (node.FindValue("Posts"))

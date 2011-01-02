@@ -68,15 +68,6 @@ private:
 		{
 			return rowId_;
 		}
-/*		void setPostBehind(Post* owner)
-		{
-			owner_ = owner;
-		}
-		Post *getPostBehind()
-		{
-			return owner_;
-		}
-*/
 	};
 	//==================================================================0
 

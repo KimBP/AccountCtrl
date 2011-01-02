@@ -30,6 +30,7 @@ Completed features:
 * Click on account in overview to select account view
 * Make sort possible in AccountViews
 * Make a move money function
+* Support for windows - also æøå versus UTF fixed. 
 
 Feature backlog:
 =============================================================================
@@ -43,8 +44,6 @@ Feature backlog:
 * While adding post - add checkbox telling whether discrepancy is allowed.
 
 * While adding post - if discrepancy add another virtual account row
-
-* Support danish characters
 
 * Better navigation in "add Posts"
 
@@ -62,7 +61,6 @@ Feature backlog:
   features for the chosen account like, 'See all posts', 'check posts', 
   'clean posts'
 
-* Support for windows
 
 * Support for sub accounts ? 
 

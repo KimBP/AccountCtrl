@@ -26,7 +26,7 @@ private:
     String currFile;
 
 public:
-	DataBase();
+	DataBase(String dataFile = T("data.yml"));
 	virtual ~DataBase();
 
 	int size(AccountType accType) const;

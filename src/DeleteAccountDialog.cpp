@@ -17,19 +17,19 @@ DeleteAccountDialog::DeleteAccountDialog(DataBase* db,
   , typeCombo(0)
   , accountCombo(0)
 {
-	addAndMakeVisible(okButton = new TextButton(T("OK")));
+	addAndMakeVisible(okButton = new TextButton(TRANS("OK")));
     okButton->addButtonListener(this);
 
-	addAndMakeVisible(cancelButton = new TextButton(T("Cancel")));
+	addAndMakeVisible(cancelButton = new TextButton(TRANS("Cancel")));
     cancelButton->addButtonListener(this);
 
-    addAndMakeVisible(acceptNonEmptyToggle = new ToggleButton(T("Accept Delete of none-empty account")));
+    addAndMakeVisible(acceptNonEmptyToggle = new ToggleButton(TRANS("Accept Delete of none-empty account")));
     acceptNonEmptyToggle->addButtonListener(this);
     acceptNonEmptyToggle->setToggleState(acceptNonEmpty, false);
 
 	addAndMakeVisible(typeCombo = new ComboBox(T("typeCombo")));
-	typeCombo->addItem(T("Real"),1);
-	typeCombo->addItem(T("Virtual"),2);
+	typeCombo->addItem(TRANS("Real"),1);
+	typeCombo->addItem(TRANS("Virtual"),2);
 	typeCombo->setSelectedId(selected == DataBase::RealAccount ? 1: 2);
     typeCombo->setWantsKeyboardFocus(true);
     typeCombo->addListener(this);
@@ -143,10 +143,10 @@ void DeleteAccountDialog::updateAccountCombo()
     		}
     	}
     }
-   	accountCombo->setTextWhenNoChoicesAvailable(T("No empty accounts to delete"));
+   	accountCombo->setTextWhenNoChoicesAvailable(TRANS("No empty accounts to delete"));
     if (disabledCnt != accountCombo->getNumItems())
    	{
-    	accountCombo->setText(T("Select account to delete"));
+    	accountCombo->setText(TRANS("Select account to delete"));
     	okButton->setEnabled(true);
     }
     else

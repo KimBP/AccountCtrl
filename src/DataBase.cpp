@@ -10,9 +10,9 @@
 #include <iostream>
 #include <fstream>
 
-DataBase::DataBase()
+DataBase::DataBase(String dataFile)
 : dataChanged(false)
-  , currFile(T("data.yml"))
+  , currFile(dataFile)
 {
 }
 
@@ -130,37 +130,6 @@ bool DataBase::load()
 			}
    		}
    	}
-
-//	accountCreate(RealAccount,"Bank",12354);
-//	accountCreate(RealAccount,"Mastercard",-8000);
-//	accountCreate(RealAccount,"Jet");
-
-//	accountCreate(VirtualAccount,"Forbrug");
-//	accountCreate(VirtualAccount,"Budget");
-//	accountCreate(VirtualAccount,"Kim");
-//	accountCreate(VirtualAccount,"Lise Lotte");
-/*
-	// Setup some fake postings
-	realAccounts[0]->addPost(new Post(23456.78,T("Løn"),T("KBP")));
-	realAccounts[0]->addPost(new Post(17654.32,T("Løn"),T("LLJ")));
-	realAccounts[0]->addPost(new Post(-100,T("Kvickly"),T("LLJ"),true));
-	realAccounts[0]->addPost(new Post(-3456.55,T("Mastercard")));
-	realAccounts[0]->addPost(new Post(-100,T("Telmore"),T("KBP"),true));
-
-	realAccounts[1]->addPost(new Post(-123.45,T("DSB"),T("KBP")));
-	realAccounts[1]->addPost(new Post(3456.55,T("Indbetalt")));
-	realAccounts[1]->addPost(new Post(-455.67,T("Oddervej"),T("KBP")));
-	realAccounts[1]->addPost(new Post(-512.13,T("Oddervej"),T("KBP"),true));
-
-	virtAccounts[0]->addPost(new Post(-413.43,T("Mad"),T("KBP")));
-	virtAccounts[0]->addPost(new Post(-814.99,T("Mad"),T("LLJ")));
-	virtAccounts[0]->addPost(new Post(-123.45,T("Mad"),T("KBP")));
-
-	virtAccounts[1]->addPost(new Post(21000,T("November")));
-	virtAccounts[1]->addPost(new Post(-918,T("Varme")));
-
-	virtAccounts[2]->addPost(new Post(100,T("Gave til Lise Lotte")));
-*/
 
 	return true;
 }

@@ -15,10 +15,11 @@
 
 
 //==============================================================================
-MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
+MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db, Options& options)
     : comboAccountMbr (0),
       accountViewMbr(0),
       db(db),
+      options(options),
       accountOverviewMbr(0),
       virtAccountOverviewMbr(0),
       unboundGroupMbr(0),
@@ -41,7 +42,8 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db)
     addAndMakeVisible(unboundGroupMbr = new UnboundGroup(T("Unbound")));
     unboundGroupMbr->setVal(db.accountGroupBalance(DataBase::RealAccount)-db.accountGroupBalance(DataBase::VirtualAccount));
 
-    setSize (700, 400);
+    setSize (options.widthGet(), options.heightGet());
+    //setSize(700,400);
 }
 
 MainComponent::~MainComponent()
@@ -115,9 +117,9 @@ const StringArray MainComponent::getMenuBarNames()
 {
 	// Order must follow MenuBarIds
     const tchar* const menuText[] = {
-    		T("File"),
-    		T("Edit"),
-    		T("Help"),
+    		TRANS("File"),
+    		TRANS("Edit"),
+    		TRANS("Help"),
     		0 };
 
     return StringArray ((const tchar**) menuText);
@@ -166,9 +168,8 @@ const PopupMenu MainComponent::getMenuForIndex(int menuIndex, const String& menu
 
 void MainComponent::menuItemSelected(int menuItemID, int topLevelMenuIndex)
 {
-	String text = T("menuItemSelected: ")+String(menuItemID);
-
-	text += T("Toplevel : ")+ String(topLevelMenuIndex);
+//	String text = T("menuItemSelected: ")+String(menuItemID);
+//	text += T("Toplevel : ")+ String(topLevelMenuIndex);
 }
 
 
@@ -193,42 +194,42 @@ void MainComponent::getCommandInfo(CommandID commandID, ApplicationCommandInfo &
     switch (commandID)
     {
     case showOpen:
-        result.setInfo (T("Open file"), T("Open file to read AccountCtrl data from"), generalCategory, 0);
+        result.setInfo (TRANS("Open file"), TRANS("Open file to read AccountCtrl data from"), generalCategory, 0);
         result.addDefaultKeypress (T('O'), ModifierKeys::commandModifier);
         break;
 
     case showSave:
-        result.setInfo (T("Save file"), T("Save current AccountCtrl data"), generalCategory, 0);
+        result.setInfo (TRANS("Save file"), TRANS("Save current AccountCtrl data"), generalCategory, 0);
         result.addDefaultKeypress (T('S'), ModifierKeys::commandModifier);
         break;
 
     case showAddPost:
-        result.setInfo (T("Add post"), T("Add new posts"), generalCategory, 0);
+        result.setInfo (TRANS("Add post"), TRANS("Add new posts"), generalCategory, 0);
         result.addDefaultKeypress (T('A'), ModifierKeys::commandModifier);
         break;
 
     case showMoveMoney:
-    	result.setInfo (T("Move Money"), T("Move money between accounts"),generalCategory,0);
+    	result.setInfo (TRANS("Move Money"), TRANS("Move money between accounts"),generalCategory,0);
     	result.addDefaultKeypress (T('M'), ModifierKeys::commandModifier);
     	break;
 
     case showAddAccount:
-    	result.setInfo(T("Add Account"),T("Create a new account"), generalCategory, 0);
+    	result.setInfo(TRANS("Add Account"),TRANS("Create a new account"), generalCategory, 0);
     	result.addDefaultKeypress (T('N'), ModifierKeys::commandModifier);
     	break;
 
     case showDeleteAccount:
-    	result.setInfo(T("Delete Account"),T("Delete an account"), generalCategory, 0);
+    	result.setInfo(TRANS("Delete Account"),TRANS("Delete an account"), generalCategory, 0);
     	result.addDefaultKeypress (T('D'), ModifierKeys::commandModifier);
     	break;
 
     case showHelp:
-        result.setInfo (T("Help"), T("Show Help"), generalCategory, 0);
+        result.setInfo (TRANS("Help"), TRANS("Show Help"), generalCategory, 0);
         result.addDefaultKeypress (T('H'), ModifierKeys::commandModifier);
         break;
 
     case showAbout:
-        result.setInfo (T("About"), T("Show Credits"), generalCategory, 0);
+        result.setInfo (TRANS("About"), TRANS("Show Credits"), generalCategory, 0);
         result.addDefaultKeypress (T('C'), ModifierKeys::commandModifier);
         break;
 
@@ -249,20 +250,20 @@ bool MainComponent::perform(const InvocationInfo& info)
     	//AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
     case showAddPost:
-    	DialogWindow::showModalDialog(T("Add posts"), new NewPostDialog(&db), this, Colour (0xffc1d0ff),true);
+    	DialogWindow::showModalDialog(TRANS("Add posts"), new NewPostDialog(&db), this, Colour (0xffc1d0ff),true);
     	//grabKeyboardFocus();
     	update();
     	break;
     case showMoveMoney:
-    	DialogWindow::showModalDialog(T("Move money"), new MoveMoneyDialog(&db), this, Colour(0xffc1d0ff),true);
+    	DialogWindow::showModalDialog(TRANS("Move money"), new MoveMoneyDialog(&db), this, Colour(0xffc1d0ff),true);
     	update();
     	break;
     case showAddAccount:
-    	DialogWindow::showModalDialog(T("Add account"), new AddAccountDialog(&db), this, Colour(0xffc1d0ff),true );
+    	DialogWindow::showModalDialog(TRANS("Add account"), new AddAccountDialog(&db), this, Colour(0xffc1d0ff),true );
     	update();
     	break;
     case showDeleteAccount:
-    	DialogWindow::showModalDialog(T("Delete account"), new DeleteAccountDialog(&db), this, Colour(0xffc1d0ff), true);
+    	DialogWindow::showModalDialog(TRANS("Delete account"), new DeleteAccountDialog(&db), this, Colour(0xffc1d0ff), true);
     	update();
         break;
 
@@ -275,14 +276,14 @@ bool MainComponent::perform(const InvocationInfo& info)
     	JUCEApplication *app = JUCEApplication::getInstance();
     	about = app->getApplicationName() + T(" version ")+app->getApplicationVersion();
     	about += "\n\n";
-    	about += T("Powered by JUCE\n\n");
-    	about += T("Ikke for kommerciel brug\n\n");
-    	about += T("Copright 2010 - Kim Bøndergaard");
-    	AlertWindow::showMessageBox (AlertWindow::InfoIcon, T("About Account Control"),about,T("OK"));
+    	about += TRANS("Powered by JUCE\n\n");
+    	about += TRANS("Not for commercial use");
+    	about += T("\n\n");
+    	about += TRANS("Copyright 2010 - Kim Boendergaard");
+    	AlertWindow::showMessageBox (AlertWindow::InfoIcon, TRANS("About Account Control"),about,T("OK"));
         break;
     }
     case StandardApplicationCommandIDs::quit:
-    	DBG(T("Std quit called"));
     	break;
 
     default:

@@ -11,6 +11,7 @@
 
 #include "includes.h"
 #include "DataBase.h"
+#include "Options.h"
 #include "AccountView.h"
 #include "AccountOverview.h"
 #include "UnboundGroup.h"
@@ -27,7 +28,7 @@ class MainComponent  : public Component,
 {
 public:
     //==============================================================================
-    MainComponent (MainWindow* mainWindow, DataBase& db);
+    MainComponent (MainWindow* mainWindow, DataBase& db, Options& options);
     ~MainComponent();
 
     //==============================================================================
@@ -103,6 +104,7 @@ private:
 
 private:
     DataBase& db;
+    Options& options;
     ComponentBoundsConstrainer constrains;
     //==============================================================================
     ComboBox* comboAccountMbr;

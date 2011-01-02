@@ -17,12 +17,12 @@ NewPostDialog::NewPostDialog(DataBase *db)
   , dateComp(0)
   , firstTimeRealValChanged(true)
 {
-	addAndMakeVisible(addButton = new TextButton(T("Add"),T("addButton")));
+	addAndMakeVisible(addButton = new TextButton(TRANS("Add"),T("addButton")));
 	addButton->addButtonListener(this);
 	//addButton->setExplicitFocusOrder(1);
 	//addButton->setWantsKeyboardFocus(true);
 
-	addAndMakeVisible(endButton = new TextButton(T("End"),T("endButton")));
+	addAndMakeVisible(endButton = new TextButton(TRANS("End"),T("endButton")));
 	endButton->addButtonListener(this);
     //endButton->setExplicitFocusOrder(99);
     //endButton->setWantsKeyboardFocus(true);
@@ -95,7 +95,6 @@ void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
 	if (addButton == buttonThatWasClicked)
 	{
 		dateObj& date = dateComp->getDate();
-		DBG(T("Post date is : ")+dateComp->getDateStr());
 		realPost->doPost(date);
 		virtPost->doPost(date);
 		firstTimeRealValChanged = true;
