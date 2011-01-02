@@ -39,6 +39,7 @@ private:
 	TextEditor* userEditor;
 	TextEditor* valEditor;
 	DataBase::AccountType accType;
+	bool		focusGiven;
 
 public:
 	MoveMoneyDialog(DataBase *db);

@@ -22,6 +22,7 @@ private:
 	ToggleButton* acceptNonEmptyToggle;
 	ComboBox* typeCombo;
 	ComboBox* accountCombo;
+	bool focusGiven;
 
 public:
 	DeleteAccountDialog(DataBase* db,

@@ -27,6 +27,7 @@ private:
 	DataBase*   db;
 	DateComp*   dateComp;
 	bool		firstTimeRealValChanged;
+	bool 		focusGiven;
 
 public:
 	NewPostDialog(DataBase *db);

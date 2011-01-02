@@ -14,6 +14,7 @@ AddAccountDialog::AddAccountDialog(DataBase* db, DataBase::AccountType selected)
  , cancelButton(0)
  , accNameEditor(0)
  , typeCombo(0)
+ , focusGiven(false)
 {
 	addAndMakeVisible(applyButton = new TextButton(TRANS("Apply")));
     applyButton->addButtonListener(this);
@@ -54,8 +55,13 @@ void AddAccountDialog::focusGained(FocusChangeType cause)
 }
 void AddAccountDialog::paint (Graphics& g)
 {
-
+	if (!focusGiven)
+	{
+		grabKeyboardFocus();
+		focusGiven = true;
+	}
 }
+
 void AddAccountDialog::resized()
 {
 	static const int buttonWidth = 80;

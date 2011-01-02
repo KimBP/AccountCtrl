@@ -16,6 +16,7 @@ NewPostDialog::NewPostDialog(DataBase *db)
   , virtPost(0)
   , dateComp(0)
   , firstTimeRealValChanged(true)
+  , focusGiven(false)
 {
 	addAndMakeVisible(addButton = new TextButton(TRANS("Add"),T("addButton")));
 	addButton->addButtonListener(this);
@@ -73,6 +74,11 @@ void NewPostDialog::visibilityChanged()
 }
 void NewPostDialog::paint (Graphics& g)
 {
+	if (!focusGiven)
+	{
+		grabKeyboardFocus();
+		focusGiven = true;
+	}
 }
 
 void NewPostDialog::resized()

@@ -31,6 +31,14 @@ Completed features:
 * Make sort possible in AccountViews
 * Make a move money function
 * Support for windows - also æøå versus UTF fixed. 
+* Language file support added.
+* Focus on pop updialogs New account, delete account, add post and move money correct.
+* Fixed problem with none null account in delete account dialog
+
+Bugs:
+=============================================================================
+* Not possible to select language
+
 
 Feature backlog:
 =============================================================================

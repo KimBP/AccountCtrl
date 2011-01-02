@@ -20,6 +20,7 @@ private:
 	TextButton *cancelButton;
 	TextEditor *accNameEditor;
 	ComboBox *typeCombo;
+	bool focusGiven;
 
 public:
 	AddAccountDialog(DataBase* db, DataBase::AccountType selected = DataBase::VirtualAccount);

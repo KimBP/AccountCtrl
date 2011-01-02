@@ -21,6 +21,7 @@ MoveMoneyDialog::MoveMoneyDialog(DataBase *db)
   , accType(DataBase::RealAccount)
   , fromLabel(0)
   , toLabel(0)
+  , focusGiven(false)
 {
 	addAndMakeVisible(valEditor = new TextEditor(T("valEditor")));
 	valEditor->setMultiLine(false);
@@ -92,6 +93,11 @@ void MoveMoneyDialog::visibilityChanged()
 }
 void MoveMoneyDialog::paint (Graphics& g)
 {
+	if (!focusGiven)
+	{
+		grabKeyboardFocus();
+		focusGiven = true;
+	}
 }
 
 void MoveMoneyDialog::resized()

@@ -16,6 +16,7 @@ DeleteAccountDialog::DeleteAccountDialog(DataBase* db,
   , acceptNonEmptyToggle(0)
   , typeCombo(0)
   , accountCombo(0)
+  , focusGiven(false)
 {
 	addAndMakeVisible(okButton = new TextButton(TRANS("OK")));
     okButton->addButtonListener(this);
@@ -59,7 +60,11 @@ void DeleteAccountDialog::focusGained(FocusChangeType cause)
 }
 void DeleteAccountDialog::paint (Graphics& g)
 {
-
+	if (!focusGiven)
+	{
+		grabKeyboardFocus();
+		focusGiven = true;
+	}
 }
 void DeleteAccountDialog::resized()
 {
@@ -132,16 +137,18 @@ void DeleteAccountDialog::updateAccountCombo()
     int disabledCnt=0;
 	for(int i=0; i< db->size(type);i++)
     {
-		accountCombo->addItem(db->accountGet(type,i)->nameGet(),i+1);
+		//accountCombo->addItem(db->accountGet(type,i)->nameGet(),i+1);
 
-    	if (! acceptNonEmptyToggle->getToggleState())
+    	if (!acceptNonEmptyToggle->getToggleState())
     	{
     		if (db->accountGet(type,i)->endValGet() != 0)
     		{
-				accountCombo->setItemEnabled(i+1, false);
+				//accountCombo->setItemEnabled(i+1, false);
 				disabledCnt++;
+    			continue;
     		}
     	}
+    	accountCombo->addItem(db->accountGet(type,i)->nameGet(),i+1);
     }
    	accountCombo->setTextWhenNoChoicesAvailable(TRANS("No empty accounts to delete"));
     if (disabledCnt != accountCombo->getNumItems())
