@@ -53,7 +53,9 @@ Feature backlog:
 
 * While adding post - if discrepancy add another virtual account row
 
-* Better navigation in "add Posts"
+* Better navigation in "add Posts", i.e. make shift tab work
+
+* Rename account
 
 * Shortcuts to menubar
 
@@ -70,12 +72,14 @@ Feature backlog:
   'clean posts'
 
 
-* Support for sub accounts ? 
+* Support for sub accounts ? By e.g. making a group feature. In accoutn view it must be an option whether to show groups or accounts within a group
 
 * Budget feature 1: Apply an amount (individual) to each virtual account. 
 
 * Budget feature 2: Exactly one virtual account must have predefined expenses per month.
 
 * Internally operate on "ører" (100ører = 1 kr) to avoid carrying around doubles
+
+* Budget feature 3: Make a (or up to 12 - one per month) predefined budget post(s) having any amount of accounts - each having a predefined ammount
 
 
