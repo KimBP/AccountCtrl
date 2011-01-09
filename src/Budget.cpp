@@ -7,129 +7,158 @@
 
 #include "Budget.h"
 
-Budget::Budget() : budgetName_(0), polluted_(false) {
 
+
+
+Budget::Budget(DataBase* db)
+: db(db)
+{
+	addAndMakeVisible(table = new TableListBox(T("budgetTable"), this));
+	table->setColour(ListBox::backgroundColourId,Colour(0xffc1d0ff));
+	table->getHeader()->addColumn(TRANS("Account"), COL_ACC, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(TRANS("Jan"), COL_JAN, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(TRANS("Feb"), COL_FEB, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(TRANS("Mar"), COL_MAR, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(TRANS("Apr"), COL_APR, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(TRANS("May"), COL_MAY, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(TRANS("Jun"), COL_JUN, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(TRANS("Jul"), COL_JUL, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(TRANS("Aug"), COL_AUG, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(TRANS("Sep"), COL_SEP, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(TRANS("Oct"), COL_OCT, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(TRANS("Nov"), COL_NOV, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader()->addColumn(TRANS("Dec"), COL_DEC, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
 }
 
 Budget::~Budget() {
-
+	deleteAndZero(table);
 }
 
-bool Budget::nameSet(String name)
+// ==============================================================================
+// Overloads TableListBoxModel
+int Budget::getNumRows()
 {
-	budgetName_ = name;
-	polluted_ = true;
-	return true;
-}
-
-bool Budget::nameGet(String &name) const
-{
-	if (String::empty != budgetName_)
+	if (table)
 	{
-		name = budgetName_;
-		return true;
+		return db->size(DataBase::RealAccount) + db->size(DataBase::VirtualAccount);//+1;
 	}
 	else
 	{
-		return false;
+		return 0;
+	}
+}
+void Budget::paintRowBackground (Graphics& g, int rowNumber, int width, int height, bool rowIsSelected)
+{
+    if (rowIsSelected)
+           g.fillAll (Colours::lightblue);
+}
+
+Account *Budget::getAccountFromRow(int rowNumber)
+{
+	if (rowNumber < db->size(DataBase::RealAccount))
+	{
+		return db->accountGet(DataBase::RealAccount, rowNumber);
+	}
+	else
+	{
+		int offset = db->size(DataBase::RealAccount);
+		return db->accountGet(DataBase::VirtualAccount, rowNumber - offset);
 	}
 }
 
-
-bool Budget::add(DataBase::AccountType type, String name, float val)
+void Budget::paintCell (Graphics &g, int rowNumber, int columnId, int width, int height, bool rowIsSelected)
 {
+    String text=T("");
+    Account *acc = getAccountFromRow(rowNumber);
+	Justification just = Justification::centredLeft;
 
-	if (nameClash(type, name) >= 0) return false;
+	g.setColour (Colours::black);
 
-	struct AccountBudget *accBudget = new struct AccountBudget;
-	accBudget->accountName_   = name;
-	accBudget->type_   = type;
-	accBudget->amount_ = val;
-
-	accounts_.add(accBudget);
-
-	polluted_ = true;
-	return true;
-}
-
-bool Budget::remove(DataBase::AccountType type, String name)
-{
-	for(int i = 0; i < accounts_.size(); i++)
+	if (columnId == COL_ACC)
 	{
-		if ((accounts_[i]->accountName_ == name) &&
-			(accounts_[i]->type_ == type))
-		{ // Found
-			accounts_.remove(i,true);
-			polluted_ = true;
-			return true;
-		}
+		text = acc->nameGet();
 	}
-	return false;
-}
-
-bool Budget::getByIdx(int idx, DataBase::AccountType* type, String& name, float *val) const
-{
-	if (idx >= accounts_.size()) return false;
-
-	name = accounts_[idx]->accountName_;
-	*val = accounts_[idx]->amount_;
-	*type = accounts_[idx]->type_;
-
-	return true;
-}
-
-bool Budget::changeByIdx(int idx, String name, float val)
-{
-	if (idx >= accounts_.size()) return false;
-	int clashIdx = nameClash(accounts_[idx]->type_, name);
-	if (clashIdx >= 0 && clashIdx != idx) return false;
-
-	accounts_[idx]->accountName_ = name;
-	accounts_[idx]->amount_ = val;
-	polluted_ = true;
-	return true;
-}
-
-int Budget::nameClash(DataBase::AccountType type, String name)
-{
-	for (int i= 0; i < accounts_.size(); i++)
+	else
 	{
-		if ((accounts_[i]->accountName_ == name) &&
-			(accounts_[i]->type_ == type))
+		just = Justification::centredRight;
+		if (acc->getBudget(columnId - COL_JAN)!= 0)
 		{
-			return i;
+			text = String(acc->getBudget(columnId - COL_JAN),2)+T("  ");
 		}
 	}
+	g.drawText(text,2,0,width-4, height, just, true);
+	g.fillRect (width-1,0,1,height);
+	g.setColour(Colours::black.withAlpha(0.2f));
 
-	return -1;
+
 }
-
-/*
-YAML::Emitter& operator << (YAML::Emitter& emitter, Budget* budget)
+Component *Budget::refreshComponentForCell(int rowNumber, int columnId, bool isRowSelected, Component* existingComponentToUpdate)
 {
-	emitter << YAML::BeginMap;
-	emitter << YAML::Key <<  "BudgetName";
-
-	emitter << YAML::Value << budget->nameGet().toUTF8();
-	if (acc->size() > 0)
+	if (columnId != COL_ACC)
 	{
-		emitter << YAML::Key << "Posts";
-		emitter << YAML::Value;
-		emitter << YAML::BeginSeq;
-			for (int post = 0; post < acc->size(); post++)
-			{
-				emitter << acc->postGet(post);
-			}
-		emitter << YAML::EndSeq;
+		Account *acc = getAccountFromRow(rowNumber);
+
+		BudgetEditor *budgetEditor = static_cast<BudgetEditor*>(existingComponentToUpdate);
+		if (budgetEditor == 0)
+		{ // Component not yet created. Let's do that
+			budgetEditor = new BudgetEditor(acc, rowNumber, columnId);
+			budgetEditor->setInputRestrictions(12,String("0123456789,.-"));
+			budgetEditor->addListener(this);
+			budgetEditor->setSelectAllWhenFocused(true);
+		}
+		budgetEditor->update(acc, rowNumber, columnId);
+		budgetEditor->setText(String(acc->getBudget(columnId-COL_JAN),2));
+		if (budgetEditor->getText() == String("0.00"))
+		{
+			budgetEditor->setText(String::empty);
+		}
+		return budgetEditor;
 	}
-	emitter << YAML::EndMap;
-	acc->unpollute();
-
-
+	return 0;
 }
 
-void operator >> (const YAML::Node& node, Budget* budget)
+void Budget::sortOrderChanged(int newSortColumnId, bool isForwards)
 {
 
 }
-*/
+
+
+void Budget::paint(Graphics &g)
+{
+}
+void Budget::resized()
+{
+	if (table)
+	{
+		int width = getWidth();
+		int height = getHeight();
+		table->setBounds(0,0,width,height);
+	}
+}
+
+// ==============================================================================
+// Overloads TextEditor::Listener
+void Budget::textEditorTextChanged (TextEditor &editor) {}
+void Budget::textEditorReturnKeyPressed (TextEditor &editor) {}
+void Budget::textEditorEscapeKeyPressed (TextEditor &editor) {}
+void Budget::textEditorFocusLost (TextEditor &editor)
+{
+	BudgetEditor &budgetEditor = static_cast<BudgetEditor&>(editor);
+
+	// Better convert ',' to '.'
+	String valText = budgetEditor.getText().replaceCharacter(juce_wchar(','),juce_wchar('.'));
+	double newVal = valText.getDoubleValue();
+	budgetEditor.setText(String(newVal,2));
+	if (budgetEditor.getText() == String("0.00"))
+	{
+		budgetEditor.setText(String::empty);
+	}
+
+	Account *acc = budgetEditor.getOwner();
+	int colId = budgetEditor.getColNumber();
+	if (newVal != acc->getBudget(colId - COL_JAN))
+	{
+		acc->setBudget(colId-COL_JAN, newVal);
+		acc->pollute();
+	}
+}

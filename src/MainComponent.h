@@ -62,6 +62,7 @@ private:
    		showMoveMoney,
    		showAddAccount,
    		showDeleteAccount,
+   		showBudget,
    		showHelp,
    		showAbout,
    		showEndNotUsed

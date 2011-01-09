@@ -8,47 +8,94 @@
 #ifndef BUDGET_H_
 #define BUDGET_H_
 
-#include "yaml.h"
 #include "includes.h"
 #include "DataBase.h"
 
-class Budget
+class Budget :	public Component,
+				public TableListBoxModel,
+				public TextEditorListener
 {
-	struct AccountBudget
-	{
-		String accountName_;
-		float amount_;
-		DataBase::AccountType type_;
+private:
+	enum {
+		COL_ACC = 1,
+		COL_JAN,
+		COL_FEB,
+		COL_MAR,
+		COL_APR,
+		COL_MAY,
+		COL_JUN,
+		COL_JUL,
+		COL_AUG,
+		COL_SEP,
+		COL_OCT,
+		COL_NOV,
+		COL_DEC
 	};
 
+	//==================================================================0
+	// Helper class
+	class BudgetEditor : public TextEditor
+	{
+	private:
+		int    rowId_;
+		int    colId_;
+		Account *owner_;
+
+	public:
+		BudgetEditor(Account* owner, int rowId, int colId /*, String val*/)
+		: TextEditor(String::empty)
+		, owner_(owner)
+		, rowId_(rowId)
+		, colId_(colId)
+		{
+		}
+		~BudgetEditor() {
+			//deleteAllChildren();
+		}
+		void update(Account* owner, int rowId, int colId)
+		{
+			owner_ = owner;
+			rowId_ = rowId;
+			colId_ = colId;
+		}
+		void setRowNumber(int rowId) { rowId_ = rowId; }
+		int getRowNumber() const { return rowId_; }
+		void setColNumber(int colId) { colId_ = colId; }
+		int getColNumber() const { return colId_; }
+		Account * getOwner() { return owner_; }
+	};
+	//==================================================================0
+
 public:
-	Budget();
+	Budget(DataBase* db);
 	virtual ~Budget();
 
-	bool nameSet(String name);
-	bool nameGet(String& name) const;
+	// ==============================================================================
+	// Overloads TableListBoxModel
+	int getNumRows();
+	void paintRowBackground (Graphics& g, int rowNumber, int width, int height, bool rowIsSelected);
+	void paintCell (Graphics &g, int rowNumber, int columnId, int width, int height, bool rowIsSelected);
+	Component *refreshComponentForCell(int rowNumber, int columnId, bool isRowSelected, Component* existingComponentToUpdate);
+	void sortOrderChanged(int newSortColumnId, bool isForwards);
 
-	int size() const { return accounts_.size(); }
+	void paint(Graphics &g);
+	void resized();
 
-	bool add(DataBase::AccountType type, String name, float val);
-	bool remove(DataBase::AccountType type, String name);
-	bool getByIdx(int idx, DataBase::AccountType *type, String& name, float *val) const;
-	bool changeByIdx(int idx, String name, float val);
+	// ==============================================================================
+	// Overloads TextEditorListener
+	virtual void textEditorTextChanged (TextEditor &editor);
+	virtual void textEditorReturnKeyPressed (TextEditor &editor);
+	virtual void textEditorEscapeKeyPressed (TextEditor &editor);
+	virtual void textEditorFocusLost (TextEditor &editor);
 
 private:
-	int nameClash(DataBase::AccountType type, String name);
+	Account *getAccountFromRow(int rowNumber);
 
 private:
-	String budgetName_;
-	OwnedArray<AccountBudget> accounts_;
-	bool polluted_;
+	DataBase *db;
+	TableListBox *table;
+
 };
-
-//YAML::Emitter& operator << (YAML::Emitter& emitter, Account& acc);
-YAML::Emitter& operator << (YAML::Emitter& emitter, Budget* budget);
-
-//void operator >> (const YAML::Node& node, Account& acc);
-void operator >> (const YAML::Node& node, Budget* budget);
 
 
 #endif /* BUDGET_H_ */

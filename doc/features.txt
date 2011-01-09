@@ -57,6 +57,10 @@ Feature backlog:
 
 * Rename account
 
+* Print of account
+
+* Print of overview
+
 * Shortcuts to menubar
 
 * Shortcut to account combo

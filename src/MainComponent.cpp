@@ -12,7 +12,7 @@
 #include "AddAccountDialog.h"
 #include "DeleteAccountDialog.h"
 #include "MoveMoneyDialog.h"
-
+#include "Budget.h"
 
 //==============================================================================
 MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db, Options& options)
@@ -151,6 +151,8 @@ const PopupMenu MainComponent::getMenuForIndex(int menuIndex, const String& menu
 			menu.addSeparator();
 			menu.addCommandItem (commandManager, showAddAccount);
 			menu.addCommandItem (commandManager, showDeleteAccount);
+			menu.addSeparator();
+			menu.addCommandItem (commandManager, showBudget);
 			break;
 		}
 		case menuHelp:
@@ -223,6 +225,11 @@ void MainComponent::getCommandInfo(CommandID commandID, ApplicationCommandInfo &
     	result.addDefaultKeypress (T('D'), ModifierKeys::commandModifier);
     	break;
 
+    case showBudget:
+    	result.setInfo(TRANS("Edit Budget"),TRANS("Edit Budget"), generalCategory, 0);
+    	result.addDefaultKeypress (T('B'), ModifierKeys::commandModifier);
+    	break;
+
     case showHelp:
         result.setInfo (TRANS("Help"), TRANS("Show Help"), generalCategory, 0);
         result.addDefaultKeypress (T('H'), ModifierKeys::commandModifier);
@@ -267,9 +274,18 @@ bool MainComponent::perform(const InvocationInfo& info)
     	update();
         break;
 
+    case showBudget:
+    {
+    	Budget *budget = new Budget(&db);
+    	budget->setBounds(0,0,800, 600);
+    	DialogWindow::showModalDialog(TRANS("Edit Budget"), budget, this, Colour(0xffc1d0ff), true, true, true);
+    	update();
+    	break;
+    }
     case showHelp:
     	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
+
     case showAbout:
     {
     	String about;

@@ -12,7 +12,12 @@ Account::Account()
   , startVal(0)
   , endVal(0)
   , polluted_(0)
-  {}
+{
+	for(int i=0; i< maxBudgetIdx; i++)
+	{
+		budget_[i] = 0.0;
+	}
+}
 
 Account::Account(String name, double startVal)
 : name(name)
@@ -20,6 +25,10 @@ Account::Account(String name, double startVal)
   , endVal(startVal)
   , polluted_(0)
 {
+	for(int i=0; i< maxBudgetIdx; i++)
+	{
+		budget_[i] = 0.0;
+	}
 }
 
 Account::~Account() {
@@ -92,6 +101,27 @@ void Account::removeChecked()
 	}
 }
 
+double Account::getBudget(int idx) const
+{
+	if (idx < maxBudgetIdx)
+	{
+		return budget_[idx];
+	}
+	else
+	{
+		return 0.0;
+	}
+}
+
+void Account::setBudget(int idx, double val)
+{
+	if (idx < maxBudgetIdx)
+	{
+		budget_[idx] = val;
+		polluted_ = true;
+	}
+}
+
 bool Account::isPolluted() const
 {
   return polluted_;
@@ -136,6 +166,16 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, Account* acc)
 	emitter << YAML::Value << acc->nameGet().toUTF8();
 	emitter << YAML::Key << "StartVal";
 	emitter << YAML::Value << acc->startValGet();
+	emitter << YAML::Key << "Budget";
+	emitter << YAML::Value ;
+		emitter << YAML::Flow;
+		emitter << YAML::BeginSeq;
+			for(int i = 0; i < Account::maxBudgetIdx; i++)
+			{
+				emitter << acc->getBudget(i);
+			}
+		emitter << YAML::EndSeq;
+
 	if (acc->size() > 0)
 	{
 		emitter << YAML::Key << "Posts";
@@ -161,7 +201,13 @@ void operator >> (const YAML::Node& node, Account* acc)
 	String juceName = String::fromUTF8(name.c_str());
 	acc->nameSet(juceName);
 	acc->startValSet(startVal);
-
+	if (node.FindValue("Budget"))
+	{
+		for (int i=0; i< Account::maxBudgetIdx; i++)
+		{
+			acc->setBudget(i, node["Budget"][i]);
+		}
+	}
 	if (node.FindValue("Posts"))
 	{
 		const YAML::Node& postNodes = node["Posts"];
