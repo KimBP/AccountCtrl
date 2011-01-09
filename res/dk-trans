@@ -67,4 +67,8 @@ countries: dk
 "Nov" = "Nov"
 "Dec" = "Dec"
 "Edit Budget" = "Rediger Budget"
-
+"Name clash" = "Navne sammenfald"
+"Account names must be unique" = "Konto navne skal være unikke"
+"Rename Account" = "Omdøb konto"
+"No accounts to rename" = "Ingen konti at omdøbe"
+"Select account to rename" = "Vælg konto at omdøbe"

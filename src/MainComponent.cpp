@@ -11,6 +11,7 @@
 #include "NewPostDialog.h"
 #include "AddAccountDialog.h"
 #include "DeleteAccountDialog.h"
+#include "RenameAccountDialog.h"
 #include "MoveMoneyDialog.h"
 #include "Budget.h"
 
@@ -151,6 +152,7 @@ const PopupMenu MainComponent::getMenuForIndex(int menuIndex, const String& menu
 			menu.addSeparator();
 			menu.addCommandItem (commandManager, showAddAccount);
 			menu.addCommandItem (commandManager, showDeleteAccount);
+			menu.addCommandItem (commandManager, showRenameAccount);
 			menu.addSeparator();
 			menu.addCommandItem (commandManager, showBudget);
 			break;
@@ -225,6 +227,11 @@ void MainComponent::getCommandInfo(CommandID commandID, ApplicationCommandInfo &
     	result.addDefaultKeypress (T('D'), ModifierKeys::commandModifier);
     	break;
 
+    case showRenameAccount:
+    	result.setInfo(TRANS("Rename Account"),TRANS("Rename account"), generalCategory, 0);
+    	result.addDefaultKeypress (T('R'), ModifierKeys::commandModifier);
+    	break;
+
     case showBudget:
     	result.setInfo(TRANS("Edit Budget"),TRANS("Edit Budget"), generalCategory, 0);
     	result.addDefaultKeypress (T('B'), ModifierKeys::commandModifier);
@@ -271,6 +278,11 @@ bool MainComponent::perform(const InvocationInfo& info)
     	break;
     case showDeleteAccount:
     	DialogWindow::showModalDialog(TRANS("Delete account"), new DeleteAccountDialog(&db), this, Colour(0xffc1d0ff), true);
+    	update();
+        break;
+
+    case showRenameAccount:
+    	DialogWindow::showModalDialog(TRANS("Rename account"), new RenameAccountDialog(&db), this, Colour(0xffc1d0ff), true);
     	update();
         break;
 
