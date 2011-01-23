@@ -91,7 +91,7 @@ String dateObj::getDateAsString() const
 	switch (format_)
 	{
 	case FORMAT_Y_M_D:
-		dateStr = String (date_.year) + sep +
+		dateStr = String (date_.year).formatted("%2s") + sep +
 				  String (date_.month) + sep +
 				  String (date_.day);
 		break;
@@ -114,6 +114,26 @@ String dateObj::getDateAsString() const
 
 	}
 	return dateStr;
+}
+
+String dateObj::getMonthAsString() const
+{
+	switch (date_.month)
+	{
+	case 0: return TRANS("January"); break;
+	case 1: return TRANS("February"); break;
+	case 2: return TRANS("Marts"); break;
+	case 3: return TRANS("April"); break;
+	case 4: return TRANS("May"); break;
+	case 5: return TRANS("June"); break;
+	case 6: return TRANS("July"); break;
+	case 7: return TRANS("August"); break;
+	case 8: return TRANS("September"); break;
+	case 9: return TRANS("October"); break;
+	case 10: return TRANS("November"); break;
+	case 11: return TRANS("December"); break;
+	default: return TRANS("Illegal month"); break;
+	}
 }
 
 dateObj dateObj::operator=(dateObj& rVal)

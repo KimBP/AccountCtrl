@@ -54,6 +54,7 @@ public:
 	int getDay(void) const;
 	dateType getDate(void) const;
 	String getDateAsString() const;
+    String getMonthAsString() const;
 
 	void setFormat(formatType format);
 	void setSeparator(separatorType separator);

@@ -39,6 +39,7 @@ Bugs:
 =============================================================================
 * Not possible to select language
 
+* When writing dates, month 1-9 should be shown as 01-09
 
 Feature backlog:
 =============================================================================

@@ -14,6 +14,7 @@
 #include "RenameAccountDialog.h"
 #include "MoveMoneyDialog.h"
 #include "Budget.h"
+#include "ApplyBudgetDialog.h"
 
 //==============================================================================
 MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db, Options& options)
@@ -150,6 +151,8 @@ const PopupMenu MainComponent::getMenuForIndex(int menuIndex, const String& menu
 			menu.addCommandItem (commandManager, showAddPost);
 			menu.addCommandItem (commandManager, showMoveMoney);
 			menu.addSeparator();
+			menu.addCommandItem (commandManager, showApplyBudget);
+			menu.addSeparator();
 			menu.addCommandItem (commandManager, showAddAccount);
 			menu.addCommandItem (commandManager, showDeleteAccount);
 			menu.addCommandItem (commandManager, showRenameAccount);
@@ -209,12 +212,17 @@ void MainComponent::getCommandInfo(CommandID commandID, ApplicationCommandInfo &
 
     case showAddPost:
         result.setInfo (TRANS("Add post"), TRANS("Add new posts"), generalCategory, 0);
-        result.addDefaultKeypress (T('A'), ModifierKeys::commandModifier);
+        result.addDefaultKeypress (T('P'), ModifierKeys::commandModifier);
         break;
 
     case showMoveMoney:
     	result.setInfo (TRANS("Move Money"), TRANS("Move money between accounts"),generalCategory,0);
     	result.addDefaultKeypress (T('M'), ModifierKeys::commandModifier);
+    	break;
+
+    case showApplyBudget:
+    	result.setInfo (TRANS("Apply Budget"), TRANS("Put monthly budget into accounts"),generalCategory,0);
+    	result.addDefaultKeypress (T('A'), ModifierKeys::commandModifier);
     	break;
 
     case showAddAccount:
@@ -272,6 +280,11 @@ bool MainComponent::perform(const InvocationInfo& info)
     	DialogWindow::showModalDialog(TRANS("Move money"), new MoveMoneyDialog(&db), this, Colour(0xffc1d0ff),true);
     	update();
     	break;
+    case showApplyBudget:
+    	DialogWindow::showModalDialog(TRANS("Apply Budget"), new ApplyBudgetDialog(&db), this, Colour(0xffc1d0ff), true);
+    	update();
+    	break;
+
     case showAddAccount:
     	DialogWindow::showModalDialog(TRANS("Add account"), new AddAccountDialog(&db), this, Colour(0xffc1d0ff),true );
     	update();

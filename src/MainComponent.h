@@ -60,6 +60,7 @@ private:
    		showSave,
    		showAddPost,
    		showMoveMoney,
+   		showApplyBudget,
    		showAddAccount,
    		showDeleteAccount,
    		showRenameAccount,

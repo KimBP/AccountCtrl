@@ -99,7 +99,24 @@ void DataBase::setDataChanged(bool changed)
 
 bool DataBase::isDataChanged() const
 {
-	return dataChanged;
+	if (dataChanged)
+	{
+		return true;
+	}
+	else
+	{
+		for(int i=0;i < realAccounts.size();i++)
+		{
+			if (realAccounts[i]->isPolluted())
+				return true;
+		}
+		for(int i=0;i < virtAccounts.size();i++)
+		{
+			if (virtAccounts[i]->isPolluted())
+				return true;
+		}
+	}
+	return false;
 }
 
 bool DataBase::load()
