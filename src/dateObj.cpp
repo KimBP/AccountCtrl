@@ -7,6 +7,10 @@
 
 #include "dateObj.h"
 #include <ctime>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+
 
 dateObj::dateObj()
 : format_(FORMAT_D_M_Y)
@@ -78,6 +82,7 @@ void dateObj::setSeparator(separatorType separator)
 String dateObj::getDateAsString() const
 {
 	String sep;
+	std::ostringstream strStream;
 	String dateStr;
 
 	switch (separator_)
@@ -91,28 +96,33 @@ String dateObj::getDateAsString() const
 	switch (format_)
 	{
 	case FORMAT_Y_M_D:
-		dateStr = String (date_.year).formatted("%2s") + sep +
-				  String (date_.month) + sep +
-				  String (date_.day);
+		strStream << std::setfill('0')
+				  << std::setw(2) << date_.year << sep
+				  << std::setw(2) << date_.month << sep
+				  << std::setw(2) << date_.day;
 		break;
 	case FORMAT_Y_D_M:
-	dateStr = String (date_.year) + sep +
-			  String (date_.day) + sep +
-			  String (date_.month);
+	strStream << std::setfill('0')
+			  << std::setw(2) << date_.year << sep
+			  << std::setw(2) << date_.day << sep
+			  << std::setw(2) << date_.month;
 	break;
 	case FORMAT_M_D_Y:
-	dateStr = String (date_.month) + sep +
-			  String (date_.day) + sep +
-			  String (date_.year);
+	strStream << std::setfill('0')
+			  << std::setw(2) << date_.month << sep
+			  << std::setw(2) << date_.day << sep
+			  << std::setw(2) << date_.year;
 	break;
 	case FORMAT_D_M_Y:
 	default:
-	dateStr = String (date_.day) + sep +
-			  String (date_.month) + sep +
-			  String (date_.year);
+	strStream << std::setfill('0')
+	          << std::setw(2) << date_.day << sep
+			  << std::setw(2) << date_.month << sep
+			  << std::setw(2) << date_.year;
 	break;
 
 	}
+	dateStr = strStream.str().c_str();
 	return dateStr;
 }
 

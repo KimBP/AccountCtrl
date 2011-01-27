@@ -34,17 +34,28 @@ Completed features:
 * Language file support added.
 * Focus on pop updialogs New account, delete account, add post and move money correct.
 * Fixed problem with none null account in delete account dialog
+* Fixed: When writing dates, month 1-9 should be shown as 01-09
+* Make a check for polluted accounts at quit
+* Rename account
+* Budget feature 3: Make a (or up to 12 - one per month) predefined budget post(s) having any 
+  amount of accounts - each having a predefined ammount
+* Right clicking an account in overview opens a pop up providing certain 
+  features for the chosen account like, 'See all posts', 'check posts', 
+  'clean posts'
+
+
 
 Bugs:
 =============================================================================
 * Not possible to select language
 
-* When writing dates, month 1-9 should be shown as 01-09
+* When prompted for save changes - Cancel button should be "no save" 
+  (maybe even add a "cancel quit" button)
 
 Feature backlog:
 =============================================================================
 
-* Make a check for polluted accounts at quit
+
 
 * Make different panes resizable
 
@@ -55,8 +66,6 @@ Feature backlog:
 * While adding post - if discrepancy add another virtual account row
 
 * Better navigation in "add Posts", i.e. make shift tab work
-
-* Rename account
 
 * Print of account
 
@@ -72,19 +81,12 @@ Feature backlog:
 
 * Number of columns visible configurable per account
 
-* Right clicking an account in overview opens a pop up providing certain 
-  features for the chosen account like, 'See all posts', 'check posts', 
-  'clean posts'
+* Feature to reorder listed accounts 
 
-
-* Support for sub accounts ? By e.g. making a group feature. In accoutn view it must be an option whether to show groups or accounts within a group
-
-* Budget feature 1: Apply an amount (individual) to each virtual account. 
+* Support for sub accounts ? By e.g. making a group feature. In account view it must be an option whether to show groups or accounts within a group
 
 * Budget feature 2: Exactly one virtual account must have predefined expenses per month.
 
 * Internally operate on "ører" (100ører = 1 kr) to avoid carrying around doubles
-
-* Budget feature 3: Make a (or up to 12 - one per month) predefined budget post(s) having any amount of accounts - each having a predefined ammount
 
 
