@@ -55,7 +55,11 @@ Bugs:
 Feature backlog:
 =============================================================================
 
+* Better navigation in "add Posts", i.e. make shift tab work
 
+* Some valuta calculation
+
+* Some addition/subtraction facilities in amount windows
 
 * Make different panes resizable
 
@@ -64,8 +68,6 @@ Feature backlog:
 * While adding post - add checkbox telling whether discrepancy is allowed.
 
 * While adding post - if discrepancy add another virtual account row
-
-* Better navigation in "add Posts", i.e. make shift tab work
 
 * Print of account
 

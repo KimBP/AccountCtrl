@@ -151,6 +151,8 @@ dateObj dateObj::operator=(dateObj& rVal)
 	date_ = rVal.date_;
 	format_ = rVal.format_;
 	separator_ = rVal.separator_;
+
+	return *this;
 }
 
 bool dateObj::operator<(const dateObj& rVal) const
@@ -191,6 +193,8 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, const dateObj& date)
 	emitter << YAML::BeginSeq;
 		emitter << date.getYear() << date.getMonth() << date.getDay();
 	emitter << YAML::EndSeq;
+
+	return emitter;
 }
 
 void operator >> (const YAML::Node& node, dateObj* date)

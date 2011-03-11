@@ -157,6 +157,8 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, Account& acc)
 	}
 	emitter << YAML::EndMap;
 	acc.unpollute();
+
+	return emitter;
 }
 
 YAML::Emitter& operator << (YAML::Emitter& emitter, Account* acc)
@@ -189,6 +191,7 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, Account* acc)
 	}
 	emitter << YAML::EndMap;
 	acc->unpollute();
+	return emitter;
 }
 
 void operator >> (const YAML::Node& node, Account* acc)
@@ -211,7 +214,7 @@ void operator >> (const YAML::Node& node, Account* acc)
 	if (node.FindValue("Posts"))
 	{
 		const YAML::Node& postNodes = node["Posts"];
-		for(int i=0; i < postNodes.size();i++)
+		for(unsigned int i=0; i < postNodes.size();i++)
 		{
 			Post *post = new Post();
 			postNodes[i] >> post;

@@ -127,12 +127,12 @@ bool DataBase::load()
     YAML::Node doc;
     parser.GetNextDocument(doc);
 
-   	for(int i=0;i < doc.size();i++)
+   	for(unsigned int i=0;i < doc.size();i++)
    	{
    		if(doc[i].FindValue("Accounts"))
    		{
 			const YAML::Node& accNodes = doc[i]["Accounts"];
-			for(int j=0; j < accNodes.size();j++)
+			for(unsigned int j=0; j < accNodes.size();j++)
 			{
 				Account *acc = new Account();
 				accNodes[j] >> acc;
