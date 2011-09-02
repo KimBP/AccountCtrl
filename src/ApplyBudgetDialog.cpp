@@ -91,6 +91,7 @@ void ApplyBudgetDialog::buttonClicked (Button* buttonThatWasClicked)
 
 		dateObj date;
 		date.setMonth(month);
+		date.setDay(1); // Alway go for the first day in month
 
 		String desc = TRANS("Budget for")+" "+date.getMonthAsString();
 		String user = TRANS("Budget");
