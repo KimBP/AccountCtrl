@@ -49,6 +49,9 @@ Completed features:
 
 Bugs:
 =============================================================================
+* An account text starting with ??? make next load throw an exception. 
+  One question marks e.g. in the end of a text is OK
+
 * Not possible to select language
 
 * When prompted for save changes - Cancel button should be "no save" 
