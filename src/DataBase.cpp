@@ -127,12 +127,23 @@ bool DataBase::load()
     YAML::Node doc;
     parser.GetNextDocument(doc);
 
-   	for(unsigned int i=0;i < doc.size();i++)
+    // First find config if it exist
+    for(int i=0; i < doc.size(); i++)
+    {
+    	if (doc[i]["Type"]=="Configurations")
+    	{
+    		int version;
+    		doc[i]["Version"] >> version;
+    		//if (version <)
+    		break;
+    	}
+    }
+   	for(int i=0;i < doc.size();i++)
    	{
    		if(doc[i].FindValue("Accounts"))
    		{
 			const YAML::Node& accNodes = doc[i]["Accounts"];
-			for(unsigned int j=0; j < accNodes.size();j++)
+			for(int j=0; j < accNodes.size();j++)
 			{
 				Account *acc = new Account();
 				accNodes[j] >> acc;
@@ -154,8 +165,25 @@ bool DataBase::load()
 bool DataBase::save()
 {
 	YAML::Emitter out;
-
+/*
 	out << YAML::BeginSeq;
+	out << YAML::Key << "BinVers";
+	out << YAML::Value << 12;
+	out << YAML::Key << "DataVers";
+	out << YAML::Value << 20;
+	out << YAML::EndSeq;
+*/
+	out << YAML::BeginSeq;
+
+	out << YAML::BeginMap;
+	out << YAML::Key << "Type";
+	out << YAML::Value << "Configurations";
+	out << YAML::Key << "Version";
+	out << YAML::Value << "130";
+
+	//out << YAML::EndSeq;
+	out << YAML::EndMap;
+
 	out << YAML::BeginMap;
 	out << YAML::Key << "Type";
 	out << YAML::Value << "Real";
