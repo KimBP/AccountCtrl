@@ -117,9 +117,24 @@ public:
         return T("Account Control");
     }
 
+private:
+    static int major;
+    static int minor;
+
+public:
+    const int getApplicationMajor()
+    {
+    	return major;
+    }
+
+    const int getApplicationMinor()
+    {
+    	return minor;
+    }
+
     const String getApplicationVersion()
     {
-        return T("0.28");
+        return String(major*100) + "." + String(minor);
     }
 
     bool moreThanOneInstanceAllowed()
@@ -132,6 +147,8 @@ public:
     }
 };
 
+int AccountCtrlApplication::major = 0;
+int AccountCtrlApplication::minor = 28;
 
 //==============================================================================
 // This macro creates the application's main() function..

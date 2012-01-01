@@ -7,19 +7,20 @@
 
 #include "Account.h"
 
-Account::Account()
+Account::Account(bool readDouble = false)
 : name(0)
   , startVal(0)
   , endVal(0)
   , polluted_(0)
+  , readDouble(readDouble)
 {
 	for(int i=0; i< maxBudgetIdx; i++)
 	{
-		budget_[i] = 0.0;
+		budget_[i] = 0;
 	}
 }
 
-Account::Account(String name, double startVal)
+Account::Account(String name, int startVal)
 : name(name)
   , startVal(startVal)
   , endVal(startVal)
@@ -27,7 +28,7 @@ Account::Account(String name, double startVal)
 {
 	for(int i=0; i< maxBudgetIdx; i++)
 	{
-		budget_[i] = 0.0;
+		budget_[i] = 0;
 	}
 }
 
@@ -46,11 +47,11 @@ void Account::checkPost(Post *post) {
 	polluted_ = true;
 }
 
-const double Account::endValGet() const
+const int Account::endValGet() const
 {
 	return endVal;
 }
-const double Account::startValGet() const
+const int Account::startValGet() const
 {
 	return startVal;
 }
@@ -74,7 +75,7 @@ void Account::nameSet(String name)
 	this->name = name;
 	polluted_=true;
 }
-void Account::startValSet(double startVal)
+void Account::startValSet(int startVal)
 {
 	endVal -= this->startVal;
 	endVal += startVal;
@@ -101,7 +102,7 @@ void Account::removeChecked()
 	}
 }
 
-double Account::getBudget(int idx) const
+int Account::getBudget(int idx) const
 {
 	if (idx < maxBudgetIdx)
 	{
@@ -109,11 +110,11 @@ double Account::getBudget(int idx) const
 	}
 	else
 	{
-		return 0.0;
+		return 0;
 	}
 }
 
-void Account::setBudget(int idx, double val)
+void Account::setBudget(int idx, int val)
 {
 	if (idx < maxBudgetIdx)
 	{
@@ -194,10 +195,19 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, Account* acc)
 void operator >> (const YAML::Node& node, Account* acc)
 {
 	std::string name;
-	double startVal;
+	int startVal;
+	if (readDouble)
+	{
+		double doubleStartVal;
+		node["StartVal"] >> doubleStartVal;
+		startVal = 100*doubleStartVal;
+	}
+	else
+	{
+		node["StartVal"] >>startVal;
+	}
 
 	node["Name"] >> name;
-	node["StartVal"] >>startVal;
 	String juceName = String::fromUTF8(name.c_str());
 	acc->nameSet(juceName);
 	acc->startValSet(startVal);

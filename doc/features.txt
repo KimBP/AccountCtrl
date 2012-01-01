@@ -55,7 +55,9 @@ Bugs:
 Feature backlog:
 =============================================================================
 
+* Make lck file to make network access possible
 
+* Add version to datafile
 
 * Make different panes resizable
 
