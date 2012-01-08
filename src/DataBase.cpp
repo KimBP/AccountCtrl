@@ -161,7 +161,7 @@ bool DataBase::load()
 	return true;
 }
 
-bool DataBase::save()
+bool DataBase::save(String version)
 {
 	YAML::Emitter out;
 	out << YAML::BeginSeq;
@@ -171,8 +171,7 @@ bool DataBase::save()
 	out << YAML::Value << "Configurations";
 	out << YAML::Key << "Version";
 
-//	int version = app->getApplicationMajor();
-	out << YAML::Value << "130";
+	out << YAML::Value << version.toUTF8();
 	out << YAML::EndMap;
 
 	out << YAML::BeginMap;

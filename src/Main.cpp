@@ -100,12 +100,12 @@ public:
 											TRANS("Press OK to save changes you've made")
 											,TRANS("OK")))
     		{
-    			db->save();
+    			db->save(getApplicationVersion());
     		}
     	}
     	if (options->isDataChanged())
     	{
-    		options->save();
+    		options->save(getApplicationMajor()*100 + getApplicationMinor());
     	}
    		JUCEApplication::getInstance()->quit();
 

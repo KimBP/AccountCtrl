@@ -23,7 +23,7 @@ public:
 	int heightGet() const;
 	bool isDataChanged() const;
 	Colour colourGet() const;
-	bool save();
+	bool save(int version);
 
 private:
 	String translationFileName_;
