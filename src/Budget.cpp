@@ -83,7 +83,9 @@ void Budget::paintCell (Graphics &g, int rowNumber, int columnId, int width, int
 		just = Justification::centredRight;
 		if (acc->getBudget(columnId - COL_JAN)!= 0)
 		{
-			text = String(acc->getBudget(columnId - COL_JAN),2)+T("  ");
+			double val = acc->getBudget(columnId - COL_JAN) / 100;
+			//text = String(acc->getBudget(columnId - COL_JAN),2)+T("  ");
+			text = String (val,2) + T("  ");
 		}
 	}
 	g.drawText(text,2,0,width-4, height, just, true);
@@ -107,7 +109,8 @@ Component *Budget::refreshComponentForCell(int rowNumber, int columnId, bool isR
 			budgetEditor->setSelectAllWhenFocused(true);
 		}
 		budgetEditor->update(acc, rowNumber, columnId);
-		budgetEditor->setText(String(acc->getBudget(columnId-COL_JAN),2));
+		double val = acc->getBudget(columnId-COL_JAN) / 100;
+		budgetEditor->setText(String(val,2));
 		if (budgetEditor->getText() == String("0.00"))
 		{
 			budgetEditor->setText(String::empty);

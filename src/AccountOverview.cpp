@@ -79,7 +79,8 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
 		{
 			g.setColour(Colours::red);
 		}
-		String text= String (acc->endValGet(),2)+T("  ");
+		double val = acc->endValGet() / 100;
+		String text= String (val, 2)+T("  ");
 		g.drawText (text,5,0,width, height, Justification::centredRight, true);
 	}
 }

@@ -128,13 +128,12 @@ bool DataBase::load()
     parser.GetNextDocument(doc);
 
     // First find config if it exist
+	int version = 0;
     for(int i=0; i < doc.size(); i++)
     {
     	if (doc[i]["Type"]=="Configurations")
     	{
-    		int version;
     		doc[i]["Version"] >> version;
-    		//if (version <)
     		break;
     	}
     }
@@ -145,7 +144,7 @@ bool DataBase::load()
 			const YAML::Node& accNodes = doc[i]["Accounts"];
 			for(int j=0; j < accNodes.size();j++)
 			{
-				Account *acc = new Account();
+				Account *acc = new Account(version < 40);
 				accNodes[j] >> acc;
 				if (doc[i]["Type"]=="Real")
 				{
@@ -165,23 +164,15 @@ bool DataBase::load()
 bool DataBase::save()
 {
 	YAML::Emitter out;
-/*
-	out << YAML::BeginSeq;
-	out << YAML::Key << "BinVers";
-	out << YAML::Value << 12;
-	out << YAML::Key << "DataVers";
-	out << YAML::Value << 20;
-	out << YAML::EndSeq;
-*/
 	out << YAML::BeginSeq;
 
 	out << YAML::BeginMap;
 	out << YAML::Key << "Type";
 	out << YAML::Value << "Configurations";
 	out << YAML::Key << "Version";
-	out << YAML::Value << "130";
 
-	//out << YAML::EndSeq;
+//	int version = app->getApplicationMajor();
+	out << YAML::Value << "130";
 	out << YAML::EndMap;
 
 	out << YAML::BeginMap;

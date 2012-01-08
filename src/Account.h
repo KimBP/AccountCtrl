@@ -13,28 +13,33 @@
 #include "Post.h"
 
 class Account {
+	friend YAML::Emitter& operator << (YAML::Emitter& emitter, Account& acc);
+	friend YAML::Emitter& operator << (YAML::Emitter& emitter, Account* acc);
+	friend void operator >> (const YAML::Node& node, Account* acc);
+
 public:
     const static int maxBudgetIdx=12;
 
 private:
 	String name;                // Name of account
 	OwnedArray<Post> postArr;   // Array containing all posts for this account
-	double startVal;			// The value at the account without any accounts
-	double endVal;				// The value when all account values are added to startVal
+	int startVal;			// The value at the account without any accounts
+	int endVal;				// The value when all account values are added to startVal
     bool   polluted_;           // True if account data have changed
-    double budget_[maxBudgetIdx];      // Holds a budget value for each month
+    int budget_[maxBudgetIdx];      // Holds a budget value for each month
+    bool readDouble;
 
 public:
-	Account();
-	Account(String name, double startVal=0);
+	Account(bool readDouble);
+	Account(String name, int startVal=0);
 	virtual ~Account();
 
 	void addPost(Post *post);
-	const double endValGet() const;
-	const double startValGet() const;
+	const int endValGet() const;
+	const int startValGet() const;
 
 	void nameSet(String name);
-	void startValSet(double startVal);
+	void startValSet(int startVal);
 
 	const String nameGet() const;
 	const int size() const;           		// Returns total number of posts
@@ -49,14 +54,14 @@ public:
     void pollute();
     void unpollute();
 
-    double getBudget(int idx) const;
-    void   setBudget(int idx, double val);
+    int getBudget(int idx) const;
+    void   setBudget(int idx, int val);
 };
 
-YAML::Emitter& operator << (YAML::Emitter& emitter, Account& acc);
-YAML::Emitter& operator << (YAML::Emitter& emitter, Account* acc);
+//YAML::Emitter& operator << (YAML::Emitter& emitter, Account& acc);
+//YAML::Emitter& operator << (YAML::Emitter& emitter, Account* acc);
 
 //void operator >> (const YAML::Node& node, Account& acc);
-void operator >> (const YAML::Node& node, Account* acc);
+//void operator >> (const YAML::Node& node, Account* acc);
 
 #endif /* ACCOUNT_H_ */
