@@ -44,6 +44,7 @@ Completed features:
   'clean posts'
 * While applying budget, transaction date should be selectable - or always go for the first in the month. Chosen to always go for the first.
 * Add version to datafile
+* Internally operate on "ører" (100ører = 1 kr) to avoid carrying around doubles
 
 
 
@@ -94,6 +95,5 @@ Feature backlog:
 
 * Budget feature 2: Exactly one virtual account must have predefined expenses per month.
 
-* Internally operate on "ører" (100ører = 1 kr) to avoid carrying around doubles
 
 

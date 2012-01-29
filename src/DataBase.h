@@ -38,7 +38,7 @@ public:
 	bool save(String version); // Save database to file
 
 	Account* accountGet(AccountType accType, int index) const;
-	double accountGroupBalance(AccountType accType) const;
+	int accountGroupBalance(AccountType accType) const;
 
 	bool isDataChanged() const;
 	void setDataChanged(bool changed);

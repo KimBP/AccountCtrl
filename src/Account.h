@@ -23,8 +23,8 @@ public:
 private:
 	String name;                // Name of account
 	OwnedArray<Post> postArr;   // Array containing all posts for this account
-	int startVal;			// The value at the account without any accounts
-	int endVal;				// The value when all account values are added to startVal
+	int startVal;			// The value at the account without any posts
+	int endVal;				// The value when all post values are added to startVal
     bool   polluted_;           // True if account data have changed
     int budget_[maxBudgetIdx];      // Holds a budget value for each month
     bool readDouble;

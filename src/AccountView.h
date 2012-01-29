@@ -31,14 +31,14 @@ private:
 	class PostView
 	{
 		public:
-			double balance;
+			int balance;
 			Post* post;
 
-			PostView(Post* post, double prevBalance = 0)
+			PostView(Post* post, int prevBalance = 0)
 			: post(post), balance(prevBalance+post->getValue())
 			{
 			}
-			double balanceSet(double prevBalance) {
+			int balanceSet(int prevBalance) {
 				return balance = prevBalance + post->getValue();
 			}
 	};
@@ -135,7 +135,7 @@ private:
 	TableListBox *table;
 
 	OwnedArray<PostView> postViewArr;
-	double startVal;
+	int startVal;
 	bool viewChecked_; // Should checked be included in list
 	bool viewCheck_;   // Should check status be shown
 	bool allowCheck_;  // Should check be modifyable - implicit enables viewCheck_

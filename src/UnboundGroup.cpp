@@ -6,6 +6,7 @@
  */
 
 #include "UnboundGroup.h"
+#include "Valeur.h"
 
 UnboundGroup::UnboundGroup(const String & labelText)
 : GroupComponent(T("UnboundGr"),labelText)
@@ -21,9 +22,9 @@ UnboundGroup::~UnboundGroup() {
 	deleteAndZero(valLabel);
 }
 
-void UnboundGroup::setVal(double val)
+void UnboundGroup::setVal(int val)
 {
-	valLabel->setText(String(val,2)+T("  "), true);
+	valLabel->setText(Valeur(val).asString(), true);
 }
 
 void UnboundGroup::resized()

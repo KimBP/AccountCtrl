@@ -9,6 +9,7 @@
 #define NEWPOSTCOM_H_
 
 #include "includes.h"
+#include "Valeur.h"
 #include "DataBase.h"
 #include "Post.h"
 #include "Account.h"
@@ -23,7 +24,7 @@ public:
 	NewPostComListener(){};
 	virtual ~NewPostComListener(){};
 
-	virtual void valChanged(NewPostCom* newPostCom, double val) = 0;
+	virtual void valChanged(NewPostCom* newPostCom, int val) = 0;
 };
 // =========================================================
 class NewPostCom :  public Component,
@@ -32,14 +33,14 @@ class NewPostCom :  public Component,
 {
 
 private:
-	TextEditor* valEditor;
+	ValeurEditor* valEditor;
 	TextEditor* descEditor;
 	TextEditor* userEditor;
 	ComboBox*   accCombo;
 	DataBase* db;
 	DataBase::AccountType accType;
 	NewPostComListener *newPostComListener;
-	double val;
+	int val;
 
 public:
 	NewPostCom(DataBase *db,DataBase::AccountType accType);
@@ -49,7 +50,7 @@ public:
     void resized();
     void visibilityChanged();
 
-    void setVal(double val);
+    void setVal(int val);
     void addListener(NewPostComListener *listener);
 
 	// ==============================================================

@@ -9,6 +9,7 @@
 #define BUDGET_H_
 
 #include "includes.h"
+#include "Valeur.h"
 #include "DataBase.h"
 
 class Budget :	public Component,
@@ -34,7 +35,7 @@ private:
 
 	//==================================================================0
 	// Helper class
-	class BudgetEditor : public TextEditor
+	class BudgetEditor : public ValeurEditor
 	{
 	private:
 		int    rowId_;
@@ -43,7 +44,8 @@ private:
 
 	public:
 		BudgetEditor(Account* owner, int rowId, int colId /*, String val*/)
-		: TextEditor(String::empty)
+		: ValeurEditor(String::empty)
+			//TextEditor(String::empty)
 		, owner_(owner)
 		, rowId_(rowId)
 		, colId_(colId)

@@ -7,6 +7,7 @@
 
 #include "AccountOverview.h"
 #include "AccountView.h"
+#include "Valeur.h"
 
 AccountOverview::AccountOverview(DataBase* db, DataBase::AccountType accType)
 : db(db)
@@ -23,7 +24,7 @@ AccountOverview::AccountOverview(DataBase* db, DataBase::AccountType accType)
 	table->getHeader()->addColumn(T("Balance"), COL_ACC_BAL, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
 	table->setHeaderHeight(0);
 
-	addAndMakeVisible(balanceLabel = new Label(T("balance"), String(db->accountGroupBalance(accType),2)+T("  ")));
+	addAndMakeVisible(balanceLabel = new Label(T("balance"), Valeur(db->accountGroupBalance(accType)).asString()));
 }
 
 AccountOverview::~AccountOverview() {
@@ -79,8 +80,7 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
 		{
 			g.setColour(Colours::red);
 		}
-		double val = acc->endValGet() / 100;
-		String text= String (val, 2)+T("  ");
+		String text = Valeur(acc->endValGet()).asString();
 		g.drawText (text,5,0,width, height, Justification::centredRight, true);
 	}
 }
@@ -88,7 +88,7 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
 void AccountOverview::update()
 {
 	table->updateContent();
-	balanceLabel->setText( String ( db->accountGroupBalance(accType),2) +T("  "),true);
+	balanceLabel->setText(Valeur(db->accountGroupBalance(accType)).asString(), true);
 	repaint();
 }
 

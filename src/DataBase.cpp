@@ -128,11 +128,12 @@ bool DataBase::load()
     parser.GetNextDocument(doc);
 
     // First find config if it exist
-	int version = 0;
+	double version = 0;
     for(int i=0; i < doc.size(); i++)
     {
     	if (doc[i]["Type"]=="Configurations")
     	{
+//    		version = doc[i]["Version"];
     		doc[i]["Version"] >> version;
     		break;
     	}
@@ -144,7 +145,7 @@ bool DataBase::load()
 			const YAML::Node& accNodes = doc[i]["Accounts"];
 			for(int j=0; j < accNodes.size();j++)
 			{
-				Account *acc = new Account(version < 40);
+				Account *acc = new Account(version < 0.42);
 				accNodes[j] >> acc;
 				if (doc[i]["Type"]=="Real")
 				{
@@ -239,9 +240,9 @@ Account* DataBase::accountGet(AccountType accType,int index) const
 	}
 }
 
-double DataBase::accountGroupBalance(AccountType accType) const
+int DataBase::accountGroupBalance(AccountType accType) const
 {
-	double sum=0;
+	int sum=0;
 
 	if (RealAccount == accType)
 	{

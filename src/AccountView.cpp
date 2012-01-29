@@ -6,6 +6,7 @@
  */
 
 #include "AccountView.h"
+#include "Valeur.h"
 
 AccountView::AccountView(Account *account,bool viewChecked, bool viewCheck, bool allowCheck)
 
@@ -78,7 +79,7 @@ AccountView::~AccountView()
 
 void AccountView::updateBalance()
 {
-	double curBalance = startVal;
+	int curBalance = startVal;
 	for(int i=0; i < postViewArr.size();i++)
 	{
 		curBalance = postViewArr[i]->balanceSet(curBalance);
@@ -138,7 +139,7 @@ void AccountView::paintCell (	Graphics &g,
 		}
 		if (columnId == COL_BAL)
 		{
-			text=String(startVal,2)+T("  ");
+			text = Valeur(startVal).asString();
 			just = Justification::centredRight;
 		}
 	}
@@ -159,13 +160,17 @@ void AccountView::paintCell (	Graphics &g,
 				text = postView->post->getUser();
 				break;
 			case COL_VAL:
-				text = String(postView->post->getValue(),2)+T("  ");
+			{
+				text = Valeur(postView->post->getValue()).asString();
 				just = Justification::centredRight;
 				break;
+			}
 			case COL_BAL:
-				text= String(postView->balance,2)+T("  ");
+			{
+				text = Valeur(postView->balance).asString();
 				just = Justification::centredRight;
 				break;
+			}
 			case COL_CHECK:
 				break; // This is custom component - handled by refreshComponentForCell
 			default:

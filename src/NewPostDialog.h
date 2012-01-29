@@ -50,7 +50,7 @@ public:
 
 	// ==============================================================
 	// NewPostComListener
-    void valChanged (NewPostCom* newPostCom, double val);
+    void valChanged (NewPostCom* newPostCom, int val);
 };
 
 #endif /* NEWPOSTDIALOG_H_ */

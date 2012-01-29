@@ -23,11 +23,12 @@ MoveMoneyDialog::MoveMoneyDialog(DataBase *db)
   , toLabel(0)
   , focusGiven(false)
 {
-	addAndMakeVisible(valEditor = new TextEditor(T("valEditor")));
-	valEditor->setMultiLine(false);
-	valEditor->setText(String("0.00"));
-	valEditor->setSelectAllWhenFocused(true);
-	valEditor->setInputRestrictions(0,String("0123456789.-,"));
+	addAndMakeVisible(valEditor = new ValeurEditor(T("valEditor")));
+	//valEditor->setMultiLine(false);
+    valEditor->setVal(0);
+	//valEditor->setText(String("0.00"));
+	//valEditor->setSelectAllWhenFocused(true);
+	//valEditor->setInputRestrictions(0,String("0123456789.-,"));
 	valEditor->addListener(this);
 
 	addAndMakeVisible(descEditor = new TextEditor(T("descEditor")));
@@ -213,10 +214,10 @@ void MoveMoneyDialog::buttonClicked (Button* buttonThatWasClicked)
 		dateObj& date = dateComp->getDate();
 
 		// Better convert ',' to '.'
-		String valText = valEditor->getText().replaceCharacter(juce_wchar(','),juce_wchar('.'));
-		double val = valText.getDoubleValue();
-		valEditor->setText(String(val,2));
-
+		//String valText = valEditor->getText().replaceCharacter(juce_wchar(','),juce_wchar('.'));
+		//double val = valText.getDoubleValue();
+		//valEditor->setText(String(val,2));
+		int val = valEditor->getVal();
 		if (0 == val)
 		{
 		  return; // Do nothing

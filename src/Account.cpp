@@ -226,7 +226,7 @@ void operator >> (const YAML::Node& node, Account* acc)
 		const YAML::Node& postNodes = node["Posts"];
 		for(unsigned int i=0; i < postNodes.size();i++)
 		{
-			Post *post = new Post();
+			Post *post = new Post(acc->readDouble);
 			postNodes[i] >> post;
 			acc->addPost(post);
 		}
