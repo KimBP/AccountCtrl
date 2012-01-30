@@ -24,6 +24,7 @@ private:
 	OwnedArray<Account> virtAccounts;
     bool dataChanged;
     String currFile;
+    unsigned int transactionId;
 
 public:
 	DataBase(String dataFile = T("data.yml"));
@@ -42,6 +43,8 @@ public:
 
 	bool isDataChanged() const;
 	void setDataChanged(bool changed);
+
+	unsigned int nextTransactionId() { unsigned int tmp = transactionId++; return tmp; }
 
 private:
 	Account *getByName(OwnedArray<Account> &accArr,String accountName) const;

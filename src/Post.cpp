@@ -13,6 +13,7 @@ Post::Post(bool readDouble)
   ,user(0)
   ,value(0)
   ,readDouble(readDouble)
+  ,transId(0)
 {
 
 }
@@ -21,11 +22,12 @@ Post::~Post() {
 
 }
 
-Post::Post(int val, String desc, String user, bool checked)
+Post::Post(int val, String desc, unsigned int transId, String user, bool checked)
 : checked(checked)
 , value(val)
 , user(user)
 , description(desc)
+, transId(transId)
 {
 }
 
@@ -61,6 +63,12 @@ const dateObj& Post::getDate() const
 	return date;
 }
 
+const unsigned int Post::getTransId() const
+{
+	return transId;
+}
+
+// Only used for conversion from before V0.42
 void Post::setValue(double val)
 {
 	value = val * 100;
@@ -81,6 +89,10 @@ void Post::setDate(dateObj& date)
 {
 	this->date = date;
 }
+void Post::setTransId(unsigned int transId)
+{
+	this->transId = transId;
+}
 
 YAML::Emitter& operator << (YAML::Emitter& emitter, const Post* post)
 {
@@ -91,6 +103,7 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, const Post* post)
 		//emitter << YAML::Key << "Value" << YAML::Value << String(post->getIntValue()).toUTF8();
 		emitter << YAML::Key << "Date" << YAML::Value << post->getDate();
 		emitter << YAML::Key << "Checked" << YAML::Value << (post->isChecked() ? 1 : 0);
+		emitter << YAML::Key << "TransactionId" << YAML::Value << post->getTransId();
 	emitter << YAML::EndMap;
 	return emitter;
 }
@@ -139,5 +152,10 @@ void operator >> (const YAML::Node& node, Post* post)
 		node["Checked"] >> checked;
 		post->check(checked==1 ? true : false);
 	}
-
+	if (node.FindValue("TransactionId"))
+	{
+		unsigned int transId;
+		node["TransactionId"] >> transId;
+		post->setTransId(transId);
+	}
 }

@@ -100,9 +100,15 @@ void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
 {
 	if (addButton == buttonThatWasClicked)
 	{
+		if (realPost->getVal() != virtPost->getVal())
+		{
+
+
+		}
 		dateObj& date = dateComp->getDate();
-		realPost->doPost(date);
-		virtPost->doPost(date);
+		unsigned int transId = db->nextTransactionId();
+		realPost->doPost(date, transId);
+		virtPost->doPost(date, transId);
 		firstTimeRealValChanged = true;
 	}
 	else if (endButton == buttonThatWasClicked)

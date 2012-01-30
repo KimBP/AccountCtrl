@@ -93,6 +93,8 @@ void ApplyBudgetDialog::buttonClicked (Button* buttonThatWasClicked)
 		date.setMonth(month);
 		date.setDay(1); // Alway go for the first day in month
 
+		unsigned int transId = db_->nextTransactionId();
+
 		String desc = TRANS("Budget for")+" "+date.getMonthAsString();
 		String user = TRANS("Budget");
 
@@ -102,7 +104,7 @@ void ApplyBudgetDialog::buttonClicked (Button* buttonThatWasClicked)
 
 			if (acc->getBudget(month) != 0.00 )
 			{
-				acc->addPost(new Post (acc->getBudget(month), desc, user));
+				acc->addPost(new Post (acc->getBudget(month), desc, transId, user));
 			}
 		}
 		for (int i = 0; i < db_->size(DataBase::VirtualAccount); i++)
@@ -111,7 +113,7 @@ void ApplyBudgetDialog::buttonClicked (Button* buttonThatWasClicked)
 
 			if (acc->getBudget(month) != 0.00 )
 			{
-				acc->addPost(new Post (acc->getBudget(month), desc, user));
+				acc->addPost(new Post (acc->getBudget(month), desc, transId, user));
 			}
 		}
 	}

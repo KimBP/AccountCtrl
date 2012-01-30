@@ -224,7 +224,8 @@ void MoveMoneyDialog::buttonClicked (Button* buttonThatWasClicked)
 		}
 
 		// Add post to fromAccount
-		Post *post = new Post(-1*val,descEditor->getText(), userEditor->getText());
+		unsigned int transId = db->nextTransactionId();
+		Post *post = new Post(-1*val,descEditor->getText(), transId, userEditor->getText());
 		post->setDate(date);
 		int fromId = fromAccount->getSelectedId()-1;
 		if (accType == DataBase::VirtualAccount)
@@ -235,7 +236,7 @@ void MoveMoneyDialog::buttonClicked (Button* buttonThatWasClicked)
 		db->accountGet(accType, fromId)->addPost(post);
 
 		// Add post to toAccount
-		post = new Post(val,descEditor->getText(), userEditor->getText());
+		post = new Post(val,descEditor->getText(), transId, userEditor->getText());
 		post->setDate(date);
 		int toId = toAccount->getSelectedId()-1;
 		db->accountGet(accType, toId)->addPost(post);
