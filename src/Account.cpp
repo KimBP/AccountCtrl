@@ -218,7 +218,16 @@ void operator >> (const YAML::Node& node, Account* acc)
 	{
 		for (int i=0; i< Account::maxBudgetIdx; i++)
 		{
-			acc->setBudget(i, node["Budget"][i]);
+			if (acc->readDouble)
+			{
+				double val = node["Budget"][i];
+				val *= 100;
+				acc->setBudget(i, val);
+			}
+			else
+			{
+				acc->setBudget(i, node["Budget"][i]);
+			}
 		}
 	}
 	if (node.FindValue("Posts"))
