@@ -127,14 +127,25 @@ bool DataBase::load()
     YAML::Node doc;
     parser.GetNextDocument(doc);
 
-   	for(unsigned int i=0;i < doc.size();i++)
+    // First find config if it exist
+	double version = 0;
+    for(int i=0; i < doc.size(); i++)
+    {
+    	if (doc[i]["Type"]=="Configurations")
+    	{
+//    		version = doc[i]["Version"];
+    		doc[i]["Version"] >> version;
+    		break;
+    	}
+    }
+   	for(int i=0;i < doc.size();i++)
    	{
    		if(doc[i].FindValue("Accounts"))
    		{
 			const YAML::Node& accNodes = doc[i]["Accounts"];
-			for(unsigned int j=0; j < accNodes.size();j++)
+			for(int j=0; j < accNodes.size();j++)
 			{
-				Account *acc = new Account();
+				Account *acc = new Account(version < 0.42);
 				accNodes[j] >> acc;
 				if (doc[i]["Type"]=="Real")
 				{
@@ -151,11 +162,19 @@ bool DataBase::load()
 	return true;
 }
 
-bool DataBase::save()
+bool DataBase::save(String version)
 {
 	YAML::Emitter out;
-
 	out << YAML::BeginSeq;
+
+	out << YAML::BeginMap;
+	out << YAML::Key << "Type";
+	out << YAML::Value << "Configurations";
+	out << YAML::Key << "Version";
+
+	out << YAML::Value << version.toUTF8();
+	out << YAML::EndMap;
+
 	out << YAML::BeginMap;
 	out << YAML::Key << "Type";
 	out << YAML::Value << "Real";
@@ -221,9 +240,9 @@ Account* DataBase::accountGet(AccountType accType,int index) const
 	}
 }
 
-double DataBase::accountGroupBalance(AccountType accType) const
+int DataBase::accountGroupBalance(AccountType accType) const
 {
-	double sum=0;
+	int sum=0;
 
 	if (RealAccount == accType)
 	{

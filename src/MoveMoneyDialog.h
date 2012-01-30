@@ -9,6 +9,7 @@
 #define MOVEMONEYDIALOG_H_
 
 #include "includes.h"
+#include "Valeur.h"
 #include "DataBase.h"
 #include "DateComp.h"
 
@@ -37,7 +38,7 @@ private:
     Label* toLabel;
 	TextEditor* descEditor;
 	TextEditor* userEditor;
-	TextEditor* valEditor;
+	ValeurEditor* valEditor;
 	DataBase::AccountType accType;
 	bool		focusGiven;
 

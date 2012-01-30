@@ -100,12 +100,12 @@ public:
 											TRANS("Press OK to save changes you've made")
 											,TRANS("OK")))
     		{
-    			db->save();
+    			db->save(getApplicationVersion());
     		}
     	}
     	if (options->isDataChanged())
     	{
-    		options->save();
+    		options->save(getApplicationMajor()*100 + getApplicationMinor());
     	}
    		JUCEApplication::getInstance()->quit();
 
@@ -117,9 +117,24 @@ public:
         return T("Account Control");
     }
 
+private:
+    static int major;
+    static int minor;
+
+public:
+    const int getApplicationMajor()
+    {
+    	return major;
+    }
+
+    const int getApplicationMinor()
+    {
+    	return minor;
+    }
+
     const String getApplicationVersion()
     {
-        return T("0.29");
+        return String(major*100) + "." + String(minor);
     }
 
     bool moreThanOneInstanceAllowed()
@@ -132,6 +147,8 @@ public:
     }
 };
 
+int AccountCtrlApplication::major = 0;
+int AccountCtrlApplication::minor = 42;
 
 //==============================================================================
 // This macro creates the application's main() function..

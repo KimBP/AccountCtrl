@@ -119,7 +119,7 @@ void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
 
 // ==============================================================
 // NewPostComListener
-void NewPostDialog::valChanged (NewPostCom* newPostCom, double val)
+void NewPostDialog::valChanged (NewPostCom* newPostCom, int val)
 {
 	if (newPostCom == realPost)
 	{

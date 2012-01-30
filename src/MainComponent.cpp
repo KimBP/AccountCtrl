@@ -268,9 +268,12 @@ bool MainComponent::perform(const InvocationInfo& info)
     	AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
     case showSave:
-    	db.save();
+    {
+    	JUCEApplication *app = JUCEApplication::getInstance();
+    	db.save(app->getApplicationVersion());
     	//AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
+    }
     case showAddPost:
     	DialogWindow::showModalDialog(TRANS("Add posts"), new NewPostDialog(&db), this, Colour (0xffc1d0ff),true);
     	//grabKeyboardFocus();

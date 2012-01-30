@@ -6,6 +6,7 @@
  */
 
 #include "Budget.h"
+#include "Valeur.h"
 
 
 
@@ -83,7 +84,10 @@ void Budget::paintCell (Graphics &g, int rowNumber, int columnId, int width, int
 		just = Justification::centredRight;
 		if (acc->getBudget(columnId - COL_JAN)!= 0)
 		{
-			text = String(acc->getBudget(columnId - COL_JAN),2)+T("  ");
+			//double val = acc->getBudget(columnId - COL_JAN) / 100;
+			//text = String(acc->getBudget(columnId - COL_JAN),2)+T("  ");
+			//text = String (val,2) + T("  ");
+			text = Valeur(acc->getBudget(columnId - COL_JAN)).asString();
 		}
 	}
 	g.drawText(text,2,0,width-4, height, just, true);
@@ -102,16 +106,23 @@ Component *Budget::refreshComponentForCell(int rowNumber, int columnId, bool isR
 		if (budgetEditor == 0)
 		{ // Component not yet created. Let's do that
 			budgetEditor = new BudgetEditor(acc, rowNumber, columnId);
-			budgetEditor->setInputRestrictions(12,String("0123456789,.-"));
+			//budgetEditor->setInputRestrictions(12,String("0123456789,.-"));
 			budgetEditor->addListener(this);
-			budgetEditor->setSelectAllWhenFocused(true);
+			//budgetEditor->setSelectAllWhenFocused(true);
 		}
 		budgetEditor->update(acc, rowNumber, columnId);
-		budgetEditor->setText(String(acc->getBudget(columnId-COL_JAN),2));
-		if (budgetEditor->getText() == String("0.00"))
+		//double val = acc->getBudget(columnId-COL_JAN) / 100;
+		//budgetEditor->setText(String(val,2));
+		budgetEditor->setVal(acc->getBudget(columnId-COL_JAN));
+//		budgetEditor->setText(Valeur(acc->getBudget(columnId-COL_JAN)).asString());
+		if (0 == acc->getBudget(columnId-COL_JAN))
 		{
-			budgetEditor->setText(String::empty);
+			budgetEditor->clear();
 		}
+//		if (budgetEditor->getText() == String("0.00"))
+//		{
+//			budgetEditor->setText(String::empty);
+//		}
 		return budgetEditor;
 	}
 	return 0;
@@ -146,13 +157,20 @@ void Budget::textEditorFocusLost (TextEditor &editor)
 	BudgetEditor &budgetEditor = static_cast<BudgetEditor&>(editor);
 
 	// Better convert ',' to '.'
-	String valText = budgetEditor.getText().replaceCharacter(juce_wchar(','),juce_wchar('.'));
-	double newVal = valText.getDoubleValue();
-	budgetEditor.setText(String(newVal,2));
-	if (budgetEditor.getText() == String("0.00"))
-	{
-		budgetEditor.setText(String::empty);
-	}
+//	String valText = budgetEditor.getText().replaceCharacter(juce_wchar(','),juce_wchar('.'));
+	//double newVal = valText.getDoubleValue();
+	//budgetEditor.setText(String(newVal,2));
+
+	int newVal = budgetEditor.getVal();
+	budgetEditor.setVal(newVal);
+    if (0 == newVal)
+    {
+    	budgetEditor.clear();
+    }
+//	if (budgetEditor.getText() == String("0.00"))
+//	{
+//		budgetEditor.setText(String::empty);
+//	}
 
 	Account *acc = budgetEditor.getOwner();
 	int colId = budgetEditor.getColNumber();

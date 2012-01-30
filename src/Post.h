@@ -15,32 +15,37 @@
 #include "dateObj.h"
 
 class Post {
+
+	friend YAML::Emitter& operator << (YAML::Emitter& emitter, const Post* post);
+	friend void operator >> (const YAML::Node& node, Post* post);
+
 private:
 	String description; // Textual description of transaction
 	String user;		// User doing the transaction
-	double  value;		// Amount of money add/removed
+	int  value;		    // Amount of money add/removed - in cents
 	bool   checked;		// Post is checked/verifyed
 	dateObj date;		// Date of transaction
+	bool readDouble;    // Temporary - while converting data representation from double to int
 
 public:
-	Post();
-	Post(double val, String desc, String user=T(""),bool checked=false);
+	Post(bool readDouble=false);
+	Post(int val, String desc, String user=T(""),bool checked=false);
 	virtual ~Post();
 
 	void check(bool check=true);
 	const bool isChecked() const;
-	const double getValue() const;
+	const int getValue() const;
+	//const double getDblValue() const;
 	const String getDesc() const ;
 	const String getUser() const ;
 	const dateObj& getDate() const;
 
 	void setValue(double val);
+	void setValue(int val);
 	void setDesc(String desc);
 	void setUser(String user);
 	void setDate(dateObj& date);
 };
 
-YAML::Emitter& operator << (YAML::Emitter& emitter, const Post* post);
-void operator >> (const YAML::Node& node, Post* post);
 
 #endif /* POST_H_ */

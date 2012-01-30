@@ -18,7 +18,7 @@ private:
 public:
 	UnboundGroup(const String &labelText);
 	virtual ~UnboundGroup();
-	void setVal(double val);
+	void setVal(int val);
 	void resized();
 };
 

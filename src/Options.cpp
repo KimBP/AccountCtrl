@@ -55,7 +55,7 @@ int Options::heightGet() const {return height_;}
 bool Options::isDataChanged() const { return optionsChanged_;}
 Colour Options::colourGet() const {return colour_;}
 
-bool Options::save()
+bool Options::save(int version)
 {
 	YAML::Emitter out;
 

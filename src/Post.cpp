@@ -7,11 +7,12 @@
 
 #include "Post.h"
 
-Post::Post()
+Post::Post(bool readDouble)
 : checked(false)
   ,description(0)
   ,user(0)
   ,value(0)
+  ,readDouble(readDouble)
 {
 
 }
@@ -20,7 +21,7 @@ Post::~Post() {
 
 }
 
-Post::Post(double val, String desc, String user, bool checked)
+Post::Post(int val, String desc, String user, bool checked)
 : checked(checked)
 , value(val)
 , user(user)
@@ -35,10 +36,15 @@ const bool Post::isChecked() const
 {
 	return checked;
 };
-const double Post::getValue() const
+//const double Post::getDblValue() const
+//{
+//	double val = value;
+//	return val / 100;
+//};
+const int Post::getValue() const
 {
 	return value;
-};
+}
 
 const String Post::getDesc() const
 {
@@ -56,6 +62,10 @@ const dateObj& Post::getDate() const
 }
 
 void Post::setValue(double val)
+{
+	value = val * 100;
+}
+void Post::setValue(int val)
 {
 	value = val;
 }
@@ -77,7 +87,8 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, const Post* post)
 	emitter << YAML::BeginMap;
 		emitter << YAML::Key << "User" << YAML::Value << post->getUser().toUTF8();
 		emitter << YAML::Key << "Text" << YAML::Value << post->getDesc().toUTF8();
-		emitter << YAML::Key << "Value" << YAML::Value << String(post->getValue(),2).toUTF8();
+		emitter << YAML::Key << "Value" << YAML::Value << post->getValue();
+		//emitter << YAML::Key << "Value" << YAML::Value << String(post->getIntValue()).toUTF8();
 		emitter << YAML::Key << "Date" << YAML::Value << post->getDate();
 		emitter << YAML::Key << "Checked" << YAML::Value << (post->isChecked() ? 1 : 0);
 	emitter << YAML::EndMap;
@@ -103,9 +114,18 @@ void operator >> (const YAML::Node& node, Post* post)
 	}
 	if (node.FindValue("Value"))
 	{
-		double value;
-		node["Value"]>>value;
-		post->setValue(value);
+		if (post->readDouble)
+		{
+			double value;
+			node["Value"]>>value;
+			post->setValue(value);
+		}
+		else
+		{
+			int value;
+			node["Value"]>>value;
+			post->setValue(value);
+		}
 	}
 	if (node.FindValue("Date"))
 	{

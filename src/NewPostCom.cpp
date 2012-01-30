@@ -18,11 +18,12 @@ NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
   , userEditor(0)
   , val(0)
 {
-	addAndMakeVisible(valEditor = new TextEditor(T("valEditor")));
+	addAndMakeVisible(valEditor = new ValeurEditor(T("valEditor")));
 	valEditor->setMultiLine(false);
-	valEditor->setText(String(val,2));
-	valEditor->setSelectAllWhenFocused(true);
-	valEditor->setInputRestrictions(0,String("0123456789.-,"));
+	valEditor->setVal(val);
+	//valEditor->setText(String(val,2));
+	//valEditor->setSelectAllWhenFocused(true);
+	//valEditor->setInputRestrictions(0,String("0123456789.-,"));
 	valEditor->addListener(this);
     //valEditor->setExplicitFocusOrder(getExplicitFocusOrder()+9);
     //valEditor->setWantsKeyboardFocus(true);
@@ -94,14 +95,17 @@ void NewPostCom::addListener(NewPostComListener *listener)
 	newPostComListener=listener;
 }
 
-void NewPostCom::setVal(double val)
+void NewPostCom::setVal(int val)
 {
-	valEditor->setText(String(val,2),true);
+	valEditor->setVal(val);
+//	valEditor->setText(Valeur(val).asString(),true);
 }
 
 bool NewPostCom::doPost(dateObj& date)
 {
-	double val = valEditor->getText().getDoubleValue();
+	int val = valEditor->getVal();
+//	int val = stringToValeur(valEditor.getText());
+//	double val = valEditor->getText().getDoubleValue();
 	if (0 == val)
 	{
 	  return false;
@@ -110,7 +114,8 @@ bool NewPostCom::doPost(dateObj& date)
 	post->setDate(date);
 	db->accountGet(accType, accCombo->getSelectedId()-1)->addPost(post);
 
-	valEditor->setText("0.00");
+	valEditor->setVal(0);
+//	valEditor->setText("0.00");
 	db->setDataChanged(true);
 	return true;
 }
@@ -132,9 +137,12 @@ void NewPostCom::textEditorFocusLost(TextEditor &editor)
 	if (&editor == valEditor)
 	{
 		// Better convert ',' to '.'
-		String valText = valEditor->getText().replaceCharacter(juce_wchar(','),juce_wchar('.'));
-		double newVal = valText.getDoubleValue();
-		valEditor->setText(String(newVal,2));
+		//String valText = valEditor->getText().replaceCharacter(juce_wchar(','),juce_wchar('.'));
+		//ouble newVal = valText.getDoubleValue();
+
+		int newVal = valEditor->getVal();
+		valEditor->setVal(newVal);
+		//valEditor->setText(String(newVal,2));
 		if (newVal != val)
 		{
 			val = newVal;
