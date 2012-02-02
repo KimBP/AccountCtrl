@@ -130,11 +130,18 @@ void NewPostCom::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 
 // ==============================================================
 // TextEditorListener
-void NewPostCom::textEditorTextChanged(TextEditor &editor){}
-void NewPostCom::textEditorReturnKeyPressed(TextEditor &editor){}
-void NewPostCom::textEditorEscapeKeyPressed(TextEditor &editor){}
+void NewPostCom::textEditorTextChanged(TextEditor &editor){
+	DBG(T("In textEditorTextChanged"));
+}
+void NewPostCom::textEditorReturnKeyPressed(TextEditor &editor){
+	DBG(T("In textEditorReturnKeyPressed"));
+}
+void NewPostCom::textEditorEscapeKeyPressed(TextEditor &editor){
+	DBG(T("In textEditorEscapeKeyPressed"));
+}
 void NewPostCom::textEditorFocusLost(TextEditor &editor)
 {
+	DBG(T("In textEditorFocusLost"));
 	if (&editor == valEditor)
 	{
 		int newVal = valEditor->getVal();
