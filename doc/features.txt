@@ -62,6 +62,14 @@ Bugs:
 Feature backlog:
 =============================================================================
 
+* Add transaction id to posts - same id to real and virtual post
+
+* Add view of transactions, i.e. means to show both real and virtual part
+  at once
+
+* Add new date field - containing the date the transaction is added 
+  to the database
+
 * Better navigation in "add Posts", i.e. make shift tab work
 
 * Make lck file to make network access possible

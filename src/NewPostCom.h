@@ -57,7 +57,8 @@ public:
 	// ComboBoxListener
 	void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
 
-	bool doPost(dateObj& date);
+	bool doPost(dateObj& date, unsigned int transId);
+	int getVal();
 
 	// ==============================================================
 	// TextEditorListener

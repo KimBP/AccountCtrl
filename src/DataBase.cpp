@@ -133,8 +133,11 @@ bool DataBase::load()
     {
     	if (doc[i]["Type"]=="Configurations")
     	{
-//    		version = doc[i]["Version"];
     		doc[i]["Version"] >> version;
+    		if (doc[i].FindValue("TransactionId"))
+    		{
+    			doc[i]["TransactionId"] >> transactionId;
+    		}
     		break;
     	}
     }
@@ -170,9 +173,11 @@ bool DataBase::save(String version)
 	out << YAML::BeginMap;
 	out << YAML::Key << "Type";
 	out << YAML::Value << "Configurations";
-	out << YAML::Key << "Version";
+		out << YAML::Key << "Version";
+		out << YAML::Value << version.toUTF8();
 
-	out << YAML::Value << version.toUTF8();
+		out << YAML::Key << "TransactionId";
+		out << YAML::Value << transactionId;
 	out << YAML::EndMap;
 
 	out << YAML::BeginMap;

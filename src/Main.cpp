@@ -148,7 +148,7 @@ public:
 };
 
 int AccountCtrlApplication::major = 0;
-int AccountCtrlApplication::minor = 42;
+int AccountCtrlApplication::minor = 43;
 
 //==============================================================================
 // This macro creates the application's main() function..

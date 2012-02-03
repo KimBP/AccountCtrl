@@ -43,8 +43,8 @@ public:
 	}
 
 	int getVal() {
-		return getText().replaceCharacter(juce_wchar(','),juce_wchar('.')).getDoubleValue()*100;
-		//return getText().getDoubleVal()*100;
+		double asdouble = getText().replaceCharacter(juce_wchar(','),juce_wchar('.')).getDoubleValue()*100;
+		return (asdouble > 0.0 ? asdouble + 0.5 : asdouble - 0.5);
 	}
 };
 

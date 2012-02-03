@@ -98,24 +98,25 @@ void NewPostCom::addListener(NewPostComListener *listener)
 void NewPostCom::setVal(int val)
 {
 	valEditor->setVal(val);
-//	valEditor->setText(Valeur(val).asString(),true);
 }
 
-bool NewPostCom::doPost(dateObj& date)
+int NewPostCom::getVal()
+{
+	return valEditor->getVal();
+}
+
+bool NewPostCom::doPost(dateObj& date, unsigned int transId)
 {
 	int val = valEditor->getVal();
-//	int val = stringToValeur(valEditor.getText());
-//	double val = valEditor->getText().getDoubleValue();
 	if (0 == val)
 	{
 	  return false;
 	}
-	Post *post = new Post(val,descEditor->getText(), userEditor->getText());
+	Post *post = new Post(val,descEditor->getText(), transId, userEditor->getText());
 	post->setDate(date);
 	db->accountGet(accType, accCombo->getSelectedId()-1)->addPost(post);
 
 	valEditor->setVal(0);
-//	valEditor->setText("0.00");
 	db->setDataChanged(true);
 	return true;
 }
@@ -129,20 +130,23 @@ void NewPostCom::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 
 // ==============================================================
 // TextEditorListener
-void NewPostCom::textEditorTextChanged(TextEditor &editor){}
-void NewPostCom::textEditorReturnKeyPressed(TextEditor &editor){}
-void NewPostCom::textEditorEscapeKeyPressed(TextEditor &editor){}
+void NewPostCom::textEditorTextChanged(TextEditor &editor){
+	DBG(T("In textEditorTextChanged"));
+}
+void NewPostCom::textEditorReturnKeyPressed(TextEditor &editor){
+	DBG(T("In textEditorReturnKeyPressed"));
+}
+void NewPostCom::textEditorEscapeKeyPressed(TextEditor &editor){
+	DBG(T("In textEditorEscapeKeyPressed"));
+}
 void NewPostCom::textEditorFocusLost(TextEditor &editor)
 {
+	DBG(T("In textEditorFocusLost"));
 	if (&editor == valEditor)
 	{
-		// Better convert ',' to '.'
-		//String valText = valEditor->getText().replaceCharacter(juce_wchar(','),juce_wchar('.'));
-		//ouble newVal = valText.getDoubleValue();
-
 		int newVal = valEditor->getVal();
 		valEditor->setVal(newVal);
-		//valEditor->setText(String(newVal,2));
+
 		if (newVal != val)
 		{
 			val = newVal;

@@ -26,10 +26,11 @@ private:
 	bool   checked;		// Post is checked/verifyed
 	dateObj date;		// Date of transaction
 	bool readDouble;    // Temporary - while converting data representation from double to int
+	unsigned int transId;  // Id of current transaction
 
 public:
 	Post(bool readDouble=false);
-	Post(int val, String desc, String user=T(""),bool checked=false);
+	Post(int val, String desc, unsigned int transId, String user=T(""), bool checked=false);
 	virtual ~Post();
 
 	void check(bool check=true);
@@ -39,12 +40,14 @@ public:
 	const String getDesc() const ;
 	const String getUser() const ;
 	const dateObj& getDate() const;
+    const unsigned int getTransId() const;
 
 	void setValue(double val);
 	void setValue(int val);
 	void setDesc(String desc);
 	void setUser(String user);
 	void setDate(dateObj& date);
+	void setTransId(unsigned int transId);
 };
 
 
