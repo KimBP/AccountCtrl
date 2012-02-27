@@ -33,13 +33,17 @@ class NewPostCom :  public Component,
 {
 
 private:
+	// Locally owned objects
 	ValeurEditor* valEditor;
 	TextEditor* descEditor;
 	TextEditor* userEditor;
 	ComboBox*   accCombo;
+
+    // Externally owned object
 	DataBase* db;
-	DataBase::AccountType accType;
 	NewPostComListener *newPostComListener;
+
+	DataBase::AccountType accType;
 	int val;
 
 public:

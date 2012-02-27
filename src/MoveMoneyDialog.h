@@ -28,9 +28,9 @@ private:
     static const int userWidth = 60;
 
 private:
-	TextButton* addButton;
+    // Locally owned components
+    TextButton* addButton;
 	TextButton* endButton;
-	DataBase*   db;
 	DateComp*   dateComp;
 	ComboBox*   fromAccount;
 	ComboBox*   toAccount;
@@ -39,6 +39,10 @@ private:
 	TextEditor* descEditor;
 	TextEditor* userEditor;
 	ValeurEditor* valEditor;
+
+	// Externally owned components
+	DataBase*   db;
+
 	DataBase::AccountType accType;
 	bool		focusGiven;
 

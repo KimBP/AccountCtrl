@@ -132,6 +132,8 @@ private:
 
 private:
 	Account *account;
+
+	// Local object
 	TableListBox *table;
 
 	OwnedArray<PostView> postViewArr;

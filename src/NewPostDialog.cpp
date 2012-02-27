@@ -17,6 +17,8 @@ NewPostDialog::NewPostDialog(DataBase *db)
   , dateComp(0)
   , firstTimeRealValChanged(true)
   , focusGiven(false)
+  , tabKeyPressed(false)
+  , shiftKeyPressed(false)
 {
 	addAndMakeVisible(addButton = new TextButton(TRANS("Add"),T("addButton")));
 	addButton->addButtonListener(this);
@@ -48,9 +50,11 @@ NewPostDialog::NewPostDialog(DataBase *db)
 	//setWantsKeyboardFocus(true);
 	//addButton->grabKeyboardFocus();
 
+	//addKeyListener(this);
 }
 
 NewPostDialog::~NewPostDialog() {
+	 // removeKeyListener(this);
 	  deleteAndZero(addButton);
 	  deleteAndZero(endButton);
 	  deleteAndZero(realPost);
@@ -58,6 +62,14 @@ NewPostDialog::~NewPostDialog() {
 	  deleteAndZero(dateComp);
 }
 
+void NewPostDialog::focusBackwards()
+{
+
+}
+
+
+// ==============================================================
+// Component
 void NewPostDialog::focusGained(FocusChangeType cause)
 {
 }
@@ -92,6 +104,39 @@ void NewPostDialog::resized()
 	dateComp->setBounds (0,getHeight()-boundary-buttonHeight, getWidth()-3*boundary-2*buttonWidth, buttonHeight);
 	realPost->setBounds (0,0,getWidth(),buttonHeight);
 	virtPost->setBounds (0,2*boundary+buttonHeight,getWidth(),buttonHeight);
+}
+
+bool NewPostDialog::keyStateChanged (bool isKeyDown)
+{
+	tabKeyPressed = false;
+	if (isKeyDown)
+	{
+		if (KeyPress::isKeyCurrentlyDown(KeyPress::tabKey))
+		{
+			tabKeyPressed = true;
+			if (shiftKeyPressed)
+			{
+				focusBackwards();
+				shiftKeyPressed = false;
+				tabKeyPressed = false;
+				return true;
+			}
+		}
+	}
+	return false; // Indicate some else must handle the key
+}
+
+void NewPostDialog::modifierKeysChanged(const ModifierKeys& modifiers)
+{
+	shiftKeyPressed = false;
+	if (modifiers.isShiftDown())
+	{
+		shiftKeyPressed = true;
+		if ( tabKeyPressed)
+		{
+//			focusBackwards();
+		}
+	}
 }
 
 // ==============================================================
@@ -136,3 +181,5 @@ void NewPostDialog::valChanged (NewPostCom* newPostCom, int val)
 		}
 	}
 }
+
+

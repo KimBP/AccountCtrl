@@ -9,7 +9,7 @@
 #include "AccountView.h"
 #include "Valeur.h"
 
-AccountOverview::AccountOverview(DataBase* db, DataBase::AccountType accType)
+AccountOverview::AccountOverview(DataBase& db, DataBase::AccountType accType)
 : db(db)
 , accType(accType)
 , groupComponent(0)
@@ -20,16 +20,17 @@ AccountOverview::AccountOverview(DataBase* db, DataBase::AccountType accType)
 	addAndMakeVisible(groupComponent = new GroupComponent(T("GroupComponent")+String(accType),accType == DataBase::RealAccount ? T("Accounts") : T("Virtual Accounts")));
 	addAndMakeVisible(table = new TableListBox(T("table"), this));
 	table->setColour(ListBox::backgroundColourId,Colour(0xffc1d0ff));
-	table->getHeader()->addColumn(T("Account"), COL_ACC_NAME, 200, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(T("Balance"), COL_ACC_BAL, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(T("Account"), COL_ACC_NAME, 200, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(T("Balance"), COL_ACC_BAL, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
 	table->setHeaderHeight(0);
 
-	addAndMakeVisible(balanceLabel = new Label(T("balance"), Valeur(db->accountGroupBalance(accType)).asString()));
+	addAndMakeVisible(balanceLabel = new Label(T("balance"), Valeur(db.accountGroupBalance(accType)).asString()));
 }
 
 AccountOverview::~AccountOverview() {
 	deleteAndZero(groupComponent);
 	deleteAndZero(table);
+	deleteAndZero(balanceLabel);
 }
 
 void AccountOverview::resized()
@@ -45,8 +46,8 @@ void AccountOverview::resized()
 	{
 		scrollbarWidth = table->getVerticalScrollBar()->getWidth();
 	}
-	table->getHeader()->setColumnWidth(1,nameWidth-scrollbarWidth);
-	table->getHeader()->setColumnWidth(2,balanceWidth);
+	table->getHeader().setColumnWidth(1,nameWidth-scrollbarWidth);
+	table->getHeader().setColumnWidth(2,balanceWidth);
 	balanceLabel->setBounds(boundary, getHeight()-boundary-balanceHeight,getWidth()-2*boundary-scrollbarWidth, balanceHeight);
 	balanceLabel->setFont(balanceHeight*0.7f);
 	balanceLabel->setJustificationType(Justification::centredRight);
@@ -54,7 +55,7 @@ void AccountOverview::resized()
 }
 int AccountOverview::getNumRows()
 {
-	return db->size(accType);
+	return db.size(accType);
 }
 
 void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
@@ -68,7 +69,7 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
            g.fillAll (Colours::lightblue);
     }
 
-	Account * acc = db->accountGet(accType,rowNumber);
+	Account * acc = db.accountGet(accType,rowNumber);
 	if (COL_ACC_NAME == columnId)
 	{
 		String text = acc->nameGet();
@@ -88,7 +89,7 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
 void AccountOverview::update()
 {
 	table->updateContent();
-	balanceLabel->setText(Valeur(db->accountGroupBalance(accType)).asString(), true);
+	balanceLabel->setText(Valeur(db.accountGroupBalance(accType)).asString(), true);
 	repaint();
 }
 
@@ -133,11 +134,11 @@ void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
 
 		bool update=false;
 		PopupMenu m;
-		Account* acc = db->accountGet(accType, row);
+		Account* acc = db.accountGet(accType, row);
 
 		m.addItem(LIST_ALL, TRANS("List all"));
 		m.addItem(REMOVE_CHECKED, TRANS("Remove checked"));
-		switch (m.showAt(e.getMouseDownScreenX(),e.getMouseDownScreenY()))
+		switch (m.showAt(Rectangle<int>  (e.getMouseDownScreenX(),e.getMouseDownScreenY(),0,0)))
 		{
 		case REMOVE_CHECKED:
 		{

@@ -88,6 +88,7 @@ void RenameAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 		DataBase::AccountType type = (typeCombo->getSelectedId() == 1 ? DataBase::RealAccount : DataBase::VirtualAccount);
 		if (accId)
 		{
+			accId--; // Go from combo to db idx
 			// Check if new name is unique
 			String newName = newAccountName->getText();
 			if (newName != db->accountGet(type, accId)->nameGet())

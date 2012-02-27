@@ -110,11 +110,15 @@ private:
     Options& options;
     ComponentBoundsConstrainer constrains;
     //==============================================================================
+
+    // Local components
     ComboBox* comboAccountMbr;
     AccountView* accountViewMbr;
     AccountOverview* accountOverviewMbr;
     AccountOverview* virtAccountOverviewMbr;
     UnboundGroup* unboundGroupMbr;
+
+    // External components
     MainWindow* mainWindow;
 
 private:

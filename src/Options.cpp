@@ -76,9 +76,9 @@ bool Options::save(int version)
 		out << YAML::Key << "Language";
 		out << YAML::Value << translationFileName_.toUTF8();
 	}
-	String txx(T("Bøndergaard"));
+	String txx(CharPointer_UTF8 ("Bøndergaard"));
 	out << YAML::Key << "Test";
-	out << YAML::Value << txx;
+	out << YAML::Value << txx.toUTF8();
 	out << YAML::EndMap;
 
     // Output emitter to file (and std out)

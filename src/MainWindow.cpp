@@ -48,7 +48,12 @@ MainWindow::MainWindow(DataBase& db, Options& options)
 }
 
 
-MainWindow::~MainWindow() {}
+MainWindow::~MainWindow() {
+	if (commandManager != 0)
+	{
+		delete commandManager;
+	}
+}
 
 void MainWindow::resized()
 {

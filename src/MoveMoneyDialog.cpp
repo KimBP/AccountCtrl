@@ -76,6 +76,13 @@ MoveMoneyDialog::~MoveMoneyDialog() {
 	  deleteAndZero(addButton);
 	  deleteAndZero(endButton);
 	  deleteAndZero(dateComp);
+	  deleteAndZero(valEditor);
+	  deleteAndZero(descEditor);
+	  deleteAndZero(userEditor);
+	  deleteAndZero(fromAccount);
+	  deleteAndZero(toAccount);
+	  deleteAndZero(fromLabel);
+	  deleteAndZero(toLabel);
 }
 
 void MoveMoneyDialog::focusGained(FocusChangeType cause)

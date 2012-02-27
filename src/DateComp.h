@@ -16,9 +16,12 @@ class DateComp : public Component,
 {
 private:
 	dateObj date_;
+
+	// Locally owned objects
 	ComboBox* yearCombo;
 	ComboBox* monthCombo;
 	ComboBox* dayCombo;
+
 	int yearOffset;
 
 public:

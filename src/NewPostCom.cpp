@@ -21,9 +21,6 @@ NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
 	addAndMakeVisible(valEditor = new ValeurEditor(T("valEditor")));
 	valEditor->setMultiLine(false);
 	valEditor->setVal(val);
-	//valEditor->setText(String(val,2));
-	//valEditor->setSelectAllWhenFocused(true);
-	//valEditor->setInputRestrictions(0,String("0123456789.-,"));
 	valEditor->addListener(this);
     //valEditor->setExplicitFocusOrder(getExplicitFocusOrder()+9);
     //valEditor->setWantsKeyboardFocus(true);
@@ -56,6 +53,7 @@ NewPostCom::~NewPostCom() {
 	  deleteAndZero(valEditor);
 	  deleteAndZero(descEditor);
 	  deleteAndZero(accCombo);
+	  deleteAndZero(userEditor);
 }
 
 void NewPostCom::paint (Graphics& g)

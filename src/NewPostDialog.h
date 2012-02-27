@@ -14,25 +14,34 @@
 #include "DateComp.h"
 
 
-class NewPostDialog :  public Component,
-					   public ButtonListener,
-					   public NewPostComListener
+class NewPostDialog :  public Component
+					  ,public ButtonListener
+					  ,public NewPostComListener
+					  //,public KeyListener
 {
 
 private:
+	// Locally owned objects
 	TextButton* addButton;
 	TextButton* endButton;
 	NewPostCom* realPost;
 	NewPostCom* virtPost;
-	DataBase*   db;
 	DateComp*   dateComp;
+
+	// Externally owned objects
+	DataBase*   db;
+
 	bool		firstTimeRealValChanged;
 	bool 		focusGiven;
+	bool        tabKeyPressed;
+	bool        shiftKeyPressed;
 
 public:
 	NewPostDialog(DataBase *db);
 	virtual ~NewPostDialog();
 
+
+    void focusBackwards();
 
 	// ==============================================================
 	// Component
@@ -40,6 +49,9 @@ public:
     void paint (Graphics& g);
     void resized();
     void visibilityChanged();
+    bool keyStateChanged (bool isKeyDown);
+    void modifierKeysChanged(const ModifierKeys& modifiers);
+
 	// ==============================================================
 	// ComboBoxListener
 	//void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
@@ -51,6 +63,7 @@ public:
 	// ==============================================================
 	// NewPostComListener
     void valChanged (NewPostCom* newPostCom, int val);
+
 };
 
 #endif /* NEWPOSTDIALOG_H_ */

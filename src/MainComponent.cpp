@@ -27,6 +27,7 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db, Options& opt
       unboundGroupMbr(0),
       mainWindow(mainWindow)
 {
+
     addAndMakeVisible (comboAccountMbr = new ComboBox (T("comboAccount")));
     updateComboAccount();
     comboAccountMbr->setEditableText (false);
@@ -35,10 +36,10 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db, Options& opt
 
     addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,0)));
 
-    addAndMakeVisible(accountOverviewMbr = new AccountOverview(&db, DataBase::RealAccount));
+    addAndMakeVisible(accountOverviewMbr = new AccountOverview(db, DataBase::RealAccount));
     accountOverviewMbr->addListener(this);
 
-    addAndMakeVisible(virtAccountOverviewMbr = new AccountOverview(&db, DataBase::VirtualAccount));
+    addAndMakeVisible(virtAccountOverviewMbr = new AccountOverview(db, DataBase::VirtualAccount));
     virtAccountOverviewMbr->addListener(this);
 
     addAndMakeVisible(unboundGroupMbr = new UnboundGroup(T("Unbound")));
@@ -90,7 +91,6 @@ void MainComponent::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
     if (comboBoxThatHasChanged == comboAccountMbr)
     {
     	deleteAndZero(accountViewMbr);
-    	//delete accountViewMbr;
 
     	int id = comboAccountMbr->getSelectedId();
     	if (id > db.size(DataBase::RealAccount))
@@ -117,15 +117,10 @@ void MainComponent::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 //==============================================================================
 const StringArray MainComponent::getMenuBarNames()
 {
-	// Order must follow MenuBarIds
-    const tchar* const menuText[] = {
-    		TRANS("File"),
-    		TRANS("Edit"),
-    		TRANS("Help"),
-    		0 };
-
-    return StringArray ((const tchar**) menuText);
-
+    StringArray menuBar (TRANS("File"));
+    menuBar.add(TRANS("Edit"));
+    menuBar.add(TRANS("Help"));
+    return menuBar;
 }
 
 const PopupMenu MainComponent::getMenuForIndex(int menuIndex, const String& menuName)
@@ -275,38 +270,63 @@ bool MainComponent::perform(const InvocationInfo& info)
         break;
     }
     case showAddPost:
-    	DialogWindow::showModalDialog(TRANS("Add posts"), new NewPostDialog(&db), this, Colour (0xffc1d0ff),true);
+    {
+    	NewPostDialog *dlg = new NewPostDialog(&db);
+    	DialogWindow::showModalDialog(TRANS("Add posts"), dlg, this, Colour (0xffc1d0ff),true);
+    	delete dlg;
     	//grabKeyboardFocus();
     	update();
     	break;
+    }
     case showMoveMoney:
-    	DialogWindow::showModalDialog(TRANS("Move money"), new MoveMoneyDialog(&db), this, Colour(0xffc1d0ff),true);
+    {
+    	MoveMoneyDialog *dlg = new MoveMoneyDialog(&db);
+    	DialogWindow::showModalDialog(TRANS("Move money"), dlg, this, Colour(0xffc1d0ff),true);
+    	delete dlg;
     	update();
     	break;
+    }
     case showApplyBudget:
-    	DialogWindow::showModalDialog(TRANS("Apply Budget"), new ApplyBudgetDialog(&db), this, Colour(0xffc1d0ff), true);
+    {
+    	ApplyBudgetDialog *dlg = new ApplyBudgetDialog(&db);
+    	DialogWindow::showModalDialog(TRANS("Apply Budget"), dlg, this, Colour(0xffc1d0ff), true);
+    	delete dlg;
     	update();
     	break;
+    }
 
     case showAddAccount:
-    	DialogWindow::showModalDialog(TRANS("Add account"), new AddAccountDialog(&db), this, Colour(0xffc1d0ff),true );
+    {
+    	AddAccountDialog *dlg = new AddAccountDialog(&db);
+    	DialogWindow::showModalDialog(TRANS("Add account"), dlg, this, Colour(0xffc1d0ff),true );
+    	delete dlg;
     	update();
     	break;
+    }
     case showDeleteAccount:
-    	DialogWindow::showModalDialog(TRANS("Delete account"), new DeleteAccountDialog(&db), this, Colour(0xffc1d0ff), true);
+    {
+    	DeleteAccountDialog *dlg = new DeleteAccountDialog(&db);
+    	DialogWindow::showModalDialog(TRANS("Delete account"), dlg, this, Colour(0xffc1d0ff), true);
+    	delete dlg;
     	update();
         break;
+    }
 
     case showRenameAccount:
-    	DialogWindow::showModalDialog(TRANS("Rename account"), new RenameAccountDialog(&db), this, Colour(0xffc1d0ff), true);
+    {
+    	RenameAccountDialog *dlg = new RenameAccountDialog(&db);
+    	DialogWindow::showModalDialog(TRANS("Rename account"), dlg, this, Colour(0xffc1d0ff), true);
+    	delete dlg;
     	update();
         break;
+    }
 
     case showBudget:
     {
     	Budget *budget = new Budget(&db);
     	budget->setBounds(0,0,800, 600);
     	DialogWindow::showModalDialog(TRANS("Edit Budget"), budget, this, Colour(0xffc1d0ff), true, true, true);
+    	delete budget;
     	update();
     	break;
     }

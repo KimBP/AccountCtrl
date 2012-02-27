@@ -16,7 +16,6 @@ AccountView::AccountView(Account *account,bool viewChecked, bool viewCheck, bool
 , viewChecked_(viewChecked)
 , viewCheck_(viewCheck)
 , allowCheck_(allowCheck)
-//, postCheckButtonCnt_(0)
 {
 	setName(T("AccountView"));
 
@@ -33,14 +32,14 @@ AccountView::AccountView(Account *account,bool viewChecked, bool viewCheck, bool
 
 		int colProperty = TableHeaderComponent::defaultFlags;
 
-		table->getHeader()->addColumn(TRANS("Date"), COL_DATE, 80, 25,-1,colProperty);
-		table->getHeader()->addColumn(TRANS("User"), COL_USER, 50, 25,-1,colProperty);
-		table->getHeader()->addColumn(TRANS("Desc"), COL_DESC, 200, 100,-1,colProperty);
-		table->getHeader()->addColumn(TRANS("Value"), COL_VAL, 100, 50,-1,colProperty);
-		table->getHeader()->addColumn(TRANS("Balance"), COL_BAL, 100, 50,-1, colProperty);
+		table->getHeader().addColumn(TRANS("Date"), COL_DATE, 80, 25,-1,colProperty);
+		table->getHeader().addColumn(TRANS("User"), COL_USER, 50, 25,-1,colProperty);
+		table->getHeader().addColumn(TRANS("Desc"), COL_DESC, 200, 100,-1,colProperty);
+		table->getHeader().addColumn(TRANS("Value"), COL_VAL, 100, 50,-1,colProperty);
+		table->getHeader().addColumn(TRANS("Balance"), COL_BAL, 100, 50,-1, colProperty);
 		if(viewCheck_)
 		{
-			table->getHeader()->addColumn(TRANS("Checked"), COL_CHECK, 40,40,-1, colProperty);
+			table->getHeader().addColumn(TRANS("Checked"), COL_CHECK, 40,40,-1, colProperty);
 		}
 
 		if (!viewChecked_)
@@ -127,7 +126,7 @@ void AccountView::paintCell (	Graphics &g,
 								int height,
 								bool rowIsSelected)
 {
-    String text=T("");
+    String text;
 	g.setColour (Colours::black);
 
 	Justification just = Justification::centredLeft;
@@ -174,7 +173,8 @@ void AccountView::paintCell (	Graphics &g,
 			case COL_CHECK:
 				break; // This is custom component - handled by refreshComponentForCell
 			default:
-				text= T("error");
+				text= "error";
+				break;
 			}
 
 		}

@@ -32,11 +32,15 @@ class AccountOverview :  public Component,
 public:
 
 private:
-	DataBase *db;
+	DataBase& db;
 	DataBase::AccountType accType;
+
+	// Local object
 	TableListBox *table;
 	GroupComponent *groupComponent;
 	Label *balanceLabel;
+
+	// External object
 	AccountOverviewListener *accOverviewListener;
 
 	enum {
@@ -45,7 +49,7 @@ private:
 	};
 
 public:
-	AccountOverview(DataBase* db, DataBase::AccountType accType);
+	AccountOverview(DataBase& db, DataBase::AccountType accType);
 
 	virtual ~AccountOverview();
 

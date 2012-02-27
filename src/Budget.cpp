@@ -16,19 +16,19 @@ Budget::Budget(DataBase* db)
 {
 	addAndMakeVisible(table = new TableListBox(T("budgetTable"), this));
 	table->setColour(ListBox::backgroundColourId,Colour(0xffc1d0ff));
-	table->getHeader()->addColumn(TRANS("Account"), COL_ACC, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(TRANS("Jan"), COL_JAN, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(TRANS("Feb"), COL_FEB, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(TRANS("Mar"), COL_MAR, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(TRANS("Apr"), COL_APR, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(TRANS("May"), COL_MAY, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(TRANS("Jun"), COL_JUN, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(TRANS("Jul"), COL_JUL, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(TRANS("Aug"), COL_AUG, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(TRANS("Sep"), COL_SEP, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(TRANS("Oct"), COL_OCT, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(TRANS("Nov"), COL_NOV, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader()->addColumn(TRANS("Dec"), COL_DEC, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("Account"), COL_ACC, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("Jan"), COL_JAN, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("Feb"), COL_FEB, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("Mar"), COL_MAR, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("Apr"), COL_APR, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("May"), COL_MAY, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("Jun"), COL_JUN, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("Jul"), COL_JUL, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("Aug"), COL_AUG, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("Sep"), COL_SEP, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("Oct"), COL_OCT, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("Nov"), COL_NOV, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn(TRANS("Dec"), COL_DEC, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
 }
 
 Budget::~Budget() {

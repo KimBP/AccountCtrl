@@ -16,6 +16,7 @@ class MainWindow : 	public DocumentWindow
 
 {
 public:
+	// Local component
 	ApplicationCommandManager* commandManager;
 
 public:

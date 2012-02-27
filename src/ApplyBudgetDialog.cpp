@@ -16,10 +16,10 @@ ApplyBudgetDialog::ApplyBudgetDialog(DataBase *db)
 , focusGiven(false)
 {
 	addAndMakeVisible(okButton = new TextButton(TRANS("OK"),T("okButton")));
-	okButton->addButtonListener(this);
+	okButton->addListener(this);
 
 	addAndMakeVisible(cancelButton = new TextButton(TRANS("Cancel"),T("cancelButton")));
-	cancelButton->addButtonListener(this);
+	cancelButton->addListener(this);
 
 
     addAndMakeVisible(monthCombo = new ComboBox(T("monthCombo")));

@@ -13,6 +13,7 @@
 class UnboundGroup : public GroupComponent
 {
 private:
+	// Locally owned object
 	Label *valLabel;
 
 public:
