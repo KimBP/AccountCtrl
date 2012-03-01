@@ -1,5 +1,3 @@
-#yaml-cpp-0.2.5 = http://kbp@192.168.15.109:/hg/yaml-cpp-0.2.5
-#juce = http://kbp@192.168.15.109:/hg/juce.1.51
-yaml-cpp-0.2.5 = yaml-cpp-0.2.5
-juce = juce.1.51
+yaml-cpp-0.2.5 = ../../yaml-cpp-0.2.5
+juce = ../juce.1.51
 
