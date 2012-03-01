@@ -24,13 +24,13 @@ package.target = "AccountCtrl"
 package.includepaths = { 
     "/usr/include",
     "/usr/include/freetype2",
-    "../../../../yaml-cpp-0.2.5/include",
-    "../../../../yaml-cpp-0.2.5/src"
+    "../../yaml-cpp-0.2.5/include",
+    "../../yaml-cpp-0.2.5/src"
 }
 
 package.libpaths = { 
     "/usr/X11R6/lib/",
-    "../../../../bin"
+    "../../bin"
 }
 
 package.config["Debug"].links = { 
@@ -46,7 +46,7 @@ package.linkflags = { "static-runtime" }
 package.files = { matchfiles (
     "../../src/*.h",
     "../../src/*.cpp",
-    "../../../../yaml-cpp-0.2.5/src/*.cpp",
-    "../../../../yaml-cpp-0.2.5/src/*.h"
+    "../../yaml-cpp-0.2.5/src/*.cpp",
+    "../../yaml-cpp-0.2.5/src/*.h"
     )
 }
