@@ -22,8 +22,10 @@ public:
 	int widthGet() const;
 	int heightGet() const;
 	bool isDataChanged() const;
+	void markNotChanged();
 	Colour colourGet() const;
-	bool save(int version);
+	bool save(int version = 0);
+	bool load();
 
 private:
 	String translationFileName_;

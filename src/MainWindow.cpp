@@ -7,6 +7,7 @@
 
 #include "MainWindow.h"
 #include "MainComponent.h"
+#include <iostream>
 
 MainWindow::MainWindow(DataBase& db, Options& options)
 : DocumentWindow (T("Account Control"),
@@ -28,19 +29,21 @@ MainWindow::MainWindow(DataBase& db, Options& options)
     // out commands
     addKeyListener (commandManager->getKeyMappings());
 
-	setContentComponent (contentComponent, true, true);
+    // Save these for later - the following will change options unattended
+    int width = options.widthGet();
+    int height = options.heightGet();
+	setContentOwned (contentComponent, true);
 
-    // this tells the DocumentWindow to automatically create and manage a MenuBarComponent
+	// this tells the DocumentWindow to automatically create and manage a MenuBarComponent
     // which uses our contentComp as its MenuBarModel
-    setMenuBar (contentComponent);
+	setMenuBar (contentComponent);
 
-    // tells our menu bar model that it should watch this command manager for
+	// tells our menu bar model that it should watch this command manager for
     // changes, and send change messages accordingly.
-    contentComponent->setApplicationCommandManagerToWatch (commandManager);
+	contentComponent->setApplicationCommandManagerToWatch (commandManager);
 
-	//centreWithSize (options.widthGet(), options.heightGet());
-    centreWithSize(getWidth(), getHeight());
-
+    setSize(width, height);
+    options.markNotChanged();
 	setVisible (true);
 	setResizable(true, true);
 	setConstrainer(contentComponent->getConstrains());
@@ -57,7 +60,8 @@ MainWindow::~MainWindow() {
 
 void MainWindow::resized()
 {
-	DBG(T("Main window resized:"));
+//	DBG(T("Main window resized:"));
+//	std::cout << "Size is (H x W): " << getHeight() << " x " << getWidth() << std::endl;
 	DocumentWindow::resized();
 	options_.heightSet(getHeight());
 	options_.widthSet(getWidth());

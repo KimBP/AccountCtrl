@@ -19,9 +19,12 @@ Options::Options(String dataFileName)
   , optionsChanged_(false)
   , colour_(Colour (0xffc1d0ff))
 {
-	DBG("In options construct");
-	// TODO Load resourse file here
-	dataFileName_ = T("data.yml");
+	load();
+	if (dataFileName_.isEmpty())
+	{
+		DBG("Hard coding data file to data.yml");
+		dataFileName_ = T("data.yml");
+	}
 
 	if (translationFileName_.isNotEmpty())
 	{
@@ -29,10 +32,13 @@ Options::Options(String dataFileName)
 		LocalisedStrings* locals = new LocalisedStrings(translation);
 		LocalisedStrings::setCurrentMappings(locals);
 	}
-	DBG("Leaving options construct");
 }
 
 Options::~Options() {
+	if (optionsChanged_)
+	{
+		save();
+	}
 }
 
 void Options::languageSet(const String lang)
@@ -55,10 +61,53 @@ int Options::heightGet() const {return height_;}
 bool Options::isDataChanged() const { return optionsChanged_;}
 Colour Options::colourGet() const {return colour_;}
 
+void Options::markNotChanged() {optionsChanged_ = false;}
+bool Options::load()
+{
+    // Output emitter to file (and std out)
+	std::ifstream fin(resourseFileName.toUTF8()) ;
+
+    YAML::Parser parser(fin);
+    YAML::Node doc;
+    parser.GetNextDocument(doc);
+
+    for(int i = 0; i < doc.size(); i++)
+    {
+    	if (doc[i].FindValue("Colour"))
+    	{
+    	}
+		if (doc[i].FindValue("Height"))
+		{
+			doc[i]["Height"] >> height_;
+			//std::cout << "Read Height: " << height_ << std::endl;
+		}
+		if (doc[i].FindValue("Width"))
+		{
+			doc[i]["Width"] >> width_;
+			//std::cout << "Read Width: " << width_ << std::endl;
+		}
+		if (doc[i].FindValue("DataFile"))
+		{
+			std::string name;
+			doc[i]["DataFile"] >> name;
+			dataFileName_ = String::fromUTF8(name.c_str());
+
+		}
+		if (doc[i].FindValue("Language"))
+		{
+			std::string name;
+			doc[i]["Language"] >> name;
+			translationFileName_ = String::fromUTF8(name.c_str());
+		}
+    }
+	return true;
+}
+
 bool Options::save(int version)
 {
 	YAML::Emitter out;
 
+	out << YAML::BeginSeq;
 	out << YAML::BeginMap;
 	out << YAML::Key << "Colour";
 	out << YAML::Value << colour_.toString().toUTF8();
@@ -80,6 +129,7 @@ bool Options::save(int version)
 	out << YAML::Key << "Test";
 	out << YAML::Value << txx.toUTF8();
 	out << YAML::EndMap;
+	out << YAML::EndSeq;
 
     // Output emitter to file (and std out)
 	std::cout << out.c_str() << std::endl;

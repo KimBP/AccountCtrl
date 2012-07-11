@@ -27,7 +27,6 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db, Options& opt
       unboundGroupMbr(0),
       mainWindow(mainWindow)
 {
-
     addAndMakeVisible (comboAccountMbr = new ComboBox (T("comboAccount")));
     updateComboAccount();
     comboAccountMbr->setEditableText (false);
@@ -45,8 +44,7 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db, Options& opt
     addAndMakeVisible(unboundGroupMbr = new UnboundGroup(T("Unbound")));
     unboundGroupMbr->setVal(db.accountGroupBalance(DataBase::RealAccount)-db.accountGroupBalance(DataBase::VirtualAccount));
 
-    setSize (options.widthGet(), options.heightGet());
-    //setSize(700,400);
+    setSize(40,40); // To be controlled by owner but reserce space for e.g. menubar
 }
 
 MainComponent::~MainComponent()
