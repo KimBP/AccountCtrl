@@ -35,10 +35,10 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db, Options& opt
 
     addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,0)));
 
-    addAndMakeVisible(accountOverviewMbr = new AccountOverview(db, DataBase::RealAccount));
+    addAndMakeVisible(accountOverviewMbr = new AccountOverview(db, DataBase::RealAccount, options));
     accountOverviewMbr->addListener(this);
 
-    addAndMakeVisible(virtAccountOverviewMbr = new AccountOverview(db, DataBase::VirtualAccount));
+    addAndMakeVisible(virtAccountOverviewMbr = new AccountOverview(db, DataBase::VirtualAccount, options));
     virtAccountOverviewMbr->addListener(this);
 
     addAndMakeVisible(unboundGroupMbr = new UnboundGroup(T("Unbound")));
@@ -286,7 +286,7 @@ bool MainComponent::perform(const InvocationInfo& info)
     }
     case showApplyBudget:
     {
-    	ApplyBudgetDialog *dlg = new ApplyBudgetDialog(&db, options);
+    	ApplyBudgetDialog *dlg = new ApplyBudgetDialog(&db);
     	DialogWindow::showModalDialog(TRANS("Apply Budget"), dlg, this, Colour(0xffc1d0ff), true);
     	delete dlg;
     	update();

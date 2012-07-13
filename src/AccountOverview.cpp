@@ -9,13 +9,14 @@
 #include "AccountView.h"
 #include "Valeur.h"
 
-AccountOverview::AccountOverview(DataBase& db, DataBase::AccountType accType)
+AccountOverview::AccountOverview(DataBase& db, DataBase::AccountType accType, Options& options)
 : db(db)
 , accType(accType)
 , groupComponent(0)
 , table(0)
 , balanceLabel(0)
 , accOverviewListener(0)
+, options(options)
 {
 	addAndMakeVisible(groupComponent = new GroupComponent(T("GroupComponent")+String(accType),accType == DataBase::RealAccount ? T("Accounts") : T("Virtual Accounts")));
 	addAndMakeVisible(table = new TableListBox(T("table"), this));
@@ -129,9 +130,6 @@ void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
 	};
 	if (e.mods.isRightButtonDown())
 	{
-		int width = 500;
-		int height = 700;
-
 		bool update=false;
 		PopupMenu m;
 		Account* acc = db.accountGet(accType, row);
@@ -159,9 +157,12 @@ void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
 		case LIST_ALL:
 		{
 			AccountView* accountView = new AccountView (acc,true,true,true);
-			accountView->setBounds(0,0,width, height);
+			accountView->setBounds(0,0,options.listWidthGet(), options.listHeightGet());
 	    	DialogWindow::showModalDialog(acc->nameGet(), accountView, this, Colour (0xffc1d0ff),true,true,true);
 	    	update=true;
+	    	options.listHeightSet(accountView->getHeight());
+	    	options.listWidthSet(accountView->getWidth());
+	    	delete accountView;
 			break;
 		}
 		default:

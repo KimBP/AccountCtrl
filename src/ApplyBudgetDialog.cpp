@@ -8,13 +8,12 @@
 #include "ApplyBudgetDialog.h"
 #include "dateObj.h"
 
-ApplyBudgetDialog::ApplyBudgetDialog(DataBase *db, Options& options)
+ApplyBudgetDialog::ApplyBudgetDialog(DataBase *db)
 : db_(db)
 , okButton(0)
 , cancelButton(0)
 , monthCombo(0)
 , focusGiven(false)
-, options(options)
 {
 	addAndMakeVisible(okButton = new TextButton(TRANS("OK"),T("okButton")));
 	okButton->addListener(this);
@@ -43,7 +42,7 @@ ApplyBudgetDialog::ApplyBudgetDialog(DataBase *db, Options& options)
 	}
     monthCombo->setWantsKeyboardFocus(true);
 
-    centreWithSize(options.listHeightGet(),options.listWidthGet());
+    centreWithSize(500,200);
 	setVisible(true);
     setAlwaysOnTop(true);
 
@@ -78,9 +77,6 @@ void ApplyBudgetDialog::resized()
 	monthCombo->setBounds(boundary,boundary, buttonWidth, buttonHeight);
 	okButton->setBounds(getWidth()-2*buttonWidth-2*boundary ,boundary, buttonWidth,buttonHeight);
 	cancelButton->setBounds(getWidth()-1*buttonWidth-1*boundary ,boundary, buttonWidth,buttonHeight);
-
-	options.listWidthSet(getWidth());
-	options.listHeightSet(getHeight());
 }
 
 void ApplyBudgetDialog::visibilityChanged(){}

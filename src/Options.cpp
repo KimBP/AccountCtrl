@@ -15,6 +15,8 @@ Options::Options(String dataFileName)
 : dataFileName_(dataFileName)
   , width_(1200)
   , height_(800)
+  , listWidth_(500)
+  , listHeight_(700)
   , translationFileName_(String::empty)
   , optionsChanged_(false)
   , colour_(Colour (0xffc1d0ff))
@@ -48,12 +50,18 @@ void Options::languageSet(const String lang)
 }
 const String& Options::dataFileGet() const {return dataFileName_;}
 void Options::widthSet(int width) {
-	width_ = width;
-	optionsChanged_ = true;
+	if (width_ != width)
+	{
+		width_ = width;
+		optionsChanged_ = true;
+	}
 }
 void Options::heightSet(int height) {
-	height_ = height;
-	optionsChanged_ = true;
+	if (height_ != height)
+	{
+		height_ = height;
+		optionsChanged_ = true;
+	}
 }
 int Options::widthGet() const {return width_;}
 int Options::heightGet() const {return height_;}
@@ -61,12 +69,18 @@ int Options::heightGet() const {return height_;}
 int Options::listWidthGet() const {return listWidth_;};
 int Options::listHeightGet() const {return listHeight_;};
 void Options::listWidthSet(int width) {
-	listWidth_ = width;
-	optionsChanged_ = true;
+	if (listWidth_ != width)
+	{
+		listWidth_ = width;
+		optionsChanged_ = true;
+	}
 }
 void Options::listHeightSet(int height) {
-	listHeight_ = height;
-	optionsChanged_ = true;
+	if (listHeight_ != height)
+	{
+		listHeight_ = height;
+		optionsChanged_ = true;
+	}
 }
 
 bool Options::isDataChanged() const { return optionsChanged_;}

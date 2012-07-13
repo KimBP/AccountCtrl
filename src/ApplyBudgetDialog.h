@@ -23,10 +23,9 @@ private:
 	ComboBox*   monthCombo;
 	bool 		focusGiven;
 	DataBase*   db_;
-	Options& 	options;
 
 public:
-	ApplyBudgetDialog(DataBase *db, Options& options);
+	ApplyBudgetDialog(DataBase *db);
 	virtual ~ApplyBudgetDialog();
 
 

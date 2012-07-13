@@ -10,6 +10,7 @@
 
 #include "includes.h"
 #include "DataBase.h"
+#include "Options.h"
 
 class AccountOverview; // Forward declaration
 
@@ -42,6 +43,7 @@ private:
 
 	// External object
 	AccountOverviewListener *accOverviewListener;
+	Options &options;
 
 	enum {
 		COL_ACC_NAME=1,
@@ -49,7 +51,7 @@ private:
 	};
 
 public:
-	AccountOverview(DataBase& db, DataBase::AccountType accType);
+	AccountOverview(DataBase& db, DataBase::AccountType accType, Options& options);
 
 	virtual ~AccountOverview();
 
