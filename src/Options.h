@@ -21,6 +21,10 @@ public:
 	void heightSet(int height);
 	int widthGet() const;
 	int heightGet() const;
+	void listWidthSet(int width);
+	void listHeightSet(int height);
+	int  listWidthGet() const;
+	int  listHeightGet() const;
 	bool isDataChanged() const;
 	void markNotChanged();
 	Colour colourGet() const;
@@ -34,6 +38,8 @@ private:
 	int  height_;
 	bool optionsChanged_;
 	Colour colour_;
+	int  listWidth_;
+	int  listHeight_;
 
 
 	static const String resourseFileName;

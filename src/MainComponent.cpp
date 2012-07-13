@@ -286,7 +286,7 @@ bool MainComponent::perform(const InvocationInfo& info)
     }
     case showApplyBudget:
     {
-    	ApplyBudgetDialog *dlg = new ApplyBudgetDialog(&db);
+    	ApplyBudgetDialog *dlg = new ApplyBudgetDialog(&db, options);
     	DialogWindow::showModalDialog(TRANS("Apply Budget"), dlg, this, Colour(0xffc1d0ff), true);
     	delete dlg;
     	update();

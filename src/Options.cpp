@@ -58,6 +58,17 @@ void Options::heightSet(int height) {
 int Options::widthGet() const {return width_;}
 int Options::heightGet() const {return height_;}
 
+int Options::listWidthGet() const {return listWidth_;};
+int Options::listHeightGet() const {return listHeight_;};
+void Options::listWidthSet(int width) {
+	listWidth_ = width;
+	optionsChanged_ = true;
+}
+void Options::listHeightSet(int height) {
+	listHeight_ = height;
+	optionsChanged_ = true;
+}
+
 bool Options::isDataChanged() const { return optionsChanged_;}
 Colour Options::colourGet() const {return colour_;}
 
@@ -85,6 +96,16 @@ bool Options::load()
 		{
 			doc[i]["Width"] >> width_;
 			//std::cout << "Read Width: " << width_ << std::endl;
+		}
+		if (doc[i].FindValue("ListHeight"))
+		{
+			doc[i]["ListHeight"] >> listHeight_;
+			//std::cout << "Read ListHeight: " << listHeight_ << std::endl;
+		}
+		if (doc[i].FindValue("ListWidth"))
+		{
+			doc[i]["ListWidth"] >> listWidth_;
+			//std::cout << "Read ListWidth: " << listWidth_ << std::endl;
 		}
 		if (doc[i].FindValue("DataFile"))
 		{
@@ -115,6 +136,11 @@ bool Options::save(int version)
 	out << YAML::Value << width_;
 	out << YAML::Key << "Height";
 	out << YAML::Value << height_;
+	out << YAML::Key << "ListWidth";
+	out << YAML::Value << listWidth_;
+	out << YAML::Key << "ListHeight";
+	out << YAML::Value << listHeight_;
+
 	if (dataFileName_.isNotEmpty())
 	{
 		out << YAML::Key <<  "DataFile";

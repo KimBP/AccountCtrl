@@ -11,7 +11,7 @@
 #include "includes.h"
 #include "DataBase.h"
 #include "DateComp.h"
-
+#include "Options.h"
 
 class ApplyBudgetDialog :  public Component,
 					       public ButtonListener
@@ -23,9 +23,10 @@ private:
 	ComboBox*   monthCombo;
 	bool 		focusGiven;
 	DataBase*   db_;
+	Options& 	options;
 
 public:
-	ApplyBudgetDialog(DataBase *db);
+	ApplyBudgetDialog(DataBase *db, Options& options);
 	virtual ~ApplyBudgetDialog();
 
 
