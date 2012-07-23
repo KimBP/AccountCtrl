@@ -42,7 +42,6 @@ private:
 
 	// External object
 	AccountOverviewListener *accOverviewListener;
-	Options &options;
 
 	enum {
 		COL_ACC_NAME=1,
@@ -50,7 +49,7 @@ private:
 	};
 
 public:
-	AccountOverview(DataBase::AccountType accType, Options& options);
+	AccountOverview(DataBase::AccountType accType);
 
 	virtual ~AccountOverview();
 

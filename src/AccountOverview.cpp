@@ -9,13 +9,12 @@
 #include "AccountView.h"
 #include "Valeur.h"
 
-AccountOverview::AccountOverview(DataBase::AccountType accType, Options& options)
+AccountOverview::AccountOverview(DataBase::AccountType accType)
 : accType(accType)
 , groupComponent(0)
 , table(0)
 , balanceLabel(0)
 , accOverviewListener(0)
-, options(options)
 {
 	DataBase& db = DataBase::Instance();
 	addAndMakeVisible(groupComponent = new GroupComponent(T("GroupComponent")+String(accType),accType == DataBase::RealAccount ? T("Accounts") : T("Virtual Accounts")));
@@ -156,6 +155,7 @@ void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
 		}
 		case LIST_ALL:
 		{
+			Options& options = Options::Instance();
 			AccountView* accountView = new AccountView (acc,true,true,true);
 			accountView->setBounds(0,0,options.listWidthGet(), options.listHeightGet());
 	    	DialogWindow::showModalDialog(acc->nameGet(), accountView, this, Colour (0xffc1d0ff),true,true,true);

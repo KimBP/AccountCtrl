@@ -20,7 +20,7 @@ public:
 	ApplicationCommandManager* commandManager;
 
 public:
-	MainWindow(DataBase &db,Options &options);
+	MainWindow();
 	virtual ~MainWindow();
 
 	void resized();
@@ -28,7 +28,6 @@ public:
 	void closeButtonPressed();
 
 private:
-	Options& options_;
 };
 
 #endif /* MAINWINDOW_H_ */

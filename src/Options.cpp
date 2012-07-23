@@ -11,8 +11,8 @@
 
 #include "Options.h"
 
-Options::Options(String dataFileName)
-: dataFileName_(dataFileName)
+Options::Options()
+: dataFileName_(String::empty)
   , width_(1200)
   , height_(800)
   , listWidth_(500)
@@ -182,4 +182,20 @@ bool Options::save(int version)
 
 }
 
+/*
+ *  Static data
+ */
 const String Options::resourseFileName = String ("res/.accCtrl.res");
+
+
+Options& Options::Instance()
+{
+	if (!pInstance)
+	{
+		pInstance = new Options;
+		pInstance->load();
+	}
+	return *pInstance;
+}
+
+Options* Options::pInstance = 0;

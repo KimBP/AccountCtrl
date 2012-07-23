@@ -9,18 +9,17 @@
 #include "MainComponent.h"
 #include <iostream>
 
-MainWindow::MainWindow(DataBase& db, Options& options)
+MainWindow::MainWindow()
 : DocumentWindow (T("Account Control"),
                   Colours::lightgrey,
                   DocumentWindow::allButtons,
                   true)
-  , options_(options)
 {
 	commandManager = new ApplicationCommandManager();
 
 	// Create an instance of our main content component, and add it
 	// to our window.
-	MainComponent* const contentComponent = new MainComponent(this, options_);
+	MainComponent* const contentComponent = new MainComponent(this);
 
 	commandManager->registerAllCommandsForTarget (contentComponent);
 	commandManager->registerAllCommandsForTarget (JUCEApplication::getInstance());
@@ -30,6 +29,7 @@ MainWindow::MainWindow(DataBase& db, Options& options)
     addKeyListener (commandManager->getKeyMappings());
 
     // Save these for later - the following will change options unattended
+    Options& options = Options::Instance();
     int width = options.widthGet();
     int height = options.heightGet();
 	setContentOwned (contentComponent, true);
@@ -60,11 +60,11 @@ MainWindow::~MainWindow() {
 
 void MainWindow::resized()
 {
-//	DBG(T("Main window resized:"));
-//	std::cout << "Size is (H x W): " << getHeight() << " x " << getWidth() << std::endl;
+
 	DocumentWindow::resized();
-	options_.heightSet(getHeight());
-	options_.widthSet(getWidth());
+	Options& options = Options::Instance();
+	options.heightSet(getHeight());
+	options.widthSet(getWidth());
 }
 //==============================================================================
 void MainWindow::closeButtonPressed()

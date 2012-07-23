@@ -3,6 +3,8 @@
  *
  *  Created on: 04/12/2010
  *      Author: kbp
+ *
+ *  The options database is created as a simple singleton
  */
 
 #ifndef OPTIONS_H_
@@ -13,8 +15,6 @@
 class Options
 {
 public:
-	Options(String dataFileName = String::empty);
-	virtual ~Options();
 	void languageSet(const String lang);
 	const String& dataFileGet() const;
 	void widthSet(int width);
@@ -31,6 +31,8 @@ public:
 	bool save(int version = 0);
 	bool load();
 
+	static Options& Instance();
+
 private:
 	String translationFileName_;
 	String dataFileName_;
@@ -41,8 +43,16 @@ private:
 	int  listWidth_;
 	int  listHeight_;
 
+    // Singleton data
+    static Options* pInstance;
 
+    // Private constructors etc to avoid external creation and copying
+	Options();
+	virtual ~Options();
+	Options(const Options&);
+	Options& operator=(const Options&);
 	static const String resourseFileName;
+
 };
 
 

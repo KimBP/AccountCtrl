@@ -32,7 +32,6 @@ class AccountCtrlApplication : public JUCEApplication
 
 	// Local components
 	MainWindow* mainWindow;
-	Options*    options;
 
 public:
     //==============================================================================
@@ -56,10 +55,10 @@ public:
     void initialise (const String& commandLine)
     {
     	// Read resourse file
-    	options = new Options();
+    	Options& options = Options::Instance();
 
     	// Fetch data or initialize empty database
-    	DataBase& db = DataBase::Instance(options->dataFileGet());
+    	DataBase& db = DataBase::Instance(options.dataFileGet());
     	//db = new DataBase(options->dataFileGet());
 
 //    	if (!db->load())
@@ -68,7 +67,7 @@ public:
     	}
 
         // just create the main window...
-    	mainWindow = new MainWindow(db, *options);
+    	mainWindow = new MainWindow();
 
         /*  ..and now return, which will fall into to the main event
             dispatch loop, and this will run until something calls
@@ -85,9 +84,6 @@ public:
 
         if (mainWindow != 0)
             delete mainWindow;
-
-        if (options != 0)
-        	delete options;
     }
 
     void systemRequestedQuit()
@@ -103,9 +99,10 @@ public:
     			db.save(getApplicationVersion());
     		}
     	}
-    	if (options->isDataChanged())
+    	Options& options = Options::Instance();
+    	if (options.isDataChanged())
     	{
-    		options->save(getApplicationMajor()*100 + getApplicationMinor());
+    		options.save(getApplicationMajor()*100 + getApplicationMinor());
     	}
    		JUCEApplication::getInstance()->quit();
 

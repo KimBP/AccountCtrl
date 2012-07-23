@@ -17,10 +17,9 @@
 #include "ApplyBudgetDialog.h"
 
 //==============================================================================
-MainComponent::MainComponent (MainWindow* mainWindow, Options& options)
+MainComponent::MainComponent (MainWindow* mainWindow)
     : comboAccountMbr (0),
       accountViewMbr(0),
-      options(options),
       accountOverviewMbr(0),
       virtAccountOverviewMbr(0),
       unboundGroupMbr(0),
@@ -35,10 +34,10 @@ MainComponent::MainComponent (MainWindow* mainWindow, Options& options)
 
     addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,0)));
 
-    addAndMakeVisible(accountOverviewMbr = new AccountOverview(DataBase::RealAccount, options));
+    addAndMakeVisible(accountOverviewMbr = new AccountOverview(DataBase::RealAccount));
     accountOverviewMbr->addListener(this);
 
-    addAndMakeVisible(virtAccountOverviewMbr = new AccountOverview(DataBase::VirtualAccount, options));
+    addAndMakeVisible(virtAccountOverviewMbr = new AccountOverview(DataBase::VirtualAccount));
     virtAccountOverviewMbr->addListener(this);
 
     addAndMakeVisible(unboundGroupMbr = new UnboundGroup(T("Unbound")));
