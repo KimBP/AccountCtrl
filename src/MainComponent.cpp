@@ -17,16 +17,16 @@
 #include "ApplyBudgetDialog.h"
 
 //==============================================================================
-MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db, Options& options)
+MainComponent::MainComponent (MainWindow* mainWindow, Options& options)
     : comboAccountMbr (0),
       accountViewMbr(0),
-      db(db),
       options(options),
       accountOverviewMbr(0),
       virtAccountOverviewMbr(0),
       unboundGroupMbr(0),
       mainWindow(mainWindow)
 {
+	DataBase& db = DataBase::Instance();
     addAndMakeVisible (comboAccountMbr = new ComboBox (T("comboAccount")));
     updateComboAccount();
     comboAccountMbr->setEditableText (false);
@@ -35,10 +35,10 @@ MainComponent::MainComponent (MainWindow* mainWindow, DataBase& db, Options& opt
 
     addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,0)));
 
-    addAndMakeVisible(accountOverviewMbr = new AccountOverview(db, DataBase::RealAccount, options));
+    addAndMakeVisible(accountOverviewMbr = new AccountOverview(DataBase::RealAccount, options));
     accountOverviewMbr->addListener(this);
 
-    addAndMakeVisible(virtAccountOverviewMbr = new AccountOverview(db, DataBase::VirtualAccount, options));
+    addAndMakeVisible(virtAccountOverviewMbr = new AccountOverview(DataBase::VirtualAccount, options));
     virtAccountOverviewMbr->addListener(this);
 
     addAndMakeVisible(unboundGroupMbr = new UnboundGroup(T("Unbound")));
@@ -72,6 +72,7 @@ void MainComponent::resized()
 							  getHeight() -3*boundary-buttonHeight);
 
     int overViewHeightTot = (getHeight() - 4*boundary - unboundHeigth);
+    DataBase& db = DataBase::Instance();
     int accountsTotal = db.size(DataBase::RealAccount)+db.size(DataBase::VirtualAccount)+6 ;// For balance and borders
     int heightReal = overViewHeightTot * (db.size(DataBase::RealAccount)+3)/accountsTotal;
 
@@ -90,6 +91,7 @@ void MainComponent::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
     {
     	deleteAndZero(accountViewMbr);
 
+    	DataBase& db = DataBase::Instance();
     	int id = comboAccountMbr->getSelectedId();
     	if (id > db.size(DataBase::RealAccount))
     	{ // It's a virtual account
@@ -263,13 +265,13 @@ bool MainComponent::perform(const InvocationInfo& info)
     case showSave:
     {
     	JUCEApplication *app = JUCEApplication::getInstance();
-    	db.save(app->getApplicationVersion());
+    	DataBase::Instance().save(app->getApplicationVersion());
     	//AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
     }
     case showAddPost:
     {
-    	NewPostDialog *dlg = new NewPostDialog(&db);
+    	NewPostDialog *dlg = new NewPostDialog();
     	DialogWindow::showModalDialog(TRANS("Add posts"), dlg, this, Colour (0xffc1d0ff),true);
     	delete dlg;
     	//grabKeyboardFocus();
@@ -278,7 +280,7 @@ bool MainComponent::perform(const InvocationInfo& info)
     }
     case showMoveMoney:
     {
-    	MoveMoneyDialog *dlg = new MoveMoneyDialog(&db);
+    	MoveMoneyDialog *dlg = new MoveMoneyDialog();
     	DialogWindow::showModalDialog(TRANS("Move money"), dlg, this, Colour(0xffc1d0ff),true);
     	delete dlg;
     	update();
@@ -286,7 +288,7 @@ bool MainComponent::perform(const InvocationInfo& info)
     }
     case showApplyBudget:
     {
-    	ApplyBudgetDialog *dlg = new ApplyBudgetDialog(&db);
+    	ApplyBudgetDialog *dlg = new ApplyBudgetDialog();
     	DialogWindow::showModalDialog(TRANS("Apply Budget"), dlg, this, Colour(0xffc1d0ff), true);
     	delete dlg;
     	update();
@@ -295,7 +297,7 @@ bool MainComponent::perform(const InvocationInfo& info)
 
     case showAddAccount:
     {
-    	AddAccountDialog *dlg = new AddAccountDialog(&db);
+    	AddAccountDialog *dlg = new AddAccountDialog();
     	DialogWindow::showModalDialog(TRANS("Add account"), dlg, this, Colour(0xffc1d0ff),true );
     	delete dlg;
     	update();
@@ -303,7 +305,7 @@ bool MainComponent::perform(const InvocationInfo& info)
     }
     case showDeleteAccount:
     {
-    	DeleteAccountDialog *dlg = new DeleteAccountDialog(&db);
+    	DeleteAccountDialog *dlg = new DeleteAccountDialog();
     	DialogWindow::showModalDialog(TRANS("Delete account"), dlg, this, Colour(0xffc1d0ff), true);
     	delete dlg;
     	update();
@@ -312,7 +314,7 @@ bool MainComponent::perform(const InvocationInfo& info)
 
     case showRenameAccount:
     {
-    	RenameAccountDialog *dlg = new RenameAccountDialog(&db);
+    	RenameAccountDialog *dlg = new RenameAccountDialog();
     	DialogWindow::showModalDialog(TRANS("Rename account"), dlg, this, Colour(0xffc1d0ff), true);
     	delete dlg;
     	update();
@@ -321,7 +323,7 @@ bool MainComponent::perform(const InvocationInfo& info)
 
     case showBudget:
     {
-    	Budget *budget = new Budget(&db);
+    	Budget *budget = new Budget();
     	budget->setBounds(0,0,800, 600);
     	DialogWindow::showModalDialog(TRANS("Edit Budget"), budget, this, Colour(0xffc1d0ff), true, true, true);
     	delete budget;
@@ -371,6 +373,7 @@ void MainComponent::update()
 	virtAccountOverviewMbr->update();
 	updateComboAccount();
 	comboBoxChanged(comboAccountMbr);
+	DataBase& db = DataBase::Instance();
     unboundGroupMbr->setVal(db.accountGroupBalance(DataBase::RealAccount)-db.accountGroupBalance(DataBase::VirtualAccount));
 }
 
@@ -378,6 +381,8 @@ void MainComponent::updateComboAccount(int selectedId)
 {
 	// If not first time - better remove all entries first
 	comboAccountMbr->clear();
+
+	DataBase& db = DataBase::Instance();
 
 	// Add entries
     for(int i=0; i<db.size(DataBase::RealAccount);i++)
@@ -413,7 +418,7 @@ void MainComponent::rowSelected(AccountOverview* accOverview, int row)
 	{
 		//DBG(T("Selected row in virt accs: ")+String(row))
 		accountOverviewMbr->deselectAllRows();
-		updateComboAccount(row+db.size(DataBase::RealAccount));
+		updateComboAccount(row+DataBase::Instance().size(DataBase::RealAccount));
 		// Update combo
 	}
 }

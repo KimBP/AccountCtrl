@@ -7,10 +7,8 @@
 
 #include "RenameAccountDialog.h"
 
-RenameAccountDialog::RenameAccountDialog(DataBase* db,
-							  			 DataBase::AccountType selected)
-  : db(db)
-  , okButton(0)
+RenameAccountDialog::RenameAccountDialog(DataBase::AccountType selected)
+  : okButton(0)
   , cancelButton(0)
   , typeCombo(0)
   , accountCombo(0)
@@ -91,12 +89,13 @@ void RenameAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 			accId--; // Go from combo to db idx
 			// Check if new name is unique
 			String newName = newAccountName->getText();
-			if (newName != db->accountGet(type, accId)->nameGet())
+			DataBase& db = DataBase::Instance();
+			if (newName != db.accountGet(type, accId)->nameGet())
 			{
 				bool clash = false;
-				for(int i=0; i < db->size(type); i++)
+				for(int i=0; i < db.size(type); i++)
 				{
-					if (newName == db->accountGet(type, i)->nameGet())
+					if (newName == db.accountGet(type, i)->nameGet())
 					{
 						AlertWindow::showMessageBox(AlertWindow::InfoIcon, TRANS("Name clash"),TRANS("Account names must be unique"), T("OK"));
 						clash = true;
@@ -105,7 +104,7 @@ void RenameAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 				}
 				if (! clash)
 				{
-					db->accountGet(type, accId-1)->nameSet(newName);
+					db.accountGet(type, accId-1)->nameSet(newName);
 					terminate = true;
 				}
 			}
@@ -146,9 +145,10 @@ void RenameAccountDialog::updateAccountCombo()
 	accountCombo->clear();
 	DataBase::AccountType type = (typeCombo->getSelectedId() == 1 ? DataBase::RealAccount : DataBase::VirtualAccount);
     int disabledCnt=0;
-	for(int i=0; i< db->size(type);i++)
+    DataBase& db = DataBase::Instance();
+	for(int i=0; i< db.size(type);i++)
     {
-    	accountCombo->addItem(db->accountGet(type,i)->nameGet(),i+1);
+    	accountCombo->addItem(db.accountGet(type,i)->nameGet(),i+1);
     }
    	accountCombo->setTextWhenNoChoicesAvailable(TRANS("No accounts to rename"));
    	accountCombo->setText(TRANS("Select account to rename"));

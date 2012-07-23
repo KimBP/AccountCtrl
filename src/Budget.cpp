@@ -11,8 +11,7 @@
 
 
 
-Budget::Budget(DataBase* db)
-: db(db)
+Budget::Budget()
 {
 	addAndMakeVisible(table = new TableListBox(T("budgetTable"), this));
 	table->setColour(ListBox::backgroundColourId,Colour(0xffc1d0ff));
@@ -39,9 +38,10 @@ Budget::~Budget() {
 // Overloads TableListBoxModel
 int Budget::getNumRows()
 {
+	DataBase& db = DataBase::Instance();
 	if (table)
 	{
-		return db->size(DataBase::RealAccount) + db->size(DataBase::VirtualAccount);//+1;
+		return db.size(DataBase::RealAccount) + db.size(DataBase::VirtualAccount);//+1;
 	}
 	else
 	{
@@ -56,14 +56,15 @@ void Budget::paintRowBackground (Graphics& g, int rowNumber, int width, int heig
 
 Account *Budget::getAccountFromRow(int rowNumber)
 {
-	if (rowNumber < db->size(DataBase::RealAccount))
+	DataBase& db = DataBase::Instance();
+	if (rowNumber < db.size(DataBase::RealAccount))
 	{
-		return db->accountGet(DataBase::RealAccount, rowNumber);
+		return db.accountGet(DataBase::RealAccount, rowNumber);
 	}
 	else
 	{
-		int offset = db->size(DataBase::RealAccount);
-		return db->accountGet(DataBase::VirtualAccount, rowNumber - offset);
+		int offset = db.size(DataBase::RealAccount);
+		return db.accountGet(DataBase::VirtualAccount, rowNumber - offset);
 	}
 }
 

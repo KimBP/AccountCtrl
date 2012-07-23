@@ -8,9 +8,8 @@
 #include "NewPostCom.h"
 
 
-NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
-  : db(db)
-  , valEditor(0)
+NewPostCom::NewPostCom(DataBase::AccountType accType)
+  : valEditor(0)
   , descEditor(0)
   , accCombo(0)
   , accType(accType)
@@ -38,9 +37,10 @@ NewPostCom::NewPostCom(DataBase *db,DataBase::AccountType accType)
 	userEditor->setSelectAllWhenFocused(true);
 
     addAndMakeVisible(accCombo = new ComboBox(T("accCombo")));
-	for(int i=0; i < db->size(accType);i++)
+    DataBase& db = DataBase::Instance();
+	for(int i=0; i < db.size(accType);i++)
 	{
-		accCombo->addItem(db->accountGet(accType,i)->nameGet(),i+1);
+		accCombo->addItem(db.accountGet(accType,i)->nameGet(),i+1);
 	}
 	accCombo->setSelectedId(1);
     accCombo->setWantsKeyboardFocus(true);
@@ -105,7 +105,8 @@ int NewPostCom::getVal()
 
 bool NewPostCom::doPost(dateObj& date, unsigned int transId)
 {
-	Account* pAcc = db->accountGet(accType, accCombo->getSelectedId()-1);
+	DataBase& db = DataBase::Instance();
+	Account* pAcc = db.accountGet(accType, accCombo->getSelectedId()-1);
 	int val = valEditor->getVal();
 	if (0 == val)
 	{
@@ -116,7 +117,7 @@ bool NewPostCom::doPost(dateObj& date, unsigned int transId)
 	pAcc->addPost(post);
 
 	valEditor->setVal(0);
-	db->setDataChanged(true);
+	db.setDataChanged(true);
 	return true;
 }
 

@@ -40,14 +40,11 @@ private:
 	TextEditor* userEditor;
 	ValeurEditor* valEditor;
 
-	// Externally owned components
-	DataBase*   db;
-
 	DataBase::AccountType accType;
 	bool		focusGiven;
 
 public:
-	MoveMoneyDialog(DataBase *db);
+	MoveMoneyDialog();
 	virtual ~MoveMoneyDialog();
 
 	void updateComboAccount(ComboBox* combo, int selectedId=0);

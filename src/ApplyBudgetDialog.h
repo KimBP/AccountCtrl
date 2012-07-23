@@ -22,10 +22,9 @@ private:
 	TextButton* cancelButton;
 	ComboBox*   monthCombo;
 	bool 		focusGiven;
-	DataBase*   db_;
 
 public:
-	ApplyBudgetDialog(DataBase *db);
+	ApplyBudgetDialog();
 	virtual ~ApplyBudgetDialog();
 
 

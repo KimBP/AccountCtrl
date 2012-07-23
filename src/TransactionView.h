@@ -19,9 +19,8 @@ class TransactionView : public Component
 	// Locally owned objects
 	TextButton* backButton;
 	DateComp*   dateComp;
-
-	// Externally owned objects
-	DataBase*   db;
+	Label*		labelTransactionId;
+	int 		transactionId;
 
 	// ==============================================================
 	// ButtonListener

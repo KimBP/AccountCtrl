@@ -28,16 +28,13 @@ private:
 	NewPostCom* virtPost;
 	DateComp*   dateComp;
 
-	// Externally owned objects
-	DataBase*   db;
-
 	bool		firstTimeRealValChanged;
 	bool 		focusGiven;
 	bool        tabKeyPressed;
 	bool        shiftKeyPressed;
 
 public:
-	NewPostDialog(DataBase *db);
+	NewPostDialog();
 	virtual ~NewPostDialog();
 
 

@@ -8,9 +8,8 @@
 #include "MoveMoneyDialog.h"
 
 
-MoveMoneyDialog::MoveMoneyDialog(DataBase *db)
-  : db(db)
-  , addButton(0)
+MoveMoneyDialog::MoveMoneyDialog()
+  : addButton(0)
   , endButton(0)
   , dateComp(0)
   , fromAccount(0)
@@ -151,22 +150,24 @@ void MoveMoneyDialog::updateComboAccount(ComboBox* combo, int selectedId)
 	// If not first time - better remove all entries first
 	combo->clear();
 
+	DataBase& db = DataBase::Instance();
 	if (combo == fromAccount)
 	{ // Add all entries
-		for(int i=0; i<db->size(DataBase::RealAccount);i++)
+		for(int i=0; i<db.size(DataBase::RealAccount);i++)
 		{
-			combo->addItem (db->accountGet(DataBase::RealAccount,i)->nameGet(),i+1);
+			combo->addItem (db.accountGet(DataBase::RealAccount,i)->nameGet(),i+1);
 		}
 		combo->addSeparator();
-		for(int i=0; i<db->size(DataBase::VirtualAccount);i++)
+		int realAccSize = db.size(DataBase::RealAccount);
+		for(int i=0; i<db.size(DataBase::VirtualAccount);i++)
 		{
-			combo->addItem (db->accountGet(DataBase::VirtualAccount,i)->nameGet(),i+1+db->size(DataBase::RealAccount));
+			combo->addItem (db.accountGet(DataBase::VirtualAccount,i)->nameGet(),i+1+realAccSize);
 		}
 		if (selectedId == 0)
 		{
 			selectedId = 1;
 		}
-		if (selectedId <= db->size(DataBase::RealAccount))
+		if (selectedId <= db.size(DataBase::RealAccount))
 		{
 			accType = DataBase::RealAccount;
 		}
@@ -177,11 +178,11 @@ void MoveMoneyDialog::updateComboAccount(ComboBox* combo, int selectedId)
 	}
 	else if (combo == toAccount)
 	{
-		for (int i = 0; i < db->size(accType);i++)
+		for (int i = 0; i < db.size(accType);i++)
 		{
-			combo->addItem (db->accountGet(accType,i)->nameGet(),i+1);
+			combo->addItem (db.accountGet(accType,i)->nameGet(),i+1);
 		}
-		if (selectedId == 0 || selectedId > db->size(accType))
+		if (selectedId == 0 || selectedId > db.size(accType))
 		{
 			selectedId = 1;
 		}
@@ -195,8 +196,9 @@ void MoveMoneyDialog::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 {
 	if (comboBoxThatHasChanged == fromAccount)
 	{
-		if ((accType == DataBase::RealAccount && fromAccount->getSelectedId() > db->size(accType)) ||
-				(accType == DataBase::VirtualAccount && fromAccount->getSelectedId() <= db->size(DataBase::RealAccount)))
+		DataBase& db = DataBase::Instance();
+		if ((accType == DataBase::RealAccount && fromAccount->getSelectedId() > db.size(accType)) ||
+				(accType == DataBase::VirtualAccount && fromAccount->getSelectedId() <= db.size(DataBase::RealAccount)))
 		{	// We have to change content of toAccount
 			if (accType == DataBase::RealAccount)
 			{
@@ -231,24 +233,25 @@ void MoveMoneyDialog::buttonClicked (Button* buttonThatWasClicked)
 		}
 
 		// Add post to fromAccount
-		unsigned int transId = db->nextTransactionId();
+		DataBase& db = DataBase::Instance();
+		unsigned int transId = db.nextTransactionId();
 		Post *post = new Post(-1*val,descEditor->getText(), transId, userEditor->getText());
 		post->setDate(date);
 		int fromId = fromAccount->getSelectedId()-1;
 		if (accType == DataBase::VirtualAccount)
 		{
-			fromId -= db->size(DataBase::RealAccount);
+			fromId -= db.size(DataBase::RealAccount);
 		}
 
-		db->accountGet(accType, fromId)->addPost(post);
+		db.accountGet(accType, fromId)->addPost(post);
 
 		// Add post to toAccount
 		post = new Post(val,descEditor->getText(), transId, userEditor->getText());
 		post->setDate(date);
 		int toId = toAccount->getSelectedId()-1;
-		db->accountGet(accType, toId)->addPost(post);
+		db.accountGet(accType, toId)->addPost(post);
 		valEditor->setText("0.00");
-		db->setDataChanged(true);
+		db.setDataChanged(true);
 	}
 	else if (endButton == buttonThatWasClicked)
 	{

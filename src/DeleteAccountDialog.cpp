@@ -7,11 +7,9 @@
 
 #include "DeleteAccountDialog.h"
 
-DeleteAccountDialog::DeleteAccountDialog(DataBase* db,
-										DataBase::AccountType selected,
-										bool acceptNonEmpty)
-  : db(db)
-  , okButton(0)
+DeleteAccountDialog::DeleteAccountDialog(DataBase::AccountType selected,
+												bool acceptNonEmpty)
+  : okButton(0)
   , cancelButton(0)
   , acceptNonEmptyToggle(0)
   , typeCombo(0)
@@ -93,7 +91,7 @@ void DeleteAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 	{
 		int accId = accountCombo->getSelectedId();
 		DataBase::AccountType type = (typeCombo->getSelectedId() == 1 ? DataBase::RealAccount : DataBase::VirtualAccount);
-		db->accountDelete(type, accountCombo->getItemText(accountCombo->getSelectedItemIndex()));
+		DataBase::Instance().accountDelete(type, accountCombo->getItemText(accountCombo->getSelectedItemIndex()));
 		terminate = true;
 	}
 	else if (buttonThatWasClicked == cancelButton)
@@ -133,22 +131,23 @@ void DeleteAccountDialog::updateAccountCombo()
 {
 	// If not first time - better remove all entries first
 	accountCombo->clear();
+	DataBase& db = DataBase::Instance();
 	DataBase::AccountType type = (typeCombo->getSelectedId() == 1 ? DataBase::RealAccount : DataBase::VirtualAccount);
     int disabledCnt=0;
-	for(int i=0; i< db->size(type);i++)
+	for(int i=0; i< db.size(type);i++)
     {
 		//accountCombo->addItem(db->accountGet(type,i)->nameGet(),i+1);
 
     	if (!acceptNonEmptyToggle->getToggleState())
     	{
-    		if (db->accountGet(type,i)->endValGet() != 0)
+    		if (db.accountGet(type,i)->endValGet() != 0)
     		{
 				//accountCombo->setItemEnabled(i+1, false);
 				disabledCnt++;
     			continue;
     		}
     	}
-    	accountCombo->addItem(db->accountGet(type,i)->nameGet(),i+1);
+    	accountCombo->addItem(db.accountGet(type,i)->nameGet(),i+1);
     }
    	accountCombo->setTextWhenNoChoicesAvailable(TRANS("No empty accounts to delete"));
     if (disabledCnt != accountCombo->getNumItems())

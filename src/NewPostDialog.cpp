@@ -8,9 +8,8 @@
 #include "NewPostDialog.h"
 
 
-NewPostDialog::NewPostDialog(DataBase *db)
-  : db(db)
-  , addButton(0)
+NewPostDialog::NewPostDialog()
+  : addButton(0)
   , endButton(0)
   , realPost(0)
   , virtPost(0)
@@ -30,12 +29,12 @@ NewPostDialog::NewPostDialog(DataBase *db)
     //endButton->setExplicitFocusOrder(99);
     //endButton->setWantsKeyboardFocus(true);
 
-	addAndMakeVisible(realPost = new NewPostCom(db,DataBase::RealAccount));
+	addAndMakeVisible(realPost = new NewPostCom(DataBase::RealAccount));
 	realPost->addListener(this);
 	//realPost->setExplicitFocusOrder(40);
 	//realPost->setWantsKeyboardFocus(true);
 
-	addAndMakeVisible(virtPost = new NewPostCom(db,DataBase::VirtualAccount));
+	addAndMakeVisible(virtPost = new NewPostCom(DataBase::VirtualAccount));
 	virtPost->addListener(this);
 	//virtPost->setExplicitFocusOrder(60);
 	//virtPost->setWantsKeyboardFocus(true);
@@ -151,7 +150,7 @@ void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
 
 		}
 		dateObj& date = dateComp->getDate();
-		unsigned int transId = db->nextTransactionId();
+		unsigned int transId = DataBase::Instance().nextTransactionId();
 		realPost->doPost(date, transId);
 		virtPost->doPost(date, transId);
 		firstTimeRealValChanged = true;

@@ -16,7 +16,6 @@ class RenameAccountDialog : public Component,
     				        public ButtonListener
 {
 private:
-	DataBase* db;
 	TextButton* okButton;
 	TextButton* cancelButton;
 	ComboBox* typeCombo;
@@ -25,8 +24,7 @@ private:
 	bool focusGiven;
 
 public:
-	RenameAccountDialog(DataBase* db,
-						DataBase::AccountType selected = DataBase::VirtualAccount);
+	RenameAccountDialog(DataBase::AccountType selected = DataBase::VirtualAccount);
 	virtual ~RenameAccountDialog();
 
 	// =================================================

@@ -8,9 +8,8 @@
 #include "AddAccountDialog.h"
 #include "Account.h"
 
-AddAccountDialog::AddAccountDialog(DataBase* db, DataBase::AccountType selected)
- : db(db)
- , applyButton(0)
+AddAccountDialog::AddAccountDialog(DataBase::AccountType selected)
+ : applyButton(0)
  , cancelButton(0)
  , accNameEditor(0)
  , typeCombo(0)
@@ -91,7 +90,7 @@ void AddAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 
 		String accountName = accNameEditor->getText();
 
-		if (false == db->accountCreate(accType, accountName))
+		if (false == DataBase::Instance().accountCreate(accType, accountName))
 		{
 			AlertWindow::showMessageBox(AlertWindow::NoIcon,
 										TRANS("Create account failed"),

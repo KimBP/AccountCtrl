@@ -20,7 +20,7 @@ MainWindow::MainWindow(DataBase& db, Options& options)
 
 	// Create an instance of our main content component, and add it
 	// to our window.
-	MainComponent* const contentComponent = new MainComponent(this, db, options_);
+	MainComponent* const contentComponent = new MainComponent(this, options_);
 
 	commandManager->registerAllCommandsForTarget (contentComponent);
 	commandManager->registerAllCommandsForTarget (JUCEApplication::getInstance());

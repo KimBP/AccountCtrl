@@ -40,14 +40,13 @@ private:
 	ComboBox*   accCombo;
 
     // Externally owned object
-	DataBase* db;
 	NewPostComListener *newPostComListener;
 
 	DataBase::AccountType accType;
 	int val;
 
 public:
-	NewPostCom(DataBase *db,DataBase::AccountType accType);
+	NewPostCom(DataBase::AccountType accType);
 	virtual ~NewPostCom();
 
     void paint (Graphics& g);

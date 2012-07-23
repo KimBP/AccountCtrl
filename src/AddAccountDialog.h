@@ -15,7 +15,6 @@ class AddAccountDialog : public Component,
 						 public ButtonListener
 {
 private:
-	DataBase* db;
 	TextButton *applyButton;
 	TextButton *cancelButton;
 	TextEditor *accNameEditor;
@@ -23,7 +22,7 @@ private:
 	bool focusGiven;
 
 public:
-	AddAccountDialog(DataBase* db, DataBase::AccountType selected = DataBase::VirtualAccount);
+	AddAccountDialog(DataBase::AccountType selected = DataBase::VirtualAccount);
 	virtual ~AddAccountDialog();
 
 	// =================================================

@@ -69,7 +69,7 @@ private:
 	//==================================================================0
 
 public:
-	Budget(DataBase* db);
+	Budget();
 	virtual ~Budget();
 
 	// ==============================================================================
@@ -94,7 +94,6 @@ private:
 	Account *getAccountFromRow(int rowNumber);
 
 private:
-	DataBase *db;
 	TableListBox *table;
 
 };

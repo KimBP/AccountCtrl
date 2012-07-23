@@ -28,7 +28,7 @@ class MainComponent  : public Component,
 {
 public:
     //==============================================================================
-    MainComponent (MainWindow* mainWindow, DataBase& db, Options& options);
+    MainComponent (MainWindow* mainWindow, Options& options);
     ~MainComponent();
 
     //==============================================================================
@@ -106,7 +106,6 @@ private:
 	static const int unboundHeigth = 50;
 
 private:
-    DataBase& db;
     Options& options;
     ComponentBoundsConstrainer constrains;
     //==============================================================================

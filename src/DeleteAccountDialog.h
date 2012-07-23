@@ -16,7 +16,6 @@ class DeleteAccountDialog : public Component,
     				        public ButtonListener
 {
 private:
-	DataBase* db;
 	TextButton* okButton;
 	TextButton* cancelButton;
 	ToggleButton* acceptNonEmptyToggle;
@@ -25,8 +24,7 @@ private:
 	bool focusGiven;
 
 public:
-	DeleteAccountDialog(DataBase* db,
-						DataBase::AccountType selected = DataBase::VirtualAccount,
+	DeleteAccountDialog(DataBase::AccountType selected = DataBase::VirtualAccount,
 						bool acceptNonEmpty=false);
 	virtual ~DeleteAccountDialog();
 

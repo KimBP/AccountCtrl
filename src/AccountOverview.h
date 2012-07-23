@@ -33,7 +33,6 @@ class AccountOverview :  public Component,
 public:
 
 private:
-	DataBase& db;
 	DataBase::AccountType accType;
 
 	// Local object
@@ -51,7 +50,7 @@ private:
 	};
 
 public:
-	AccountOverview(DataBase& db, DataBase::AccountType accType, Options& options);
+	AccountOverview(DataBase::AccountType accType, Options& options);
 
 	virtual ~AccountOverview();
 

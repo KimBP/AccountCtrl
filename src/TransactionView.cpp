@@ -7,9 +7,11 @@
 
 #include "TransactionView.h"
 
-TransactionView::TransactionView(int transId) {
+TransactionView::TransactionView(int transId)
+: transactionId(transId)
+, labelTransactionId(0)
+{
 	// TODO Auto-generated constructor stub
-
 }
 
 TransactionView::~TransactionView() {

@@ -9,15 +9,15 @@
 #include "AccountView.h"
 #include "Valeur.h"
 
-AccountOverview::AccountOverview(DataBase& db, DataBase::AccountType accType, Options& options)
-: db(db)
-, accType(accType)
+AccountOverview::AccountOverview(DataBase::AccountType accType, Options& options)
+: accType(accType)
 , groupComponent(0)
 , table(0)
 , balanceLabel(0)
 , accOverviewListener(0)
 , options(options)
 {
+	DataBase& db = DataBase::Instance();
 	addAndMakeVisible(groupComponent = new GroupComponent(T("GroupComponent")+String(accType),accType == DataBase::RealAccount ? T("Accounts") : T("Virtual Accounts")));
 	addAndMakeVisible(table = new TableListBox(T("table"), this));
 	table->setColour(ListBox::backgroundColourId,Colour(0xffc1d0ff));
@@ -56,7 +56,7 @@ void AccountOverview::resized()
 }
 int AccountOverview::getNumRows()
 {
-	return db.size(accType);
+	return DataBase::Instance().size(accType);
 }
 
 void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
@@ -70,7 +70,7 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
            g.fillAll (Colours::lightblue);
     }
 
-	Account * acc = db.accountGet(accType,rowNumber);
+	Account * acc = DataBase::Instance().accountGet(accType,rowNumber);
 	if (COL_ACC_NAME == columnId)
 	{
 		String text = acc->nameGet();
@@ -90,7 +90,7 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
 void AccountOverview::update()
 {
 	table->updateContent();
-	balanceLabel->setText(Valeur(db.accountGroupBalance(accType)).asString(), true);
+	balanceLabel->setText(Valeur(DataBase::Instance().accountGroupBalance(accType)).asString(), true);
 	repaint();
 }
 
@@ -132,7 +132,7 @@ void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
 	{
 		bool update=false;
 		PopupMenu m;
-		Account* acc = db.accountGet(accType, row);
+		Account* acc = DataBase::Instance().accountGet(accType, row);
 
 		m.addItem(LIST_ALL, TRANS("List all"));
 		m.addItem(REMOVE_CHECKED, TRANS("Remove checked"));
