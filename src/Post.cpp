@@ -14,6 +14,7 @@ Post::Post(bool readDouble)
   ,value(0)
   ,readDouble(readDouble)
   ,transId(0)
+  ,acc(0)
 {
 
 }
@@ -28,7 +29,13 @@ Post::Post(int val, String desc, unsigned int transId, String user, bool checked
 , user(user)
 , description(desc)
 , transId(transId)
+, acc(0)
 {
+}
+
+void Post::setAccount(Account* acc)
+{
+	this->acc = acc;
 }
 
 void Post::check(bool check){

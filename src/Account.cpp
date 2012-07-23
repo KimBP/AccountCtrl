@@ -37,6 +37,7 @@ Account::~Account() {
 
 void Account::addPost(Post *post) {
 	postArr.add(post);
+	post->setAccount(this);
 	endVal += post->getValue();
 	polluted_ = true;
 }

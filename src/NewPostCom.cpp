@@ -105,6 +105,7 @@ int NewPostCom::getVal()
 
 bool NewPostCom::doPost(dateObj& date, unsigned int transId)
 {
+	Account* pAcc = db->accountGet(accType, accCombo->getSelectedId()-1);
 	int val = valEditor->getVal();
 	if (0 == val)
 	{
@@ -112,7 +113,7 @@ bool NewPostCom::doPost(dateObj& date, unsigned int transId)
 	}
 	Post *post = new Post(val,descEditor->getText(), transId, userEditor->getText());
 	post->setDate(date);
-	db->accountGet(accType, accCombo->getSelectedId()-1)->addPost(post);
+	pAcc->addPost(post);
 
 	valEditor->setVal(0);
 	db->setDataChanged(true);

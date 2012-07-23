@@ -11,6 +11,10 @@
 #include "yaml.h"
 #include "includes.h"
 #include "Post.h"
+#include "DataBase.h"
+
+class DataBase;
+class Post;
 
 class Account {
 	friend YAML::Emitter& operator << (YAML::Emitter& emitter, Account& acc);

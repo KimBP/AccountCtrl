@@ -3,6 +3,8 @@
  *
  *  Created on: 23/10/2010
  *      Author: kbp
+ *
+ *  The database is created as a simple singleton
  */
 
 #ifndef DATABASE_H_
@@ -12,6 +14,7 @@
 #include "Account.h"
 #include "Post.h"
 
+class Account;
 
 class DataBase {
 public:
@@ -19,16 +22,26 @@ public:
 		RealAccount,
 		VirtualAccount
 	} AccountType ;
+
+	static DataBase& Instance(String dataFile = T(""));
+
 private:
 	OwnedArray<Account> realAccounts;
 	OwnedArray<Account> virtAccounts;
     bool dataChanged;
-    String currFile;
     unsigned int transactionId;
+    String dataFile;
+
+    // Singleton data
+    static DataBase* pInstance;
+
+    // Private constructors etc to avoid external creation and copying
+	DataBase();
+	virtual ~DataBase();
+	DataBase(const DataBase&);
+	DataBase& operator=(const DataBase&);
 
 public:
-	DataBase(String dataFile = T("data.yml"));
-	virtual ~DataBase();
 
 	int size(AccountType accType) const;
 

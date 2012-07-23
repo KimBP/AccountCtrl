@@ -17,10 +17,10 @@ AddAccountDialog::AddAccountDialog(DataBase* db, DataBase::AccountType selected)
  , focusGiven(false)
 {
 	addAndMakeVisible(applyButton = new TextButton(TRANS("Apply")));
-    applyButton->addButtonListener(this);
+    applyButton->addListener(this);
 
 	addAndMakeVisible(cancelButton = new TextButton(TRANS("Cancel")));
-    cancelButton->addButtonListener(this);
+    cancelButton->addListener(this);
 
 	addAndMakeVisible(accNameEditor = new TextEditor(T("accNameEditor")));
 	accNameEditor->setMultiLine(false);

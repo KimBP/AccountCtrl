@@ -18,10 +18,10 @@ RenameAccountDialog::RenameAccountDialog(DataBase* db,
   , newAccountName(0)
 {
 	addAndMakeVisible(okButton = new TextButton(TRANS("OK")));
-    okButton->addButtonListener(this);
+    okButton->addListener(this);
 
 	addAndMakeVisible(cancelButton = new TextButton(TRANS("Cancel")));
-    cancelButton->addButtonListener(this);
+    cancelButton->addListener(this);
 
 	addAndMakeVisible(typeCombo = new ComboBox(T("typeCombo")));
 	typeCombo->addItem(TRANS("Real"),1);

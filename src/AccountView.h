@@ -156,6 +156,7 @@ public:
 	void paintCell (Graphics &g, int rowNumber, int columnId, int width, int height, bool rowIsSelected);
 	Component *refreshComponentForCell(int rowNumber, int columnId, bool isRowSelected, Component* exitingComponentToUpdate);
 	void sortOrderChanged(int newSortColumnId, bool isForwards);
+	void cellClicked(int row, int colId, const MouseEvent& e);
 
 	// ==============================================================================
 	// Overloads ButtonListener

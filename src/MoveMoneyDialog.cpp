@@ -42,10 +42,10 @@ MoveMoneyDialog::MoveMoneyDialog(DataBase *db)
 	userEditor->setSelectAllWhenFocused(true);
 
 	addAndMakeVisible(addButton = new TextButton(TRANS("Add"),T("addButton")));
-	addButton->addButtonListener(this);
+	addButton->addListener(this);
 
 	addAndMakeVisible(endButton = new TextButton(TRANS("End"),T("endButton")));
-	endButton->addButtonListener(this);
+	endButton->addListener(this);
 
 	addAndMakeVisible(dateComp = new DateComp());
 

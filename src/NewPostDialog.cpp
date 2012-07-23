@@ -21,12 +21,12 @@ NewPostDialog::NewPostDialog(DataBase *db)
   , shiftKeyPressed(false)
 {
 	addAndMakeVisible(addButton = new TextButton(TRANS("Add"),T("addButton")));
-	addButton->addButtonListener(this);
+	addButton->addListener(this);
 	//addButton->setExplicitFocusOrder(1);
 	//addButton->setWantsKeyboardFocus(true);
 
 	addAndMakeVisible(endButton = new TextButton(TRANS("End"),T("endButton")));
-	endButton->addButtonListener(this);
+	endButton->addListener(this);
     //endButton->setExplicitFocusOrder(99);
     //endButton->setWantsKeyboardFocus(true);
 
@@ -165,7 +165,6 @@ void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
 			dw->exitModalState (1234);
         }
 	}
-
 }
 
 // ==============================================================

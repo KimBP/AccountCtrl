@@ -7,9 +7,9 @@
 
 #include "AccountView.h"
 #include "Valeur.h"
+#include "TransactionView.h"
 
 AccountView::AccountView(Account *account,bool viewChecked, bool viewCheck, bool allowCheck)
-
 : account(account)
 , startVal(0)
 , table(0)
@@ -196,7 +196,7 @@ Component *AccountView::refreshComponentForCell(int rowNumber, int columnId, boo
 			{ // Component not yet created. Let's do that
 				checkButton = new PostCheckButton(postView->post, rowNumber);
 				checkButton->setClickingTogglesState(allowCheck_);
-				checkButton->addButtonListener(this);
+				checkButton->addListener(this);
 			}
 			checkButton->setRowNumber(rowNumber);
 			checkButton->setToggleState(postView->post->isChecked(), false );
@@ -229,5 +229,64 @@ void AccountView::buttonClicked (Button* buttonThatWasClicked)
 	post->check(buttonThatWasClicked->getToggleState());
 
 	account->pollute();
+}
+
+void AccountView::cellClicked(int row, int colId, const MouseEvent& e)
+{
+
+//	if (accOverviewListener)
+//	{
+//		accOverviewListener->rowSelected(this, row);
+//	}
+
+	enum {
+		LIST_TRANSACTION=1,
+	};
+	if (e.mods.isRightButtonDown())
+	{
+		bool update=false;
+		PopupMenu m;
+//		Account* acc = db.accountGet(accType, row);
+
+		m.addItem(LIST_TRANSACTION, TRANS("List transaction"));
+		switch (m.showAt(Rectangle<int>  (e.getMouseDownScreenX(),e.getMouseDownScreenY(),0,0)))
+		{
+		case LIST_TRANSACTION:
+		{
+			Post *post = postViewArr[row-1]->post;
+
+			TransactionView* transactionView = new TransactionView (post->getTransId());
+			transactionView->setBounds(0,0,500,400);
+			DialogWindow::showModalDialog("Transaction: "+post->getTransId(), transactionView, this, Colour (0xffc1d0ff),true,true,true);
+			delete transactionView;
+
+//			String infoText = TRANS("This can't be undone");
+//				   infoText += T("\n");
+//			       infoText += TRANS("Press 'OK' to continue");
+//				   infoText += T("\n");
+//			       infoText += TRANS("Press 'Cancel' to regret");
+//				   infoText += T("\n");
+//			bool res = AlertWindow::showOkCancelBox(AlertWindow::WarningIcon, TRANS("Removing checked posts"),infoText);
+			break;
+		}
+//		case LIST_ALL:
+		{
+//			AccountView* accountView = new AccountView (acc,true,true,true);
+//			accountView->setBounds(0,0,options.listWidthGet(), options.listHeightGet());
+//	    	DialogWindow::showModalDialog(acc->nameGet(), accountView, this, Colour (0xffc1d0ff),true,true,true);
+//	    	update=true;
+//	    	options.listHeightSet(accountView->getHeight());
+//	    	options.listWidthSet(accountView->getWidth());
+//	    	delete accountView;
+//			break;
+		}
+		default:
+			break;
+		}
+//		if (accOverviewListener && update)
+		{
+//			accOverviewListener->rowSelected(this, row);
+		}
+	}
 }
 

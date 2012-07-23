@@ -19,13 +19,13 @@ DeleteAccountDialog::DeleteAccountDialog(DataBase* db,
   , focusGiven(false)
 {
 	addAndMakeVisible(okButton = new TextButton(TRANS("OK")));
-    okButton->addButtonListener(this);
+    okButton->addListener(this);
 
 	addAndMakeVisible(cancelButton = new TextButton(TRANS("Cancel")));
-    cancelButton->addButtonListener(this);
+    cancelButton->addListener(this);
 
     addAndMakeVisible(acceptNonEmptyToggle = new ToggleButton(TRANS("Accept Delete of none-empty account")));
-    acceptNonEmptyToggle->addButtonListener(this);
+    acceptNonEmptyToggle->addListener(this);
     acceptNonEmptyToggle->setToggleState(acceptNonEmpty, false);
 
 	addAndMakeVisible(typeCombo = new ComboBox(T("typeCombo")));

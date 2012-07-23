@@ -13,6 +13,9 @@
 #include "yaml.h"
 #include "includes.h"
 #include "dateObj.h"
+#include "Account.h"
+
+class Account;
 
 class Post {
 
@@ -20,6 +23,7 @@ class Post {
 	friend void operator >> (const YAML::Node& node, Post* post);
 
 private:
+	Account* acc;       // Account post belongs to
 	String description; // Textual description of transaction
 	String user;		// User doing the transaction
 	int  value;		    // Amount of money add/removed - in cents
@@ -33,6 +37,7 @@ public:
 	Post(int val, String desc, unsigned int transId, String user=T(""), bool checked=false);
 	virtual ~Post();
 
+	void setAccount(Account* acc);
 	void check(bool check=true);
 	const bool isChecked() const;
 	const int getValue() const;

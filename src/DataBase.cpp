@@ -10,9 +10,8 @@
 #include <iostream>
 #include <fstream>
 
-DataBase::DataBase(String dataFile)
+DataBase::DataBase()
 : dataChanged(false)
-  , currFile(dataFile)
 {
 }
 
@@ -121,8 +120,9 @@ bool DataBase::isDataChanged() const
 
 bool DataBase::load()
 {
-    std::ifstream fin(currFile.toUTF8());
+    std::ifstream fin(dataFile.toUTF8());
 
+    DBG("Loading <"+dataFile+">");
     YAML::Parser parser(fin);
     YAML::Node doc;
     parser.GetNextDocument(doc);
@@ -216,7 +216,7 @@ bool DataBase::save(String version)
 
     // Output emitter to file (and std out)
 	std::cout << out.c_str() << std::endl;
-	std::ofstream fout(currFile.toUTF8()) ;
+	std::ofstream fout(dataFile.toUTF8()) ;
 	fout << out.c_str()  << std::endl;
 	fout.close();
 	dataChanged = false;
@@ -265,3 +265,27 @@ int DataBase::accountGroupBalance(AccountType accType) const
 	}
 	return sum;
 }
+
+/*
+ *  Static data
+ */
+
+DataBase& DataBase::Instance(String dataFile)
+{
+	if (!pInstance)
+	{
+		DBG("dataFile:<"+dataFile+">");
+		if (dataFile == T(""))
+		{
+			DBG("Opening database from data.yml");
+			dataFile = T("data.yml");
+		}
+		pInstance = new DataBase;
+		pInstance->dataFile = dataFile;
+		pInstance->load();
+		DBG("DataBase loaded");
+	}
+	return *pInstance;
+}
+
+DataBase * DataBase::pInstance = 0;

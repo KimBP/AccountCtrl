@@ -32,7 +32,6 @@ class AccountCtrlApplication : public JUCEApplication
 
 	// Local components
 	MainWindow* mainWindow;
-	DataBase*   db;
 	Options*    options;
 
 public:
@@ -60,15 +59,16 @@ public:
     	options = new Options();
 
     	// Fetch data or initialize empty database
-    	db = new DataBase(options->dataFileGet());
+    	DataBase& db = DataBase::Instance(options->dataFileGet());
+    	//db = new DataBase(options->dataFileGet());
 
-    	if (!db->load())
+//    	if (!db->load())
     	{
     		// Something failed
     	}
 
         // just create the main window...
-    	mainWindow = new MainWindow(*db, *options);
+    	mainWindow = new MainWindow(db, *options);
 
         /*  ..and now return, which will fall into to the main event
             dispatch loop, and this will run until something calls
@@ -86,23 +86,21 @@ public:
         if (mainWindow != 0)
             delete mainWindow;
 
-        if (db != 0)
-        	delete db;
-
         if (options != 0)
         	delete options;
     }
 
     void systemRequestedQuit()
     {
-    	if (db->isDataChanged())
+    	DataBase& db = DataBase::Instance();
+    	if (db.isDataChanged())
     	{
     		if (AlertWindow::showOkCancelBox(AlertWindow::NoIcon,
 											TRANS("Save changes?"),
 											TRANS("Press OK to save changes you've made")
 											,TRANS("OK")))
     		{
-    			db->save(getApplicationVersion());
+    			db.save(getApplicationVersion());
     		}
     	}
     	if (options->isDataChanged())
