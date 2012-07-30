@@ -4,16 +4,22 @@
  *  Created on: 04/12/2010
  *      Author: kbp
  *
- *  The options database is created as a simple singleton
+ *  The options database is created for use as a singleton
+ *  utilising SingletonHolder
+ *  Refer the singleton with the define
+ *  SingletonHolder<Options>.Instance()
  */
 
 #ifndef OPTIONS_H_
 #define OPTIONS_H_
 
 #include "includes.h"
+#include "SingletonHolder.h"
 
 class Options
 {
+	friend class SingletonHolder<Options,EmptyType>;
+
 public:
 	void languageSet(const String lang);
 	const String& dataFileGet() const;
@@ -31,8 +37,6 @@ public:
 	bool save(int version = 0);
 	bool load();
 
-	static Options& Instance();
-
 private:
 	String translationFileName_;
 	String dataFileName_;
@@ -43,18 +47,25 @@ private:
 	int  listWidth_;
 	int  listHeight_;
 
-    // Singleton data
-    static Options* pInstance;
-
     // Private constructors etc to avoid external creation and copying
-	Options();
+	Options(void);
 	virtual ~Options();
+
 	Options(const Options&);
 	Options& operator=(const Options&);
 	static const String resourseFileName;
 
+	// Demand from SingletonHolder
+	static Options* Create() {
+		return new Options;
+	}
+
+	static	void Destroy(Options *inst) {
+		delete inst;
+	}
 };
 
 
+#define SingletonOptions SingletonHolder<Options, EmptyType>
 
 #endif /* OPTIONS_H_ */

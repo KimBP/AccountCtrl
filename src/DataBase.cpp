@@ -16,6 +16,7 @@ DataBase::DataBase()
 }
 
 DataBase::~DataBase() {
+	// Don't save here. User might not want it
 }
 
 int DataBase::size(AccountType accType) const
@@ -122,7 +123,7 @@ bool DataBase::load()
 {
     std::ifstream fin(dataFile.toUTF8());
 
-    DBG("Loading <"+dataFile+">");
+    //DBG("Loading <"+dataFile+">");
     YAML::Parser parser(fin);
     YAML::Node doc;
     parser.GetNextDocument(doc);
@@ -162,6 +163,7 @@ bool DataBase::load()
    		}
    	}
 
+   	//DBG("Done loading");
 	return true;
 }
 
@@ -269,23 +271,17 @@ int DataBase::accountGroupBalance(AccountType accType) const
 /*
  *  Static data
  */
-
-DataBase& DataBase::Instance(String dataFile)
-{
-	if (!pInstance)
+DataBase* DataBase::Create(String dataFile) {
+	DataBase* tmp = new DataBase;
+	tmp->dataFile = dataFile;
+	if (tmp->dataFile == T(""))
 	{
-		DBG("dataFile:<"+dataFile+">");
-		if (dataFile == T(""))
-		{
-			DBG("Opening database from data.yml");
-			dataFile = T("data.yml");
-		}
-		pInstance = new DataBase;
-		pInstance->dataFile = dataFile;
-		pInstance->load();
-		DBG("DataBase loaded");
+		tmp->dataFile = T("data.yml");
 	}
-	return *pInstance;
+	tmp->load();
+	return tmp;
 }
 
-DataBase * DataBase::pInstance = 0;
+void DataBase::Destroy(DataBase* inst) {
+	delete inst;
+}

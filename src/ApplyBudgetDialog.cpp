@@ -7,6 +7,9 @@
 
 #include "ApplyBudgetDialog.h"
 #include "dateObj.h"
+#include "Options.h"
+#include "DataBase.h"
+
 
 ApplyBudgetDialog::ApplyBudgetDialog()
 : okButton(0)
@@ -92,7 +95,7 @@ void ApplyBudgetDialog::buttonClicked (Button* buttonThatWasClicked)
 		date.setMonth(month);
 		date.setDay(1); // Alway go for the first day in month
 
-		DataBase& db = DataBase::Instance();
+		DataBase& db = SingletonDataBase::Instance();
 		unsigned int transId = db.nextTransactionId();
 
 		String desc = TRANS("Budget for")+" "+date.getMonthAsString();

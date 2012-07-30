@@ -150,7 +150,7 @@ void MoveMoneyDialog::updateComboAccount(ComboBox* combo, int selectedId)
 	// If not first time - better remove all entries first
 	combo->clear();
 
-	DataBase& db = DataBase::Instance();
+	DataBase& db = SingletonDataBase::Instance();
 	if (combo == fromAccount)
 	{ // Add all entries
 		for(int i=0; i<db.size(DataBase::RealAccount);i++)
@@ -196,7 +196,7 @@ void MoveMoneyDialog::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 {
 	if (comboBoxThatHasChanged == fromAccount)
 	{
-		DataBase& db = DataBase::Instance();
+		DataBase& db = SingletonDataBase::Instance();
 		if ((accType == DataBase::RealAccount && fromAccount->getSelectedId() > db.size(accType)) ||
 				(accType == DataBase::VirtualAccount && fromAccount->getSelectedId() <= db.size(DataBase::RealAccount)))
 		{	// We have to change content of toAccount
@@ -233,7 +233,7 @@ void MoveMoneyDialog::buttonClicked (Button* buttonThatWasClicked)
 		}
 
 		// Add post to fromAccount
-		DataBase& db = DataBase::Instance();
+		DataBase& db = SingletonDataBase::Instance();
 		unsigned int transId = db.nextTransactionId();
 		Post *post = new Post(-1*val,descEditor->getText(), transId, userEditor->getText());
 		post->setDate(date);

@@ -28,13 +28,13 @@ private:
 
 	// ===================================================
 	// Helper class holding the posts to show
-	class PostView
+	class PostHolder
 	{
 		public:
 			int balance;
 			Post* post;
 
-			PostView(Post* post, int prevBalance = 0)
+			PostHolder(Post* post, int prevBalance = 0)
 			: post(post), balance(prevBalance+post->getValue())
 			{
 			}
@@ -85,7 +85,7 @@ private:
 		  , colId_(colId)
 		  {}
 		~PostComparator(){}
-		int compareElements(PostView* first, PostView* second)
+		int compareElements(PostHolder* first, PostHolder* second)
 		{
 			int result = 0;
 			switch (colId_)
@@ -136,7 +136,7 @@ private:
 	// Local object
 	TableListBox *table;
 
-	OwnedArray<PostView> postViewArr;
+	OwnedArray<PostHolder> postHolderArr;
 	int startVal;
 	bool viewChecked_; // Should checked be included in list
 	bool viewCheck_;   // Should check status be shown

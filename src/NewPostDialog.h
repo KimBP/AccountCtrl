@@ -9,7 +9,6 @@
 #define NEWPOSTDIALOG_H_
 
 #include "includes.h"
-#include "DataBase.h"
 #include "NewPostCom.h"
 #include "DateComp.h"
 

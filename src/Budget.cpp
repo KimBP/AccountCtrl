@@ -7,8 +7,7 @@
 
 #include "Budget.h"
 #include "Valeur.h"
-
-
+#include "DataBase.h"
 
 
 Budget::Budget()
@@ -38,7 +37,7 @@ Budget::~Budget() {
 // Overloads TableListBoxModel
 int Budget::getNumRows()
 {
-	DataBase& db = DataBase::Instance();
+	DataBase& db = SingletonDataBase::Instance();
 	if (table)
 	{
 		return db.size(DataBase::RealAccount) + db.size(DataBase::VirtualAccount);//+1;
@@ -56,7 +55,7 @@ void Budget::paintRowBackground (Graphics& g, int rowNumber, int width, int heig
 
 Account *Budget::getAccountFromRow(int rowNumber)
 {
-	DataBase& db = DataBase::Instance();
+	DataBase& db = SingletonDataBase::Instance();
 	if (rowNumber < db.size(DataBase::RealAccount))
 	{
 		return db.accountGet(DataBase::RealAccount, rowNumber);

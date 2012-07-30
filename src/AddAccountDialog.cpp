@@ -90,7 +90,7 @@ void AddAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 
 		String accountName = accNameEditor->getText();
 
-		if (false == DataBase::Instance().accountCreate(accType, accountName))
+		if (false == SingletonDataBase::Instance().accountCreate(accType, accountName))
 		{
 			AlertWindow::showMessageBox(AlertWindow::NoIcon,
 										TRANS("Create account failed"),

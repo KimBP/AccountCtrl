@@ -9,9 +9,7 @@
 #define APPLYBUDGETDIALOG_H_
 
 #include "includes.h"
-#include "DataBase.h"
 #include "DateComp.h"
-#include "Options.h"
 
 class ApplyBudgetDialog :  public Component,
 					       public ButtonListener

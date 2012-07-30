@@ -8,10 +8,11 @@
 #include "TransactionView.h"
 
 TransactionView::TransactionView(int transId)
-: transactionId(transId)
-, labelTransactionId(0)
+: transactionId_(transId)
+, labelTransactionId_(0)
 {
-	// TODO Auto-generated constructor stub
+	addAndMakeVisible(labelTransactionId_ = new Label("Transaction ID: " + String (transId)));
+
 }
 
 TransactionView::~TransactionView() {

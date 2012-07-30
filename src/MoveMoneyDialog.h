@@ -10,9 +10,8 @@
 
 #include "includes.h"
 #include "Valeur.h"
-#include "DataBase.h"
 #include "DateComp.h"
-
+#include "DataBase.h"
 
 class MoveMoneyDialog :  public Component,
 					     public ButtonListener,

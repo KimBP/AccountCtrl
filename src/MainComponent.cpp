@@ -15,6 +15,8 @@
 #include "MoveMoneyDialog.h"
 #include "Budget.h"
 #include "ApplyBudgetDialog.h"
+#include "DataBase.h"
+#include "Options.h"
 
 //==============================================================================
 MainComponent::MainComponent (MainWindow* mainWindow)
@@ -25,15 +27,13 @@ MainComponent::MainComponent (MainWindow* mainWindow)
       unboundGroupMbr(0),
       mainWindow(mainWindow)
 {
-	DataBase& db = DataBase::Instance();
+	DataBase& db = SingletonDataBase::Instance();
     addAndMakeVisible (comboAccountMbr = new ComboBox (T("comboAccount")));
     updateComboAccount();
     comboAccountMbr->setEditableText (false);
     comboAccountMbr->setJustificationType (Justification::centredLeft);
     comboAccountMbr->addListener (this);
-
     addAndMakeVisible(accountViewMbr = new AccountView (db.accountGet(DataBase::VirtualAccount,0)));
-
     addAndMakeVisible(accountOverviewMbr = new AccountOverview(DataBase::RealAccount));
     accountOverviewMbr->addListener(this);
 
@@ -71,7 +71,7 @@ void MainComponent::resized()
 							  getHeight() -3*boundary-buttonHeight);
 
     int overViewHeightTot = (getHeight() - 4*boundary - unboundHeigth);
-    DataBase& db = DataBase::Instance();
+    DataBase& db = SingletonDataBase::Instance();
     int accountsTotal = db.size(DataBase::RealAccount)+db.size(DataBase::VirtualAccount)+6 ;// For balance and borders
     int heightReal = overViewHeightTot * (db.size(DataBase::RealAccount)+3)/accountsTotal;
 
@@ -90,7 +90,7 @@ void MainComponent::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
     {
     	deleteAndZero(accountViewMbr);
 
-    	DataBase& db = DataBase::Instance();
+    	DataBase& db = SingletonDataBase::Instance();
     	int id = comboAccountMbr->getSelectedId();
     	if (id > db.size(DataBase::RealAccount))
     	{ // It's a virtual account
@@ -264,7 +264,7 @@ bool MainComponent::perform(const InvocationInfo& info)
     case showSave:
     {
     	JUCEApplication *app = JUCEApplication::getInstance();
-    	DataBase::Instance().save(app->getApplicationVersion());
+    	SingletonDataBase::Instance().save(app->getApplicationVersion());
     	//AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
     }
@@ -372,7 +372,7 @@ void MainComponent::update()
 	virtAccountOverviewMbr->update();
 	updateComboAccount();
 	comboBoxChanged(comboAccountMbr);
-	DataBase& db = DataBase::Instance();
+	DataBase& db = SingletonDataBase::Instance();
     unboundGroupMbr->setVal(db.accountGroupBalance(DataBase::RealAccount)-db.accountGroupBalance(DataBase::VirtualAccount));
 }
 
@@ -380,8 +380,7 @@ void MainComponent::updateComboAccount(int selectedId)
 {
 	// If not first time - better remove all entries first
 	comboAccountMbr->clear();
-
-	DataBase& db = DataBase::Instance();
+	DataBase& db = SingletonDataBase::Instance();
 
 	// Add entries
     for(int i=0; i<db.size(DataBase::RealAccount);i++)
@@ -403,21 +402,18 @@ void MainComponent::updateComboAccount(int selectedId)
 
 void MainComponent::rowSelected(AccountOverview* accOverview, int row)
 {
-	//DBG(T("rowSelected called"));
 	row++; // To comply with combo id counting
 
 	if(accOverview == accountOverviewMbr)
 	{
-		//DBG(T("Selected row in real accs: ")+String(row))
 		virtAccountOverviewMbr->deselectAllRows();
 		updateComboAccount(row);
 		// Update combo
 	}
 	if(accOverview == virtAccountOverviewMbr)
 	{
-		//DBG(T("Selected row in virt accs: ")+String(row))
 		accountOverviewMbr->deselectAllRows();
-		updateComboAccount(row+DataBase::Instance().size(DataBase::RealAccount));
+		updateComboAccount(row + SingletonDataBase::Instance().size(DataBase::RealAccount));
 		// Update combo
 	}
 }

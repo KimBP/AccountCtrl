@@ -8,6 +8,7 @@
 #include "AccountOverview.h"
 #include "AccountView.h"
 #include "Valeur.h"
+#include "Options.h"
 
 AccountOverview::AccountOverview(DataBase::AccountType accType)
 : accType(accType)
@@ -16,7 +17,7 @@ AccountOverview::AccountOverview(DataBase::AccountType accType)
 , balanceLabel(0)
 , accOverviewListener(0)
 {
-	DataBase& db = DataBase::Instance();
+	DataBase& db = SingletonDataBase::Instance();
 	addAndMakeVisible(groupComponent = new GroupComponent(T("GroupComponent")+String(accType),accType == DataBase::RealAccount ? T("Accounts") : T("Virtual Accounts")));
 	addAndMakeVisible(table = new TableListBox(T("table"), this));
 	table->setColour(ListBox::backgroundColourId,Colour(0xffc1d0ff));
@@ -55,7 +56,7 @@ void AccountOverview::resized()
 }
 int AccountOverview::getNumRows()
 {
-	return DataBase::Instance().size(accType);
+	return SingletonDataBase::Instance().size(accType);
 }
 
 void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
@@ -69,7 +70,7 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
            g.fillAll (Colours::lightblue);
     }
 
-	Account * acc = DataBase::Instance().accountGet(accType,rowNumber);
+	Account * acc = SingletonDataBase::Instance().accountGet(accType,rowNumber);
 	if (COL_ACC_NAME == columnId)
 	{
 		String text = acc->nameGet();
@@ -89,7 +90,7 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
 void AccountOverview::update()
 {
 	table->updateContent();
-	balanceLabel->setText(Valeur(DataBase::Instance().accountGroupBalance(accType)).asString(), true);
+	balanceLabel->setText(Valeur(SingletonDataBase::Instance().accountGroupBalance(accType)).asString(), true);
 	repaint();
 }
 
@@ -131,7 +132,7 @@ void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
 	{
 		bool update=false;
 		PopupMenu m;
-		Account* acc = DataBase::Instance().accountGet(accType, row);
+		Account* acc = SingletonDataBase::Instance().accountGet(accType, row);
 
 		m.addItem(LIST_ALL, TRANS("List all"));
 		m.addItem(REMOVE_CHECKED, TRANS("Remove checked"));
@@ -155,7 +156,7 @@ void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
 		}
 		case LIST_ALL:
 		{
-			Options& options = Options::Instance();
+			Options& options = SingletonOptions::Instance();
 			AccountView* accountView = new AccountView (acc,true,true,true);
 			accountView->setBounds(0,0,options.listWidthGet(), options.listHeightGet());
 	    	DialogWindow::showModalDialog(acc->nameGet(), accountView, this, Colour (0xffc1d0ff),true,true,true);

@@ -53,7 +53,7 @@ AccountView::AccountView(Account *account,bool viewChecked, bool viewCheck, bool
 				}
 				else
 				{
-					postViewArr.add(new PostView(post));
+					postHolderArr.add(new PostHolder(post));
 				}
 			}
 		}
@@ -62,7 +62,7 @@ AccountView::AccountView(Account *account,bool viewChecked, bool viewCheck, bool
 			for(int i=0; i< account->size(); i++)
 			{
 				Post* post = account->postGet(i);
-				postViewArr.add(new PostView(post));
+				postHolderArr.add(new PostHolder(post));
 			}
 		}
 
@@ -79,9 +79,9 @@ AccountView::~AccountView()
 void AccountView::updateBalance()
 {
 	int curBalance = startVal;
-	for(int i=0; i < postViewArr.size();i++)
+	for(int i=0; i < postHolderArr.size();i++)
 	{
-		curBalance = postViewArr[i]->balanceSet(curBalance);
+		curBalance = postHolderArr[i]->balanceSet(curBalance);
 	}
 }
 
@@ -101,7 +101,7 @@ void AccountView::resized()
 int AccountView::getNumRows() {
 	if (table)
 	{
-		return postViewArr.size() + 1;
+		return postHolderArr.size() + 1;
 	}
 	else
 	{
@@ -146,27 +146,27 @@ void AccountView::paintCell (	Graphics &g,
 	{
 		if (table)
 		{
-			PostView *postView = postViewArr[rowNumber-1];
+			PostHolder *postHolder = postHolderArr[rowNumber-1];
 			switch (columnId)
 			{
 			case COL_DATE:
-				text = postView->post->getDate().getDateAsString();
+				text = postHolder->post->getDate().getDateAsString();
 				break;
 			case COL_DESC:
-				text = postView->post->getDesc();
+				text = postHolder->post->getDesc();
 				break;
 			case COL_USER:
-				text = postView->post->getUser();
+				text = postHolder->post->getUser();
 				break;
 			case COL_VAL:
 			{
-				text = Valeur(postView->post->getValue()).asString();
+				text = Valeur(postHolder->post->getValue()).asString();
 				just = Justification::centredRight;
 				break;
 			}
 			case COL_BAL:
 			{
-				text = Valeur(postView->balance).asString();
+				text = Valeur(postHolder->balance).asString();
 				just = Justification::centredRight;
 				break;
 			}
@@ -190,16 +190,16 @@ Component *AccountView::refreshComponentForCell(int rowNumber, int columnId, boo
 	{
 		if (columnId == COL_CHECK)
 		{
-			PostView *postView = postViewArr[rowNumber-1];
+			PostHolder *postHolder = postHolderArr[rowNumber-1];
 			PostCheckButton *checkButton = static_cast<PostCheckButton*>(existingComponentToUpdate);
 			if (checkButton == 0)
 			{ // Component not yet created. Let's do that
-				checkButton = new PostCheckButton(postView->post, rowNumber);
+				checkButton = new PostCheckButton(postHolder->post, rowNumber);
 				checkButton->setClickingTogglesState(allowCheck_);
 				checkButton->addListener(this);
 			}
 			checkButton->setRowNumber(rowNumber);
-			checkButton->setToggleState(postView->post->isChecked(), false );
+			checkButton->setToggleState(postHolder->post->isChecked(), false );
 			return checkButton;
 		}
 	}
@@ -214,7 +214,7 @@ void AccountView::sortOrderChanged(int newSortColumnId, bool isForwards)
 
   PostComparator comparator(newSortColumnId, isForwards);
 
-  postViewArr.sort(comparator);
+  postHolderArr.sort(comparator);
   updateBalance();
   table->updateContent();
 
@@ -225,7 +225,7 @@ void AccountView::buttonClicked (Button* buttonThatWasClicked)
 	PostCheckButton* checkButton = static_cast<PostCheckButton*>(buttonThatWasClicked);
 	int rowNumber = checkButton->getRowNumber();
 
-	Post *post = postViewArr[rowNumber-1]->post;
+	Post *post = postHolderArr[rowNumber-1]->post;
 	post->check(buttonThatWasClicked->getToggleState());
 
 	account->pollute();
@@ -253,7 +253,7 @@ void AccountView::cellClicked(int row, int colId, const MouseEvent& e)
 		{
 		case LIST_TRANSACTION:
 		{
-			Post *post = postViewArr[row-1]->post;
+			Post *post = postHolderArr[row-1]->post;
 
 			TransactionView* transactionView = new TransactionView (post->getTransId());
 			transactionView->setBounds(0,0,500,400);

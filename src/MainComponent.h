@@ -10,8 +10,6 @@
 #define __JUCER_HEADER_MAINCOMPONENT_MAINCOMPONENT_6AA12A02__
 
 #include "includes.h"
-#include "DataBase.h"
-#include "Options.h"
 #include "AccountView.h"
 #include "AccountOverview.h"
 #include "UnboundGroup.h"

@@ -8,6 +8,7 @@
 #include "MainWindow.h"
 #include "MainComponent.h"
 #include <iostream>
+#include "Options.h"
 
 MainWindow::MainWindow()
 : DocumentWindow (T("Account Control"),
@@ -29,7 +30,7 @@ MainWindow::MainWindow()
     addKeyListener (commandManager->getKeyMappings());
 
     // Save these for later - the following will change options unattended
-    Options& options = Options::Instance();
+    Options& options = SingletonOptions::Instance();
     int width = options.widthGet();
     int height = options.heightGet();
 	setContentOwned (contentComponent, true);
@@ -62,7 +63,7 @@ void MainWindow::resized()
 {
 
 	DocumentWindow::resized();
-	Options& options = Options::Instance();
+	Options& options = SingletonOptions::Instance();
 	options.heightSet(getHeight());
 	options.widthSet(getWidth());
 }

@@ -11,16 +11,16 @@
 #include "includes.h"
 #include "DataBase.h"
 #include "DateComp.h"
+#include "PostView.h"
 
 class TransactionView : public Component
 					    ,public ButtonListener
 {
 	private:
-	// Locally owned objects
-	TextButton* backButton;
-	DateComp*   dateComp;
-	Label*		labelTransactionId;
-	int 		transactionId;
+	Label*		labelTransactionId_;
+	int 		transactionId_;
+	PostView*   realPost_;
+	PostView*   virtPost_;
 
 	// ==============================================================
 	// ButtonListener

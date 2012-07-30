@@ -37,7 +37,7 @@ NewPostCom::NewPostCom(DataBase::AccountType accType)
 	userEditor->setSelectAllWhenFocused(true);
 
     addAndMakeVisible(accCombo = new ComboBox(T("accCombo")));
-    DataBase& db = DataBase::Instance();
+    DataBase& db = SingletonDataBase::Instance();
 	for(int i=0; i < db.size(accType);i++)
 	{
 		accCombo->addItem(db.accountGet(accType,i)->nameGet(),i+1);
@@ -105,7 +105,7 @@ int NewPostCom::getVal()
 
 bool NewPostCom::doPost(dateObj& date, unsigned int transId)
 {
-	DataBase& db = DataBase::Instance();
+	DataBase& db = SingletonDataBase::Instance();
 	Account* pAcc = db.accountGet(accType, accCombo->getSelectedId()-1);
 	int val = valEditor->getVal();
 	if (0 == val)

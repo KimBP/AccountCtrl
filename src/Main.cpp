@@ -55,16 +55,11 @@ public:
     void initialise (const String& commandLine)
     {
     	// Read resourse file
-    	Options& options = Options::Instance();
+    	Options & options = SingletonOptions::Instance();
 
     	// Fetch data or initialize empty database
-    	DataBase& db = DataBase::Instance(options.dataFileGet());
+    	DataBase& db = SingletonDataBase::Instance(options.dataFileGet());
     	//db = new DataBase(options->dataFileGet());
-
-//    	if (!db->load())
-    	{
-    		// Something failed
-    	}
 
         // just create the main window...
     	mainWindow = new MainWindow();
@@ -81,14 +76,15 @@ public:
     void shutdown()
     {
         // clear up..
-
+    	SingletonOptions::Destroy();
+    	SingletonDataBase::Destroy();
         if (mainWindow != 0)
             delete mainWindow;
     }
 
     void systemRequestedQuit()
     {
-    	DataBase& db = DataBase::Instance();
+    	DataBase& db = SingletonDataBase::Instance();
     	if (db.isDataChanged())
     	{
     		if (AlertWindow::showOkCancelBox(AlertWindow::NoIcon,
@@ -99,7 +95,7 @@ public:
     			db.save(getApplicationVersion());
     		}
     	}
-    	Options& options = Options::Instance();
+    	Options& options = SingletonOptions::Instance();
     	if (options.isDataChanged())
     	{
     		options.save(getApplicationMajor()*100 + getApplicationMinor());

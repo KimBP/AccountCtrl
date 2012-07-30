@@ -91,7 +91,7 @@ void DeleteAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 	{
 		int accId = accountCombo->getSelectedId();
 		DataBase::AccountType type = (typeCombo->getSelectedId() == 1 ? DataBase::RealAccount : DataBase::VirtualAccount);
-		DataBase::Instance().accountDelete(type, accountCombo->getItemText(accountCombo->getSelectedItemIndex()));
+		SingletonDataBase::Instance().accountDelete(type, accountCombo->getItemText(accountCombo->getSelectedItemIndex()));
 		terminate = true;
 	}
 	else if (buttonThatWasClicked == cancelButton)
@@ -131,7 +131,7 @@ void DeleteAccountDialog::updateAccountCombo()
 {
 	// If not first time - better remove all entries first
 	accountCombo->clear();
-	DataBase& db = DataBase::Instance();
+	DataBase& db = SingletonDataBase::Instance();
 	DataBase::AccountType type = (typeCombo->getSelectedId() == 1 ? DataBase::RealAccount : DataBase::VirtualAccount);
     int disabledCnt=0;
 	for(int i=0; i< db.size(type);i++)

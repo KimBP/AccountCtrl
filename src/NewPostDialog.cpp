@@ -6,6 +6,8 @@
  */
 
 #include "NewPostDialog.h"
+#include "DataBase.h"
+
 
 
 NewPostDialog::NewPostDialog()
@@ -150,7 +152,7 @@ void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
 
 		}
 		dateObj& date = dateComp->getDate();
-		unsigned int transId = DataBase::Instance().nextTransactionId();
+		unsigned int transId = SingletonDataBase::Instance().nextTransactionId();
 		realPost->doPost(date, transId);
 		virtPost->doPost(date, transId);
 		firstTimeRealValChanged = true;

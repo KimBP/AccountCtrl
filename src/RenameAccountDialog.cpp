@@ -89,7 +89,7 @@ void RenameAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 			accId--; // Go from combo to db idx
 			// Check if new name is unique
 			String newName = newAccountName->getText();
-			DataBase& db = DataBase::Instance();
+			DataBase& db = SingletonDataBase::Instance();
 			if (newName != db.accountGet(type, accId)->nameGet())
 			{
 				bool clash = false;
@@ -145,7 +145,7 @@ void RenameAccountDialog::updateAccountCombo()
 	accountCombo->clear();
 	DataBase::AccountType type = (typeCombo->getSelectedId() == 1 ? DataBase::RealAccount : DataBase::VirtualAccount);
     int disabledCnt=0;
-    DataBase& db = DataBase::Instance();
+    DataBase& db = SingletonDataBase::Instance();
 	for(int i=0; i< db.size(type);i++)
     {
     	accountCombo->addItem(db.accountGet(type,i)->nameGet(),i+1);

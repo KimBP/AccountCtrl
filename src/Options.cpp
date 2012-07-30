@@ -187,7 +187,7 @@ bool Options::save(int version)
  */
 const String Options::resourseFileName = String ("res/.accCtrl.res");
 
-
+/*
 Options& Options::Instance()
 {
 	if (!pInstance)
@@ -199,3 +199,4 @@ Options& Options::Instance()
 }
 
 Options* Options::pInstance = 0;
+*/

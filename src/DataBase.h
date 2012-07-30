@@ -13,17 +13,20 @@
 #include "includes.h"
 #include "Account.h"
 #include "Post.h"
+#include "SingletonHolder.h"
 
 class Account;
 
 class DataBase {
+	friend class SingletonHolder<DataBase, String>;
+
 public:
 	typedef enum {
 		RealAccount,
 		VirtualAccount
 	} AccountType ;
 
-	static DataBase& Instance(String dataFile = T(""));
+	//static DataBase& Instance(String dataFile = T(""));
 
 private:
 	OwnedArray<Account> realAccounts;
@@ -32,14 +35,16 @@ private:
     unsigned int transactionId;
     String dataFile;
 
-    // Singleton data
-    static DataBase* pInstance;
 
     // Private constructors etc to avoid external creation and copying
 	DataBase();
 	virtual ~DataBase();
 	DataBase(const DataBase&);
 	DataBase& operator=(const DataBase&);
+
+	//Demand from SingletonHolder
+	static DataBase* Create(String dataFile = T(""));
+	static void Destroy(DataBase* inst);
 
 public:
 
@@ -63,5 +68,6 @@ private:
 	Account *getByName(OwnedArray<Account> &accArr,String accountName) const;
 };
 
+#define SingletonDataBase SingletonHolder<DataBase, String>
 
 #endif /* DATABASE_H_ */
