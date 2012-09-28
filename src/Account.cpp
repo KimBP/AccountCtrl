@@ -48,6 +48,30 @@ void Account::checkPost(Post *post) {
 	polluted_ = true;
 }
 
+const Post* Account::FindPost(int transId, const Post* prevPost) const
+{
+	int i = 0;
+	if (prevPost)
+	{ // First find index for prevPost
+		for (i = 0; i < postArr.size(); i++)
+		{
+			if (postArr[i] == prevPost)
+			{
+				i++;
+				break;
+			}
+		}
+	}
+	for (; i < postArr.size(); i++)
+	{
+		if (postArr[i]->getTransId() == transId)
+		{
+			return postArr[i];
+		}
+	}
+	return 0;
+}
+
 const int Account::endValGet() const
 {
 	return endVal;

@@ -37,6 +37,7 @@ public:
 	Post(int val, String desc, unsigned int transId, String user=T(""), bool checked=false);
 	virtual ~Post();
 
+	Account& getAccount() const;
 	void setAccount(Account* acc);
 	void check(bool check=true);
 	const bool isChecked() const;

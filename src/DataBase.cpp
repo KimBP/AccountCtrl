@@ -12,6 +12,7 @@
 
 DataBase::DataBase()
 : dataChanged(false)
+, prevFindAccount_(-1)
 {
 }
 
@@ -117,6 +118,55 @@ bool DataBase::isDataChanged() const
 		}
 	}
 	return false;
+}
+
+const Post* DataBase::FindPost(AccountType accType, int transId, const Post* prevPost)
+{
+	const Post *post;
+	int i;
+	if (!prevPost)
+	{
+		prevFindAccount_ = -1;
+	}
+	if (RealAccount == accType)
+	{
+		if (prevPost)
+		{ // Try account it was found in
+			if (post = realAccounts[prevFindAccount_]->FindPost(transId, prevPost))
+			{
+				return post;
+			}
+		}
+		for(int i=prevFindAccount_+1;i < realAccounts.size();i++)
+		{
+			if (post = realAccounts[i]->FindPost(transId))
+			{
+				prevFindAccount_ = i;
+				return post;
+			}
+		}
+	}
+	if (VirtualAccount == accType)
+	{
+		if (prevPost)
+		{ // Try account it was found in
+			if (post = virtAccounts[prevFindAccount_]->FindPost(transId, prevPost))
+			{
+				return post;
+			}
+		}
+		for(int i=prevFindAccount_+1;i < virtAccounts.size();i++)
+		{
+			if (post = virtAccounts[i]->FindPost(transId))
+			{
+				prevFindAccount_ = i;
+				return post;
+			}
+		}
+	}
+	// Coming here mean nothing found
+	prevFindAccount_ = -1;
+	return 0;
 }
 
 bool DataBase::load()

@@ -14,17 +14,30 @@
 #include "PostView.h"
 
 class TransactionView : public Component
-					    ,public ButtonListener
+					    //,public ButtonListener
 {
 	private:
-	Label*		labelTransactionId_;
 	int 		transactionId_;
-	PostView*   realPost_;
-	PostView*   virtPost_;
+	OwnedArray<PostView>   realPost_;
+	OwnedArray<PostView>   virtPost_;
+	GroupComponent *groupTransaction_;
+	GroupComponent *groupReal_;
+	GroupComponent *groupVirt_;
+	Label* labelDiscrepancy_;
+	Label* labelTransactionDate_;
+
+	static const int buttonHeight = 30;
+	static const int boundary = 10;
+	static const int groupCnt = 3;
+
+
+	// ==============================================================
+	// Component
+	void resized();
 
 	// ==============================================================
 	// ButtonListener
-    void buttonClicked (Button* buttonThatWasClicked);
+    //void buttonClicked (Button* buttonThatWasClicked);
 
 
 public:

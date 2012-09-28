@@ -16,6 +16,7 @@
 #include "SingletonHolder.h"
 
 class Account;
+class Post;
 
 class DataBase {
 	friend class SingletonHolder<DataBase, String>;
@@ -34,7 +35,7 @@ private:
     bool dataChanged;
     unsigned int transactionId;
     String dataFile;
-
+    int prevFindAccount_;
 
     // Private constructors etc to avoid external creation and copying
 	DataBase();
@@ -63,6 +64,8 @@ public:
 	void setDataChanged(bool changed);
 
 	unsigned int nextTransactionId() { unsigned int tmp = transactionId++; return tmp; }
+
+	const Post* FindPost(AccountType accType, int transId, const Post* prevPost = 0);
 
 private:
 	Account *getByName(OwnedArray<Account> &accArr,String accountName) const;

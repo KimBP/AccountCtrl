@@ -58,6 +58,11 @@ Bugs:
 * When prompted for save changes - Cancel button should be "no save" 
   (maybe even add a "cancel quit" button)
 
+* If res folder doesn't exist, resource file will not be created
+
+* While started outside development directory, screen size isn't read / honoured
+  At other PC even starting within dev dir doesn't help
+
 Feature backlog:
 =============================================================================
 

@@ -19,7 +19,7 @@
 class PostView : public Component
 {
 public:
-	PostView(Post const* post);
+	PostView(Post const * post);
 	virtual ~PostView();
 
 	// ==============================================================

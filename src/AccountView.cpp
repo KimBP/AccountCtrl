@@ -256,16 +256,10 @@ void AccountView::cellClicked(int row, int colId, const MouseEvent& e)
 			Post *post = postHolderArr[row-1]->post;
 
 			TransactionView* transactionView = new TransactionView (post->getTransId());
-			transactionView->setBounds(0,0,500,400);
-			DialogWindow::showModalDialog("Transaction: "+post->getTransId(), transactionView, this, Colour (0xffc1d0ff),true,true,true);
+			//transactionView->setBounds(0,0,500,400);
+			DialogWindow::showModalDialog(T("Transaction: " +String(post->getTransId())), transactionView, this, Colour (0xffc1d0ff),true,true,true);
 			delete transactionView;
 
-//			String infoText = TRANS("This can't be undone");
-//				   infoText += T("\n");
-//			       infoText += TRANS("Press 'OK' to continue");
-//				   infoText += T("\n");
-//			       infoText += TRANS("Press 'Cancel' to regret");
-//				   infoText += T("\n");
 //			bool res = AlertWindow::showOkCancelBox(AlertWindow::WarningIcon, TRANS("Removing checked posts"),infoText);
 			break;
 		}

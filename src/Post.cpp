@@ -33,6 +33,11 @@ Post::Post(int val, String desc, unsigned int transId, String user, bool checked
 {
 }
 
+Account& Post::getAccount() const
+{
+	return *this->acc;
+}
+
 void Post::setAccount(Account* acc)
 {
 	this->acc = acc;
@@ -45,11 +50,7 @@ const bool Post::isChecked() const
 {
 	return checked;
 };
-//const double Post::getDblValue() const
-//{
-//	double val = value;
-//	return val / 100;
-//};
+
 const int Post::getValue() const
 {
 	return value;

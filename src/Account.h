@@ -51,6 +51,7 @@ public:
     void checkPost(Post *post); // Checks specified post
 
     Post *postGet(int index) const ;
+    const Post* FindPost(int transId, const Post* prevPost = 0) const;
 
     void removeChecked();
 
