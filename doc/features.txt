@@ -1,3 +1,65 @@
+
+=============================================================================
+Bugs:
+=============================================================================
+* Not possible to select language
+
+* When prompted for save changes - Cancel button should be "no save" 
+  (maybe even add a "cancel quit" button)
+
+* If res folder doesn't exist, resource file will not be created
+
+* While started outside development directory, screen size isn't read / honoured
+  At other PC even starting within dev dir doesn't help
+
+=============================================================================
+Feature backlog:
+=============================================================================
+
+
+* Add view of transactions, i.e. means to show both real and virtual part
+  at once
+
+* Add new date field - containing the date the transaction is added 
+  to the database
+
+* Better navigation in "add Posts", i.e. make shift tab work
+
+* Make lck file to make network access possible
+
+* Some valuta calculation
+
+* Some addition/subtraction facilities in amount windows
+
+* Make different panes resizable
+
+
+* While adding post - add checkbox telling whether discrepancy is allowed.
+
+* While adding post - if discrepancy add another virtual account row
+
+* Print of account
+
+* Print of overview
+
+* Shortcuts to menubar
+
+* Shortcut to account combo
+
+* Short cuts for different text columns. Maybe on a per account basis. 
+  E.g. press F1 in user inserts "KBP" or F1 in Desc for account 
+  "Forbrug" is "Mad"
+
+* Number of columns visible configurable per account
+
+* Feature to reorder listed accounts 
+
+* Support for sub accounts ? By e.g. making a group feature. In account view it must be an option whether to show groups or accounts within a group
+
+* Budget feature 2: Exactly one virtual account must have predefined expenses per month.
+
+
+=============================================================================
 Completed features:
 =============================================================================
 * Main window with one visible account open. It must be selectable using a 
@@ -48,65 +110,6 @@ Completed features:
 * Add transaction id to posts - same id to real and virtual post
 * Remember window size while quitting
 
-
-
-
-Bugs:
-=============================================================================
-* Not possible to select language
-
-* When prompted for save changes - Cancel button should be "no save" 
-  (maybe even add a "cancel quit" button)
-
-* If res folder doesn't exist, resource file will not be created
-
-* While started outside development directory, screen size isn't read / honoured
-  At other PC even starting within dev dir doesn't help
-
-Feature backlog:
-=============================================================================
-
-
-* Add view of transactions, i.e. means to show both real and virtual part
-  at once
-
-* Add new date field - containing the date the transaction is added 
-  to the database
-
-* Better navigation in "add Posts", i.e. make shift tab work
-
-* Make lck file to make network access possible
-
-* Some valuta calculation
-
-* Some addition/subtraction facilities in amount windows
-
-* Make different panes resizable
-
-
-* While adding post - add checkbox telling whether discrepancy is allowed.
-
-* While adding post - if discrepancy add another virtual account row
-
-* Print of account
-
-* Print of overview
-
-* Shortcuts to menubar
-
-* Shortcut to account combo
-
-* Short cuts for different text columns. Maybe on a per account basis. 
-  E.g. press F1 in user inserts "KBP" or F1 in Desc for account 
-  "Forbrug" is "Mad"
-
-* Number of columns visible configurable per account
-
-* Feature to reorder listed accounts 
-
-* Support for sub accounts ? By e.g. making a group feature. In account view it must be an option whether to show groups or accounts within a group
-
-* Budget feature 2: Exactly one virtual account must have predefined expenses per month.
 
 
 
