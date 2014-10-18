@@ -199,7 +199,7 @@ Component *AccountView::refreshComponentForCell(int rowNumber, int columnId, boo
 				checkButton->addListener(this);
 			}
 			checkButton->setRowNumber(rowNumber);
-			checkButton->setToggleState(postHolder->post->isChecked(), false );
+			checkButton->setToggleState(postHolder->post->isChecked(), dontSendNotification);
 			return checkButton;
 		}
 	}
