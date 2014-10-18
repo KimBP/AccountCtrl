@@ -2,4 +2,5 @@ This files a manually kept up to date.
 
 The project relies on juce source code extracted into ../juce.
 
-Current version is: tag 3.0.8
+Current version is branch shift-tab-fix
+
