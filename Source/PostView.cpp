@@ -15,10 +15,10 @@ PostView::PostView(Post const *  post)
 , labelDesc_(0)
 , labelValue_(0)
 {
-	addAndMakeVisible(labelAccount_ = new Label(T("Name"), post_->getAccount().nameGet()) );
-	addAndMakeVisible(labelUser_ = new Label(T("User"), post_->getUser() ) );
-	addAndMakeVisible(labelDesc_ = new Label(T("Desc"), post_->getDesc() ) );
-	addAndMakeVisible(labelValue_ = new Label(T("Value"), Valeur(post->getValue() ).asString()));
+	addAndMakeVisible(labelAccount_ = new Label("Name", post_->getAccount().nameGet()) );
+	addAndMakeVisible(labelUser_ = new Label("User", post_->getUser() ) );
+	addAndMakeVisible(labelDesc_ = new Label("Desc", post_->getDesc() ) );
+	addAndMakeVisible(labelValue_ = new Label("Value", Valeur(post->getValue() ).asString()));
 }
 
 PostView::~PostView() {

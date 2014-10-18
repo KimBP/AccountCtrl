@@ -87,10 +87,10 @@ String dateObj::getDateAsString() const
 
 	switch (separator_)
 	{
-	case SEPARATOR_DASH: sep = T("-"); break;
-	case SEPARATOR_SLASH: sep = T("/"); break;
-	case SEPARATOR_COLON: sep = T(":"); break;
-	default: sep = T("-"); break;
+	case SEPARATOR_DASH: sep = "-"; break;
+	case SEPARATOR_SLASH: sep = "/"; break;
+	case SEPARATOR_COLON: sep = ":"; break;
+	default: sep = "-"; break;
 	}
 
 	switch (format_)
@@ -142,8 +142,8 @@ String dateObj::getMonthAsString() const
 	case 9: return TRANS("October"); break;
 	case 10: return TRANS("November"); break;
 	case 11: return TRANS("December"); break;
-	default: return TRANS("Illegal month"); break;
 	}
+	return "Illegal month";
 }
 
 dateObj dateObj::operator=(dateObj& rVal)

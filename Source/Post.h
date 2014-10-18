@@ -11,7 +11,7 @@
 #define POST_H_
 
 #include "yaml.h"
-#include "includes.h"
+//#include "includes.h"
 #include "dateObj.h"
 #include "Account.h"
 
@@ -34,7 +34,7 @@ private:
 
 public:
 	Post(bool readDouble=false);
-	Post(int val, String desc, unsigned int transId, String user=T(""), bool checked=false);
+	Post(int val, String desc, unsigned int transId, String user="", bool checked=false);
 	virtual ~Post();
 
 	Account& getAccount() const;

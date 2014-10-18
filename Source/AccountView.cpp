@@ -17,7 +17,7 @@ AccountView::AccountView(Account *account,bool viewChecked, bool viewCheck, bool
 , viewCheck_(viewCheck)
 , allowCheck_(allowCheck)
 {
-	setName(T("AccountView"));
+	setName("AccountView");
 
 	if (account)
 	{
@@ -257,7 +257,7 @@ void AccountView::cellClicked(int row, int colId, const MouseEvent& e)
 
 			TransactionView* transactionView = new TransactionView (post->getTransId());
 			//transactionView->setBounds(0,0,500,400);
-			DialogWindow::showModalDialog(T("Transaction: " +String(post->getTransId())), transactionView, this, Colour (0xffc1d0ff),true,true,true);
+			DialogWindow::showModalDialog("Transaction: " +String(post->getTransId()), transactionView, this, Colour (0xffc1d0ff),true,true,true);
 			delete transactionView;
 
 //			bool res = AlertWindow::showOkCancelBox(AlertWindow::WarningIcon, TRANS("Removing checked posts"),infoText);

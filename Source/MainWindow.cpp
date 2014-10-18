@@ -11,7 +11,7 @@
 #include "Options.h"
 
 MainWindow::MainWindow()
-: DocumentWindow (T("Account Control"),
+: DocumentWindow ("Account Control",
                   Colours::lightgrey,
                   DocumentWindow::allButtons,
                   true)

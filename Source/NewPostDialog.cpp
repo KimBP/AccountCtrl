@@ -21,12 +21,12 @@ NewPostDialog::NewPostDialog()
   , tabKeyPressed(false)
   , shiftKeyPressed(false)
 {
-	addAndMakeVisible(addButton = new TextButton(TRANS("Add"),T("addButton")));
+	addAndMakeVisible(addButton = new TextButton(TRANS("Add"),"addButton"));
 	addButton->addListener(this);
 	//addButton->setExplicitFocusOrder(1);
 	//addButton->setWantsKeyboardFocus(true);
 
-	addAndMakeVisible(endButton = new TextButton(TRANS("End"),T("endButton")));
+	addAndMakeVisible(endButton = new TextButton(TRANS("End"),"endButton"));
 	endButton->addListener(this);
     //endButton->setExplicitFocusOrder(99);
     //endButton->setWantsKeyboardFocus(true);
@@ -159,7 +159,7 @@ void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
 	}
 	else if (endButton == buttonThatWasClicked)
 	{
-    	DialogWindow* dw = findParentComponentOfClass ((DialogWindow*) 0);
+    	DialogWindow* dw = findParentComponentOfClass<DialogWindow>();
 
         if (dw != 0)
         {

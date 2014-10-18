@@ -25,13 +25,13 @@ Options::Options()
 	if (dataFileName_.isEmpty())
 	{
 		DBG("Hard coding data file to data.yml");
-		dataFileName_ = T("data.yml");
+		dataFileName_ = "data.yml";
 	}
 
 	if (translationFileName_.isNotEmpty())
 	{
 		File translation(translationFileName_);
-		LocalisedStrings* locals = new LocalisedStrings(translation);
+		LocalisedStrings* locals = new LocalisedStrings(translation, true);
 		LocalisedStrings::setCurrentMappings(locals);
 	}
 }

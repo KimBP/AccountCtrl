@@ -10,7 +10,7 @@
 DateComp::DateComp()
 : yearOffset(0)
 {
-    addAndMakeVisible(yearCombo = new ComboBox(T("yearCombo")));
+    addAndMakeVisible(yearCombo = new ComboBox("yearCombo"));
     int year = date_.getYear();
     yearOffset = year - 3;
 	for(int i=0; i < 7;i++)
@@ -21,7 +21,7 @@ DateComp::DateComp()
     yearCombo->setWantsKeyboardFocus(true);
     yearCombo->addListener(this);
 
-    addAndMakeVisible(monthCombo = new ComboBox(T("monthCombo")));
+    addAndMakeVisible(monthCombo = new ComboBox("monthCombo"));
 	for(int i=1; i <= 12;i++)
 	{
 		monthCombo->addItem(String(i),i);
@@ -30,7 +30,7 @@ DateComp::DateComp()
     monthCombo->setWantsKeyboardFocus(true);
     monthCombo->addListener(this);
 
-    addAndMakeVisible(dayCombo = new ComboBox(T("dayCombo")));
+    addAndMakeVisible(dayCombo = new ComboBox("dayCombo"));
 	for(int i=1; i <= 31;i++)
 	{
 		dayCombo->addItem(String(i),i);

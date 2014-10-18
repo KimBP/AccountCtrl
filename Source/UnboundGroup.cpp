@@ -9,10 +9,10 @@
 #include "Valeur.h"
 
 UnboundGroup::UnboundGroup(const String & labelText)
-: GroupComponent(T("UnboundGr"),labelText)
+: GroupComponent("UnboundGr",labelText)
 , valLabel(0)
 {
-   addAndMakeVisible(valLabel = new Label(T("UnboundLabel"),T("0,00")));
+   addAndMakeVisible(valLabel = new Label("UnboundLabel","0,00"));
    valLabel->setJustificationType(Justification::centredRight);
    setColour(GroupComponent::outlineColourId, Colours::black);
    setColour(GroupComponent::textColourId, Colours::black);
@@ -24,7 +24,7 @@ UnboundGroup::~UnboundGroup() {
 
 void UnboundGroup::setVal(int val)
 {
-	valLabel->setText(Valeur(val).asString(), true);
+	valLabel->setText(Valeur(val).asString(), sendNotification);
 }
 
 void UnboundGroup::resized()

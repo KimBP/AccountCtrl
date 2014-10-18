@@ -4,7 +4,6 @@
  *  Created on: 23/10/2010
  *      Author: kbp
  */
-
 #include "Account.h"
 
 Account::Account(bool readDouble = false)

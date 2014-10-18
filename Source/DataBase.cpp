@@ -132,14 +132,16 @@ const Post* DataBase::FindPost(AccountType accType, int transId, const Post* pre
 	{
 		if (prevPost)
 		{ // Try account it was found in
-			if (post = realAccounts[prevFindAccount_]->FindPost(transId, prevPost))
+			post = realAccounts[prevFindAccount_]->FindPost(transId, prevPost);
+			if(post)
 			{
 				return post;
 			}
 		}
 		for(int i=prevFindAccount_+1;i < realAccounts.size();i++)
 		{
-			if (post = realAccounts[i]->FindPost(transId))
+			post = realAccounts[i]->FindPost(transId);
+			if(post)
 			{
 				prevFindAccount_ = i;
 				return post;
@@ -150,14 +152,16 @@ const Post* DataBase::FindPost(AccountType accType, int transId, const Post* pre
 	{
 		if (prevPost)
 		{ // Try account it was found in
-			if (post = virtAccounts[prevFindAccount_]->FindPost(transId, prevPost))
+			post = virtAccounts[prevFindAccount_]->FindPost(transId, prevPost);
+			if (post)
 			{
 				return post;
 			}
 		}
 		for(int i=prevFindAccount_+1;i < virtAccounts.size();i++)
 		{
-			if (post = virtAccounts[i]->FindPost(transId))
+			post = virtAccounts[i]->FindPost(transId);
+			if (post)
 			{
 				prevFindAccount_ = i;
 				return post;
@@ -324,9 +328,9 @@ int DataBase::accountGroupBalance(AccountType accType) const
 DataBase* DataBase::Create(String dataFile) {
 	DataBase* tmp = new DataBase;
 	tmp->dataFile = dataFile;
-	if (tmp->dataFile == T(""))
+	if (tmp->dataFile == "")
 	{
-		tmp->dataFile = T("data.yml");
+		tmp->dataFile = "data.yml";
 	}
 	tmp->load();
 	return tmp;

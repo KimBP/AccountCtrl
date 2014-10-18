@@ -8,7 +8,7 @@
 #ifndef ACCOUNTVIEW_H_
 #define ACCOUNTVIEW_H_
 
-#include "includes.h"
+//#include "includes.h"
 #include "Account.h"
 
 class AccountView : public Component,

@@ -17,7 +17,7 @@ TransactionView::TransactionView(int transId)
 	const Post* post = 0;
 	int discrepancy = 0;
 
-	addAndMakeVisible(groupTransaction_ = new GroupComponent(T("GroupComponent-transaction"),T("Transaction Data")) );
+	addAndMakeVisible(groupTransaction_ = new GroupComponent("GroupComponent-transaction","Transaction Data") );
 
 	// Editor
 	//	addAndMakeVisible(labelEditor_ = new Label(T("Editor"), xx) );
@@ -25,7 +25,7 @@ TransactionView::TransactionView(int transId)
 	// Transaction date
 	// Discrepancy
 
-	addAndMakeVisible(groupReal_ = new GroupComponent(T("GroupComponent-real"),T("Real Accounts")) );
+	addAndMakeVisible(groupReal_ = new GroupComponent("GroupComponent-real","Real Accounts") );
 
 	while (post = SingletonDataBase::Instance().FindPost(DataBase::RealAccount, transId, post))
 	{
@@ -34,7 +34,7 @@ TransactionView::TransactionView(int transId)
 		discrepancy += post->getValue();
 	}
 
-	addAndMakeVisible(groupVirt_ = new GroupComponent(T("GroupComponent-virt"),T("Virtual Accounts")) );
+	addAndMakeVisible(groupVirt_ = new GroupComponent("GroupComponent-virt","Virtual Accounts") );
 
 	post = 0;
 	while (post = SingletonDataBase::Instance().FindPost(DataBase::VirtualAccount, transId, post))
@@ -44,7 +44,7 @@ TransactionView::TransactionView(int transId)
 		discrepancy -= post->getValue();
 	}
 
-	addAndMakeVisible(labelDiscrepancy_ = new Label(T("Discrepancy"), T("Discrepancy: " + Valeur(discrepancy).asString()) ));
+	addAndMakeVisible(labelDiscrepancy_ = new Label("Discrepancy", "Discrepancy: " + Valeur(discrepancy).asString()) );
 	// Buttons:
 	// - Delete
 	// - Next/Prev
@@ -88,11 +88,11 @@ void TransactionView::buttonClicked (Button* buttonThatWasClicked)
 void TransactionView::resized()
 {
 
-	DBG(T("Winsize: y: "+ String(getHeight() ) ) );
+	DBG("Winsize: y: "+ String(getHeight() ) ) ;
 
 	int groupTransHeight = boundary + buttonHeight;
 	int yPos = boundary;
-	DBG(T("groupTransaction y:"+String(yPos) +" h: " + String(groupTransHeight)));
+	DBG("groupTransaction y:"+String(yPos) +" h: " + String(groupTransHeight));
 	groupTransaction_->setBounds(0,yPos,getWidth(), groupTransHeight);
 	yPos += boundary;
 
@@ -101,24 +101,24 @@ void TransactionView::resized()
 
 	int groupRealHeight = realPost_.size()*buttonHeight + boundary;
 	yPos = boundary*2 + groupTransHeight;
-	DBG(T("groupReal y:"+String(yPos) + " h: "+ String(groupRealHeight)));
+	DBG("groupReal y:"+String(yPos) + " h: "+ String(groupRealHeight));
 	groupReal_->setBounds(0,yPos, getWidth(), groupRealHeight);
 	yPos += boundary;
 	for(int i=0; i < realPost_.size(); i++)
 	{
-		DBG(T("Post Real: y: "+String(yPos)));
+		DBG("Post Real: y: "+String(yPos));
 		realPost_[i]->setBounds(0, yPos, getWidth(), buttonHeight );
 		yPos += buttonHeight;
 	}
 
 	int groupVirtHeight = getHeight()-(groupCnt+1)*boundary-groupTransHeight-groupRealHeight;
 	yPos = boundary*3 + groupTransHeight + groupRealHeight;
-	DBG(T("groupVirt y:"+String(yPos) + " h: "+ String(groupVirtHeight)));
+	DBG("groupVirt y:"+String(yPos) + " h: "+ String(groupVirtHeight));
 	groupVirt_->setBounds(0,yPos, getWidth(), groupVirtHeight);
 	yPos += boundary;
 	for(int i=0; i < virtPost_.size(); i++)
 	{
-		DBG(T("Post Virt: y: "+String(yPos)));
+		DBG("Post Virt: y: "+String(yPos));
 		virtPost_[i]->setBounds(0, yPos, getWidth(), buttonHeight );
 		yPos += buttonHeight;
 	}

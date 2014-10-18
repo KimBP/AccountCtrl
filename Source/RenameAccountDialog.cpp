@@ -21,18 +21,18 @@ RenameAccountDialog::RenameAccountDialog(DataBase::AccountType selected)
 	addAndMakeVisible(cancelButton = new TextButton(TRANS("Cancel")));
     cancelButton->addListener(this);
 
-	addAndMakeVisible(typeCombo = new ComboBox(T("typeCombo")));
+	addAndMakeVisible(typeCombo = new ComboBox("typeCombo"));
 	typeCombo->addItem(TRANS("Real"),1);
 	typeCombo->addItem(TRANS("Virtual"),2);
 	typeCombo->setSelectedId(selected == DataBase::RealAccount ? 1: 2);
     typeCombo->setWantsKeyboardFocus(true);
     typeCombo->addListener(this);
 
-    addAndMakeVisible(accountCombo = new ComboBox(T("accountCombo")));
+    addAndMakeVisible(accountCombo = new ComboBox("accountCombo"));
     accountCombo->setWantsKeyboardFocus(true);
     updateAccountCombo();
 
-    addAndMakeVisible(newAccountName = new TextEditor(T("newNameEditor")));
+    addAndMakeVisible(newAccountName = new TextEditor("newNameEditor"));
     newAccountName->setWantsKeyboardFocus(true);
 
 	centreWithSize(500,200);
@@ -97,7 +97,7 @@ void RenameAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 				{
 					if (newName == db.accountGet(type, i)->nameGet())
 					{
-						AlertWindow::showMessageBox(AlertWindow::InfoIcon, TRANS("Name clash"),TRANS("Account names must be unique"), T("OK"));
+						AlertWindow::showMessageBox(AlertWindow::InfoIcon, TRANS("Name clash"),TRANS("Account names must be unique"), "OK");
 						clash = true;
 						break;
 					}
@@ -117,7 +117,7 @@ void RenameAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 
 	if (terminate)
 	{
-		DialogWindow* dw = findParentComponentOfClass ((DialogWindow*) 0);
+		DialogWindow* dw = findParentComponentOfClass<DialogWindow>();
 
 		if (dw != 0)
 		{

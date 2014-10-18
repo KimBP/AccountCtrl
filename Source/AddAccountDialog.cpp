@@ -21,12 +21,12 @@ AddAccountDialog::AddAccountDialog(DataBase::AccountType selected)
 	addAndMakeVisible(cancelButton = new TextButton(TRANS("Cancel")));
     cancelButton->addListener(this);
 
-	addAndMakeVisible(accNameEditor = new TextEditor(T("accNameEditor")));
+	addAndMakeVisible(accNameEditor = new TextEditor("accNameEditor"));
 	accNameEditor->setMultiLine(false);
 	accNameEditor->setText(TRANS("enter name of new account"));
 	accNameEditor->setSelectAllWhenFocused(true);
 
-	addAndMakeVisible(typeCombo = new ComboBox(T("typeCombo")));
+	addAndMakeVisible(typeCombo = new ComboBox("typeCombo"));
 	typeCombo->addItem(TRANS("Real"),1);
 	typeCombo->addItem(TRANS("Virtual"),2);
 	typeCombo->setSelectedId(selected == DataBase::RealAccount ? 1: 2);
@@ -103,7 +103,7 @@ void AddAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 
 	if (terminate)
 	{
-		DialogWindow* dw = findParentComponentOfClass ((DialogWindow*) 0);
+		DialogWindow* dw = findParentComponentOfClass<DialogWindow>();
 
 		if (dw != 0)
 		{

@@ -17,14 +17,14 @@ ApplyBudgetDialog::ApplyBudgetDialog()
 , monthCombo(0)
 , focusGiven(false)
 {
-	addAndMakeVisible(okButton = new TextButton(TRANS("OK"),T("okButton")));
+	addAndMakeVisible(okButton = new TextButton(TRANS("OK"),"okButton"));
 	okButton->addListener(this);
 
-	addAndMakeVisible(cancelButton = new TextButton(TRANS("Cancel"),T("cancelButton")));
+	addAndMakeVisible(cancelButton = new TextButton(TRANS("Cancel"),"cancelButton"));
 	cancelButton->addListener(this);
 
 
-    addAndMakeVisible(monthCombo = new ComboBox(T("monthCombo")));
+    addAndMakeVisible(monthCombo = new ComboBox("monthCombo"));
 	for(int i=1; i <= 12;i++)
 	{
 		monthCombo->addItem(String(i),i);
@@ -123,7 +123,7 @@ void ApplyBudgetDialog::buttonClicked (Button* buttonThatWasClicked)
 
 
 	{
-    	DialogWindow* dw = findParentComponentOfClass ((DialogWindow*) 0);
+    	DialogWindow* dw = findParentComponentOfClass <DialogWindow>();
 
         if (dw != 0)
         {

@@ -44,7 +44,7 @@ private:
 	DataBase& operator=(const DataBase&);
 
 	//Demand from SingletonHolder
-	static DataBase* Create(String dataFile = T(""));
+	static DataBase* Create(String dataFile = "");
 	static void Destroy(DataBase* inst);
 
 public:

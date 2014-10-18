@@ -26,14 +26,14 @@ DeleteAccountDialog::DeleteAccountDialog(DataBase::AccountType selected,
     acceptNonEmptyToggle->addListener(this);
     acceptNonEmptyToggle->setToggleState(acceptNonEmpty, false);
 
-	addAndMakeVisible(typeCombo = new ComboBox(T("typeCombo")));
+	addAndMakeVisible(typeCombo = new ComboBox("typeCombo"));
 	typeCombo->addItem(TRANS("Real"),1);
 	typeCombo->addItem(TRANS("Virtual"),2);
 	typeCombo->setSelectedId(selected == DataBase::RealAccount ? 1: 2);
     typeCombo->setWantsKeyboardFocus(true);
     typeCombo->addListener(this);
 
-    addAndMakeVisible(accountCombo = new ComboBox(T("accountCombo")));
+    addAndMakeVisible(accountCombo = new ComboBox("accountCombo"));
     accountCombo->setWantsKeyboardFocus(true);
     updateAccountCombo();
 
@@ -105,7 +105,7 @@ void DeleteAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 	}
 	if (terminate)
 	{
-		DialogWindow* dw = findParentComponentOfClass ((DialogWindow*) 0);
+		DialogWindow* dw = findParentComponentOfClass<DialogWindow>();
 
 		if (dw != 0)
 		{

@@ -22,7 +22,7 @@ public:
 	String asString() {
 		double dispVal = val_;
 		dispVal /= 100;
-		return  String(dispVal,2)+T("  ");
+		return  String(dispVal,2)+"  ";
 	}
 };
 

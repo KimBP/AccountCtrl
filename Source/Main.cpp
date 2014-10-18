@@ -107,7 +107,7 @@ public:
     //==============================================================================
     const String getApplicationName()
     {
-        return T("Account Control");
+        return "Account Control";
     }
 
 private:
@@ -142,7 +142,7 @@ public:
 };
 
 int AccountCtrlApplication::major = 0;
-int AccountCtrlApplication::minor = 44;
+int AccountCtrlApplication::minor = 50;
 
 //==============================================================================
 // This macro creates the application's main() function..

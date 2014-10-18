@@ -5,6 +5,7 @@
  *      Author: kbp
  */
 
+#include "../JuceLibraryCode/JuceHeader.h"
 #include "AccountOverview.h"
 #include "AccountView.h"
 #include "Valeur.h"
@@ -18,14 +19,14 @@ AccountOverview::AccountOverview(DataBase::AccountType accType)
 , accOverviewListener(0)
 {
 	DataBase& db = SingletonDataBase::Instance();
-	addAndMakeVisible(groupComponent = new GroupComponent(T("GroupComponent")+String(accType),accType == DataBase::RealAccount ? T("Accounts") : T("Virtual Accounts")));
-	addAndMakeVisible(table = new TableListBox(T("table"), this));
+	addAndMakeVisible(groupComponent = new GroupComponent("GroupComponent"+String(accType),accType == DataBase::RealAccount ? "Accounts" : "Virtual Accounts"));
+	addAndMakeVisible(table = new TableListBox("table", this));
 	table->setColour(ListBox::backgroundColourId,Colour(0xffc1d0ff));
-	table->getHeader().addColumn(T("Account"), COL_ACC_NAME, 200, 30,-1,TableHeaderComponent::notResizableOrSortable);
-	table->getHeader().addColumn(T("Balance"), COL_ACC_BAL, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn("Account", COL_ACC_NAME, 200, 30,-1,TableHeaderComponent::notResizableOrSortable);
+	table->getHeader().addColumn("Balance", COL_ACC_BAL, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
 	table->setHeaderHeight(0);
 
-	addAndMakeVisible(balanceLabel = new Label(T("balance"), Valeur(db.accountGroupBalance(accType)).asString()));
+	addAndMakeVisible(balanceLabel = new Label("balance", Valeur(db.accountGroupBalance(accType)).asString()));
 }
 
 AccountOverview::~AccountOverview() {
@@ -90,7 +91,7 @@ void AccountOverview::paintCell(Graphics& g, int rowNumber, int columnId,
 void AccountOverview::update()
 {
 	table->updateContent();
-	balanceLabel->setText(Valeur(SingletonDataBase::Instance().accountGroupBalance(accType)).asString(), true);
+	balanceLabel->setText(Valeur(SingletonDataBase::Instance().accountGroupBalance(accType)).asString(), sendNotification);
 	repaint();
 }
 
@@ -141,11 +142,11 @@ void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
 		case REMOVE_CHECKED:
 		{
 			String infoText = TRANS("This can't be undone");
-				   infoText += T("\n");
+				   infoText += "\n";
 			       infoText += TRANS("Press 'OK' to continue");
-				   infoText += T("\n");
+				   infoText += "\n";
 			       infoText += TRANS("Press 'Cancel' to regret");
-				   infoText += T("\n");
+				   infoText += "\n";
 			bool res = AlertWindow::showOkCancelBox(AlertWindow::WarningIcon, TRANS("Removing checked posts"),infoText);
 			if (res)
 			{

@@ -17,26 +17,26 @@ NewPostCom::NewPostCom(DataBase::AccountType accType)
   , userEditor(0)
   , val(0)
 {
-	addAndMakeVisible(valEditor = new ValeurEditor(T("valEditor")));
+	addAndMakeVisible(valEditor = new ValeurEditor("valEditor"));
 	valEditor->setMultiLine(false);
 	valEditor->setVal(val);
 	valEditor->addListener(this);
     //valEditor->setExplicitFocusOrder(getExplicitFocusOrder()+9);
     //valEditor->setWantsKeyboardFocus(true);
 
-	addAndMakeVisible(descEditor = new TextEditor(T("descEditor")));
+	addAndMakeVisible(descEditor = new TextEditor("descEditor"));
 	descEditor->setMultiLine(false);
 	descEditor->setText(TRANS("Enter your text here"));
 	descEditor->setSelectAllWhenFocused(true);
 	//descEditor->setExplicitFocusOrder(getExplicitFocusOrder()+8);
 	//descEditor->setWantsKeyboardFocus(true);
 
-	addAndMakeVisible(userEditor = new TextEditor(T("userEditor")));
+	addAndMakeVisible(userEditor = new TextEditor("userEditor"));
 	userEditor->setMultiLine(false);
 	userEditor->setText(TRANS("User"));
 	userEditor->setSelectAllWhenFocused(true);
 
-    addAndMakeVisible(accCombo = new ComboBox(T("accCombo")));
+    addAndMakeVisible(accCombo = new ComboBox("accCombo"));
     DataBase& db = SingletonDataBase::Instance();
 	for(int i=0; i < db.size(accType);i++)
 	{
@@ -131,17 +131,17 @@ void NewPostCom::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 // ==============================================================
 // TextEditorListener
 void NewPostCom::textEditorTextChanged(TextEditor &editor){
-	DBG(T("In textEditorTextChanged"));
+	DBG("In textEditorTextChanged");
 }
 void NewPostCom::textEditorReturnKeyPressed(TextEditor &editor){
-	DBG(T("In textEditorReturnKeyPressed"));
+	DBG("In textEditorReturnKeyPressed");
 }
 void NewPostCom::textEditorEscapeKeyPressed(TextEditor &editor){
-	DBG(T("In textEditorEscapeKeyPressed"));
+	DBG("In textEditorEscapeKeyPressed");
 }
 void NewPostCom::textEditorFocusLost(TextEditor &editor)
 {
-	DBG(T("In textEditorFocusLost"));
+	DBG("In textEditorFocusLost");
 	if (&editor == valEditor)
 	{
 		int newVal = valEditor->getVal();

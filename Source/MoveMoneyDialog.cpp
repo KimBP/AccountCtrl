@@ -22,7 +22,7 @@ MoveMoneyDialog::MoveMoneyDialog()
   , toLabel(0)
   , focusGiven(false)
 {
-	addAndMakeVisible(valEditor = new ValeurEditor(T("valEditor")));
+	addAndMakeVisible(valEditor = new ValeurEditor("valEditor"));
 	//valEditor->setMultiLine(false);
     valEditor->setVal(0);
 	//valEditor->setText(String("0.00"));
@@ -30,40 +30,40 @@ MoveMoneyDialog::MoveMoneyDialog()
 	//valEditor->setInputRestrictions(0,String("0123456789.-,"));
 	valEditor->addListener(this);
 
-	addAndMakeVisible(descEditor = new TextEditor(T("descEditor")));
+	addAndMakeVisible(descEditor = new TextEditor("descEditor"));
 	descEditor->setMultiLine(false);
 	descEditor->setText(TRANS("Enter your text here"));
 	descEditor->setSelectAllWhenFocused(true);
 
-	addAndMakeVisible(userEditor = new TextEditor(T("userEditor")));
+	addAndMakeVisible(userEditor = new TextEditor("userEditor"));
 	userEditor->setMultiLine(false);
 	userEditor->setText(TRANS("User"));
 	userEditor->setSelectAllWhenFocused(true);
 
-	addAndMakeVisible(addButton = new TextButton(TRANS("Add"),T("addButton")));
+	addAndMakeVisible(addButton = new TextButton(TRANS("Add"),"addButton"));
 	addButton->addListener(this);
 
-	addAndMakeVisible(endButton = new TextButton(TRANS("End"),T("endButton")));
+	addAndMakeVisible(endButton = new TextButton(TRANS("End"),"endButton"));
 	endButton->addListener(this);
 
 	addAndMakeVisible(dateComp = new DateComp());
 
-	addAndMakeVisible(fromAccount = new ComboBox(T("fromCombo")));
+	addAndMakeVisible(fromAccount = new ComboBox("fromCombo"));
 	fromAccount->addListener(this);
 	fromAccount->setEditableText (false);
 	fromAccount->setJustificationType (Justification::centredLeft);
 	updateComboAccount(fromAccount);
 
-	addAndMakeVisible(toAccount = new ComboBox(T("toCombo")));
+	addAndMakeVisible(toAccount = new ComboBox("toCombo"));
 	toAccount->addListener(this);
 	toAccount->setEditableText (false);
 	toAccount->setJustificationType (Justification::centredLeft);
 	updateComboAccount(toAccount);
 
-	addAndMakeVisible(fromLabel = new Label (T("fromLabel"), TRANS("from account:")));
+	addAndMakeVisible(fromLabel = new Label ("fromLabel", TRANS("from account:")));
 	fromLabel->attachToComponent(fromAccount, true);
 
-	addAndMakeVisible(toLabel = new Label (T("tLabel"), TRANS("to account:")));
+	addAndMakeVisible(toLabel = new Label ("tLabel", TRANS("to account:")));
 	toLabel->attachToComponent(toAccount,true);
 
 	centreWithSize(550,5*boundary+4*buttonHeight);
@@ -255,7 +255,7 @@ void MoveMoneyDialog::buttonClicked (Button* buttonThatWasClicked)
 	}
 	else if (endButton == buttonThatWasClicked)
 	{
-    	DialogWindow* dw = findParentComponentOfClass ((DialogWindow*) 0);
+    	DialogWindow* dw = findParentComponentOfClass<DialogWindow>();
 
         if (dw != 0)
         {

@@ -12,7 +12,7 @@
 
 Budget::Budget()
 {
-	addAndMakeVisible(table = new TableListBox(T("budgetTable"), this));
+	addAndMakeVisible(table = new TableListBox("budgetTable", this));
 	table->setColour(ListBox::backgroundColourId,Colour(0xffc1d0ff));
 	table->getHeader().addColumn(TRANS("Account"), COL_ACC, 150, 30,-1,TableHeaderComponent::notResizableOrSortable);
 	table->getHeader().addColumn(TRANS("Jan"), COL_JAN, 75, 30,-1,TableHeaderComponent::notResizableOrSortable);
@@ -69,7 +69,7 @@ Account *Budget::getAccountFromRow(int rowNumber)
 
 void Budget::paintCell (Graphics &g, int rowNumber, int columnId, int width, int height, bool rowIsSelected)
 {
-    String text=T("");
+    String text="";
     Account *acc = getAccountFromRow(rowNumber);
 	Justification just = Justification::centredLeft;
 
