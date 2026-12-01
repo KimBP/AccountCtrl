@@ -65,7 +65,7 @@ public:
 
 	unsigned int nextTransactionId() { unsigned int tmp = transactionId++; return tmp; }
 
-	const Post* FindPost(AccountType accType, int transId, const Post* prevPost = 0);
+	Post* FindPost(AccountType accType, int transId, const Post* prevPost = 0);
 
 private:
 	Account *getByName(OwnedArray<Account> &accArr,String accountName) const;

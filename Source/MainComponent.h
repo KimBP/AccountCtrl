@@ -49,6 +49,7 @@ public:
     //==============================================================================
     juce_UseDebuggingNewOperator
 
+
 private:
     enum CommandIDs
     {
@@ -90,7 +91,7 @@ public:
     //==============================================================================
     // ApplicationCommandTarget overrides
     ApplicationCommandTarget* getNextCommandTarget();
-    void getAllCommands(Array<CommandID>& commands);
+    virtual void getAllCommands(Array<CommandID>& commands);
     void getCommandInfo(CommandID commandID, ApplicationCommandInfo & result);
     bool perform(const InvocationInfo& info);
 

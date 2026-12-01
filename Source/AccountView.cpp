@@ -264,7 +264,7 @@ void AccountView::cellClicked(int row, int colId, const MouseEvent& e)
 			break;
 		}
 //		case LIST_ALL:
-		{
+//		{
 //			AccountView* accountView = new AccountView (acc,true,true,true);
 //			accountView->setBounds(0,0,options.listWidthGet(), options.listHeightGet());
 //	    	DialogWindow::showModalDialog(acc->nameGet(), accountView, this, Colour (0xffc1d0ff),true,true,true);
@@ -273,7 +273,7 @@ void AccountView::cellClicked(int row, int colId, const MouseEvent& e)
 //	    	options.listWidthSet(accountView->getWidth());
 //	    	delete accountView;
 //			break;
-		}
+//		}
 		default:
 			break;
 		}

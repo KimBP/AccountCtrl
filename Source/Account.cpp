@@ -47,7 +47,7 @@ void Account::checkPost(Post *post) {
 	polluted_ = true;
 }
 
-const Post* Account::FindPost(int transId, const Post* prevPost) const
+Post* Account::FindPost(int transId, const Post* prevPost) const
 {
 	int i = 0;
 	if (prevPost)
@@ -69,6 +69,11 @@ const Post* Account::FindPost(int transId, const Post* prevPost) const
 		}
 	}
 	return 0;
+}
+
+void Account::delPost(Post *post) {
+	endVal -= post->getValue();
+	postArr.removeObject(post, true);
 }
 
 const int Account::endValGet() const

@@ -120,9 +120,9 @@ bool DataBase::isDataChanged() const
 	return false;
 }
 
-const Post* DataBase::FindPost(AccountType accType, int transId, const Post* prevPost)
+Post* DataBase::FindPost(AccountType accType, int transId, const Post* prevPost)
 {
-	const Post *post;
+	Post *post;
 	int i;
 	if (!prevPost)
 	{
