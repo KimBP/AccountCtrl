@@ -1,0 +1,16 @@
+# Build output (Projucer Linux makefile)
+Builds/Linux/build/
+
+# Old Eclipse managed-build files and workspace settings
+Debug/
+.settings/
+
+# Personal data and per-user settings written by the app at runtime
+data.yml
+data.yml.*
+res/.accCtrl.res
+
+# Editor/merge leftovers
+*~
+*.orig
+*.rej
