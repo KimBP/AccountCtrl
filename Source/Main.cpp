@@ -87,12 +87,21 @@ public:
     	DataBase& db = SingletonDataBase::Instance();
     	if (db.isDataChanged())
     	{
-    		if (AlertWindow::showOkCancelBox(AlertWindow::NoIcon,
+            const int choice = AlertWindow::showYesNoCancelBox(AlertWindow::QuestionIcon,
 											TRANS("Save changes?"),
-											TRANS("Press OK to save changes you've made")
-											,TRANS("OK")))
+											TRANS("You have unsaved changes. Save them before quitting?"),
+											TRANS("Save"),
+											TRANS("Discard"),
+											TRANS("Cancel"));
+            if (choice == 0)
+                return; // Cancel: keep running
+            if (choice == 1 && ! db.save(getApplicationVersion()))
     		{
-    			db.save(getApplicationVersion());
+                AlertWindow::showMessageBox(AlertWindow::WarningIcon,
+                                            TRANS("Save failed"),
+                                            TRANS("Your changes could not be saved. The application will stay open."),
+                                            TRANS("OK"));
+                return;
     		}
     	}
     	Options& options = SingletonOptions::Instance();
