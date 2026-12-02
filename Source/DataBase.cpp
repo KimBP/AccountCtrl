@@ -276,6 +276,10 @@ bool DataBase::save(String version)
 	fout << out.c_str()  << std::endl;
 	fout.close();
 	dataChanged = false;
+	for (int i = 0; i < realAccounts.size(); i++)
+		realAccounts[i]->unpollute();
+	for (int i = 0; i < virtAccounts.size(); i++)
+		virtAccounts[i]->unpollute();
 
 	return true;
 }
