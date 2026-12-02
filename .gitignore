@@ -1,5 +1,11 @@
-# Build output (Projucer Linux makefile)
+# Build output (CMake build directories, old Projucer Linux makefile)
+/build/
+/build-*/
+/cmake-build-*/
 Builds/Linux/build/
+
+# JUCE checkout managed by cmake/JUCE.cmake
+/juce/
 
 # Old Eclipse managed-build files and workspace settings
 Debug/

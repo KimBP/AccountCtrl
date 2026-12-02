@@ -24,7 +24,7 @@ DeleteAccountDialog::DeleteAccountDialog(DataBase::AccountType selected,
 
     addAndMakeVisible(acceptNonEmptyToggle = new ToggleButton(TRANS("Accept Delete of none-empty account")));
     acceptNonEmptyToggle->addListener(this);
-    acceptNonEmptyToggle->setToggleState(acceptNonEmpty, false);
+    acceptNonEmptyToggle->setToggleState(acceptNonEmpty, dontSendNotification);
 
 	addAndMakeVisible(typeCombo = new ComboBox("typeCombo"));
 	typeCombo->addItem(TRANS("Real"),1);
