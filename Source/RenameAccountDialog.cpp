@@ -104,7 +104,7 @@ void RenameAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 				}
 				if (! clash)
 				{
-					db.accountGet(type, accId-1)->nameSet(newName);
+					db.accountGet(type, accId)->nameSet(newName);
 					terminate = true;
 				}
 			}
