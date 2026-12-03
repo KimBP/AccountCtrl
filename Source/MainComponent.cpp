@@ -322,8 +322,7 @@ bool MainComponent::perform(const InvocationInfo& info)
 
     case showBudget:
     {
-    	Budget *budget = new Budget();
-    	budget->setBounds(0,0,800, 600);
+        Budget *budget = new Budget();   // sizes itself to fit the table
     	DialogWindow::showModalDialog(TRANS("Edit Budget"), budget, this, Colour(0xffc1d0ff), true, true, true);
     	delete budget;
     	update();
