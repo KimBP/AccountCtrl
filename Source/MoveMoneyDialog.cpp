@@ -239,6 +239,12 @@ void MoveMoneyDialog::buttonClicked (Button* buttonThatWasClicked)
 			fromId -= db.size(DataBase::RealAccount);
 		}
 		int toId = toAccount->getSelectedId()-1;
+		Account* fromAcc = db.accountGet(accType, fromId);
+		Account* toAcc = db.accountGet(accType, toId);
+		if (0 == fromAcc || 0 == toAcc)
+		{
+			return; // No account selected
+		}
 		if (fromId == toId)
 		{
 			AlertWindow::showMessageBox(AlertWindow::InfoIcon,
@@ -252,12 +258,12 @@ void MoveMoneyDialog::buttonClicked (Button* buttonThatWasClicked)
 		unsigned int transId = db.nextTransactionId();
 		Post *post = new Post(-1*val,descEditor->getText(), transId, userEditor->getText());
 		post->setDate(date);
-		db.accountGet(accType, fromId)->addPost(post);
+		fromAcc->addPost(post);
 
 		// Add post to toAccount
 		post = new Post(val,descEditor->getText(), transId, userEditor->getText());
 		post->setDate(date);
-		db.accountGet(accType, toId)->addPost(post);
+		toAcc->addPost(post);
 		valEditor->setText("0.00");
 		db.setDataChanged(true);
 	}
