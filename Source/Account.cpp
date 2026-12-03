@@ -117,6 +117,7 @@ void Account::removeChecked()
 		{
 			startVal += post->getValue();
 			postArr.remove(idx);
+			polluted_ = true;
 		}
 		else
 		{ // next
