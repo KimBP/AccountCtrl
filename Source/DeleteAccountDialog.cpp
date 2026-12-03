@@ -133,7 +133,6 @@ void DeleteAccountDialog::updateAccountCombo()
 	accountCombo->clear();
 	DataBase& db = SingletonDataBase::Instance();
 	DataBase::AccountType type = (typeCombo->getSelectedId() == 1 ? DataBase::RealAccount : DataBase::VirtualAccount);
-    int disabledCnt=0;
 	for(int i=0; i< db.size(type);i++)
     {
 		//accountCombo->addItem(db->accountGet(type,i)->nameGet(),i+1);
@@ -143,14 +142,13 @@ void DeleteAccountDialog::updateAccountCombo()
     		if (db.accountGet(type,i)->endValGet() != 0)
     		{
 				//accountCombo->setItemEnabled(i+1, false);
-				disabledCnt++;
     			continue;
     		}
     	}
     	accountCombo->addItem(db.accountGet(type,i)->nameGet(),i+1);
     }
    	accountCombo->setTextWhenNoChoicesAvailable(TRANS("No empty accounts to delete"));
-    if (disabledCnt != accountCombo->getNumItems())
+    if (accountCombo->getNumItems() > 0)
    	{
     	accountCombo->setText(TRANS("Select account to delete"));
     	okButton->setEnabled(true);
