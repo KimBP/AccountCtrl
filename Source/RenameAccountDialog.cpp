@@ -88,9 +88,17 @@ void RenameAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 		{
 			accId--; // Go from combo to db idx
 			// Check if new name is unique
-			String newName = newAccountName->getText();
+			String newName = newAccountName->getText().trim();
 			DataBase& db = SingletonDataBase::Instance();
-			if (newName != db.accountGet(type, accId)->nameGet())
+			if (newName.isEmpty())
+			{
+				AlertWindow::showMessageBox(AlertWindow::InfoIcon, TRANS("Empty name"),TRANS("Please enter a new account name"), "OK");
+			}
+			else if (newName == db.accountGet(type, accId)->nameGet())
+			{
+				terminate = true; // Name unchanged - nothing to do
+			}
+			else
 			{
 				bool clash = false;
 				for(int i=0; i < db.size(type); i++)
