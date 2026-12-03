@@ -85,6 +85,17 @@ void AccountView::updateBalance()
 	}
 }
 
+int AccountView::getIdealWidth() const
+{
+	if (table == 0)
+	{
+		return 0;
+	}
+	return table->getHeader().getTotalWidth()
+	     + 2 * table->getOutlineThickness()
+	     + table->getViewport()->getScrollBarThickness();  // room for a vertical scroll bar
+}
+
 void AccountView::paint(Graphics &g)
 {
 }

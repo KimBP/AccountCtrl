@@ -148,6 +148,7 @@ public:
 	virtual ~AccountView();
 
 	void updateBalance();
+	int getIdealWidth() const;   // Width that shows all columns
 
 	// ==============================================================================
 	// Overloads TableListBoxModel

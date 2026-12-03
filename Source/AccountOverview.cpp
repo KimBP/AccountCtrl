@@ -159,7 +159,11 @@ void AccountOverview::cellClicked(int row, int colId, const MouseEvent& e)
 		{
 			Options& options = SingletonOptions::Instance();
 			AccountView* accountView = new AccountView (acc,true,true,true);
-			accountView->setBounds(0,0,options.listWidthGet(), options.listHeightGet());
+			// Use the remembered size, but wide enough to show all columns,
+			// and never wider than the screen
+			const int maxWidth = Desktop::getInstance().getDisplays().getMainDisplay().userArea.getWidth() - 40;
+			const int width = jmin(jmax(options.listWidthGet(), accountView->getIdealWidth()), maxWidth);
+			accountView->setBounds(0,0,width, options.listHeightGet());
 	    	DialogWindow::showModalDialog(acc->nameGet(), accountView, this, Colour (0xffc1d0ff),true,true,true);
 	    	update=true;
 	    	options.listHeightSet(accountView->getHeight());
