@@ -11,8 +11,6 @@
 #include <fstream>
 
 DataBase::DataBase()
-: dataChanged(false)
-, prevFindAccount_(-1)
 {
 }
 
@@ -217,6 +215,25 @@ bool DataBase::load()
    		}
    	}
 
+	// Never hand out a transaction id that is already in use, e.g. when the
+	// file has no TransactionId entry
+	for (auto group : { &realAccounts, &virtAccounts })
+	{
+		for (int i = 0; i < group->size(); i++)
+		{
+			for(Account* acc : *group)
+			{
+				for (int p = 0; p < acc->size(); p++)
+				{
+					if (acc->postGet(p)->getTransId() >= transactionId)
+					{
+						transactionId = acc->postGet(p)->getTransId() + 1;
+					}
+				}
+			}
+		}
+	}
+
    	//DBG("Done loading");
 	return true;
 }
@@ -287,6 +304,10 @@ bool DataBase::save(String version)
 
 Account* DataBase::accountGet(AccountType accType,int index) const
 {
+	if (index < 0)
+	{
+		return NULL;
+	}
 	if (RealAccount == accType)
 	{
 		if (index < realAccounts.size())
