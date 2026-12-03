@@ -288,7 +288,8 @@ void AccountView::cellClicked(int row, int colId, const MouseEvent& e)
 	enum {
 		LIST_TRANSACTION=1,
 	};
-	if (e.mods.isRightButtonDown())
+	// Row 0 is the primo balance line - there is no post, so no transaction to list
+	if (e.mods.isRightButtonDown() && row > 0)
 	{
 		bool update=false;
 		PopupMenu m;
