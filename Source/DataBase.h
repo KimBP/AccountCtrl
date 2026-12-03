@@ -32,10 +32,10 @@ public:
 private:
 	OwnedArray<Account> realAccounts;
 	OwnedArray<Account> virtAccounts;
-    bool dataChanged;
-    unsigned int transactionId;
+    bool dataChanged{false};
+    unsigned int transactionId{1}; // Posts without a TransactionId are loaded with 0, so we start at 1
     String dataFile;
-    int prevFindAccount_;
+    int prevFindAccount_{-1};
 
     // Private constructors etc to avoid external creation and copying
 	DataBase();

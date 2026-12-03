@@ -108,9 +108,9 @@ bool NewPostCom::doPost(dateObj& date, unsigned int transId)
 	DataBase& db = SingletonDataBase::Instance();
 	Account* pAcc = db.accountGet(accType, accCombo->getSelectedId()-1);
 	int val = valEditor->getVal();
-	if (0 == val)
+	if (0 == val || 0 == pAcc)
 	{
-	  return false;
+	  return false; // Nothing to post, or no account selected
 	}
 	Post *post = new Post(val,descEditor->getText(), transId, userEditor->getText());
 	post->setDate(date);

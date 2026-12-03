@@ -70,8 +70,7 @@ void MainWindow::resized()
 //==============================================================================
 void MainWindow::closeButtonPressed()
 {
-    // When the user presses the close button, we'll tell the app to quit. This
-    // window will be deleted by our HelloWorldApplication::shutdown() method
-    //
-    JUCEApplication::quit();
+    // Route through systemRequestedQuit() so unsaved changes are handled
+    // exactly as for the File->Quit menu item.
+    JUCEApplication::getInstance()->systemRequestedQuit();
 }
