@@ -88,14 +88,22 @@ void AddAccountDialog::buttonClicked (Button* buttonThatWasClicked)
 	{
 		DataBase::AccountType accType = (typeCombo->getSelectedId() == 1 ? DataBase::RealAccount : DataBase::VirtualAccount);
 
-		String accountName = accNameEditor->getText();
+		String accountName = accNameEditor->getText().trim();
 
-		if (false == SingletonDataBase::Instance().accountCreate(accType, accountName))
+		if (accountName.isEmpty())
 		{
-			AlertWindow::showMessageBox(AlertWindow::NoIcon,
-										TRANS("Create account failed"),
-					                    TRANS("Something failed while creating the account"),
-					                    TRANS("OK"));
+			AlertWindow::showMessageBox(AlertWindow::InfoIcon,
+										TRANS("Empty name"),
+										TRANS("Please enter an account name"),
+										TRANS("OK"));
+		}
+		else if (false == SingletonDataBase::Instance().accountCreate(accType, accountName))
+		{
+			// accountCreate only fails when the name is already in use
+			AlertWindow::showMessageBox(AlertWindow::InfoIcon,
+										TRANS("Name clash"),
+										TRANS("An account with that name already exists"),
+										TRANS("OK"));
 		}
 		terminate = false;
 	}
