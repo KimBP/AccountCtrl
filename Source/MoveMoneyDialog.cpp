@@ -232,23 +232,31 @@ void MoveMoneyDialog::buttonClicked (Button* buttonThatWasClicked)
 		  return; // Do nothing
 		}
 
-		// Add post to fromAccount
 		DataBase& db = SingletonDataBase::Instance();
-		unsigned int transId = db.nextTransactionId();
-		Post *post = new Post(-1*val,descEditor->getText(), transId, userEditor->getText());
-		post->setDate(date);
 		int fromId = fromAccount->getSelectedId()-1;
 		if (accType == DataBase::VirtualAccount)
 		{
 			fromId -= db.size(DataBase::RealAccount);
 		}
+		int toId = toAccount->getSelectedId()-1;
+		if (fromId == toId)
+		{
+			AlertWindow::showMessageBox(AlertWindow::InfoIcon,
+										TRANS("Same account"),
+										TRANS("Money must be moved to a different account"),
+										TRANS("OK"));
+			return;
+		}
 
+		// Add post to fromAccount
+		unsigned int transId = db.nextTransactionId();
+		Post *post = new Post(-1*val,descEditor->getText(), transId, userEditor->getText());
+		post->setDate(date);
 		db.accountGet(accType, fromId)->addPost(post);
 
 		// Add post to toAccount
 		post = new Post(val,descEditor->getText(), transId, userEditor->getText());
 		post->setDate(date);
-		int toId = toAccount->getSelectedId()-1;
 		db.accountGet(accType, toId)->addPost(post);
 		valEditor->setText("0.00");
 		db.setDataChanged(true);
