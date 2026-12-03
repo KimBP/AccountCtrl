@@ -11,6 +11,7 @@
 #include "includes.h"
 #include "Valeur.h"
 #include "Account.h"
+#include "DataBase.h"
 
 class Budget :	public Component,
 				public TableListBoxModel,
@@ -30,7 +31,17 @@ private:
 		COL_SEP,
 		COL_OCT,
 		COL_NOV,
-		COL_DEC
+		COL_DEC,
+		COL_YEAR
+	};
+
+	// What kind of line a table row shows
+	enum RowKind {
+		ROW_REAL,      // a real account
+		ROW_REAL_SUM,  // sum of all real accounts
+		ROW_VIRT,      // a virtual account
+		ROW_VIRT_SUM,  // sum of all virtual accounts
+		ROW_DIFF       // real sum minus virtual sum
 	};
 
 	//==================================================================0
@@ -60,6 +71,30 @@ private:
 			rowId_ = rowId;
 			colId_ = colId;
 		}
+		// Show an amount; zero shows as an empty cell
+		void showVal(int val)
+		{
+			setVal(val, false);
+			if (0 == val)
+			{
+				clear();
+			}
+			alignRight();
+		}
+		// JUCE 3 TextEditor can't right-justify, so push the text right with
+		// the left indent. Must be called whenever the text or width changes.
+		void alignRight()
+		{
+			const Font font = getFont();
+			const int textWidth = roundToInt(font.getStringWidthFloat(getText().trimEnd()) + 0.5f)
+			                    + font.getStringWidth("  ");   // same right margin as Valeur::asString()
+			const int available = getWidth() - getBorder().getLeftAndRight() - 3; // TextEditor keeps 2px for the caret
+			setIndents(jmax(4, available - textWidth), 4);
+			TextEditor::resized();  // re-layout with the new indent
+			repaint();
+		}
+		void resized() override { alignRight(); }
+
 		void setRowNumber(int rowId) { rowId_ = rowId; }
 		int getRowNumber() const { return rowId_; }
 		void setColNumber(int colId) { colId_ = colId; }
@@ -91,7 +126,12 @@ public:
 	virtual void textEditorFocusLost (TextEditor &editor);
 
 private:
-	Account *getAccountFromRow(int rowNumber);
+	RowKind getRowKind(int rowNumber) const;
+	Account *getAccountFromRow(int rowNumber) const;
+	int groupSum(DataBase::AccountType accType, int monthIdx) const;
+	int cellValue(int rowNumber, int columnId) const;
+	void commitEdit(TextEditor &editor);
+	void refreshRowEditors(int rowNumber);
 
 private:
 	TableListBox *table;
