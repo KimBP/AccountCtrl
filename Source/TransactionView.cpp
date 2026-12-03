@@ -50,7 +50,7 @@ TransactionView::TransactionView(int transId)
 	// - Next/Prev
 	// - Cancel
 
-	setBounds(0,0,500, ( 1 + realPost_.size()+virtPost_.size() ) * buttonHeight + (groupCnt+1) * boundary);
+	setBounds(0,0,500, layout(false));
 	//centreWithSize(1000,400);
 	setVisible(true);
 	setAlwaysOnTop(true);
@@ -87,40 +87,42 @@ void TransactionView::buttonClicked (Button* buttonThatWasClicked)
 
 void TransactionView::resized()
 {
+	layout(true);
+}
 
-	DBG("Winsize: y: "+ String(getHeight() ) ) ;
-
-	int groupTransHeight = boundary + buttonHeight;
+int TransactionView::layout(bool apply)
+{
+	const int width = getWidth();
 	int yPos = boundary;
-	DBG("groupTransaction y:"+String(yPos) +" h: " + String(groupTransHeight));
-	groupTransaction_->setBounds(0,yPos,getWidth(), groupTransHeight);
-	yPos += boundary;
 
-	labelDiscrepancy_->setBounds(0,yPos, getWidth(), buttonHeight);
-	yPos += buttonHeight;
+	// Each group: a title strip (boundary), its rows, and padding at the bottom
+	// (boundary) so the last row clears the group's frame.
 
-	int groupRealHeight = realPost_.size()*buttonHeight + boundary;
-	yPos = boundary*2 + groupTransHeight;
-	DBG("groupReal y:"+String(yPos) + " h: "+ String(groupRealHeight));
-	groupReal_->setBounds(0,yPos, getWidth(), groupRealHeight);
-	yPos += boundary;
-	for(int i=0; i < realPost_.size(); i++)
+	// Transaction data: the discrepancy line
+	const int groupTransHeight = boundary + buttonHeight + boundary;
+	if (apply)
 	{
-		DBG("Post Real: y: "+String(yPos));
-		realPost_[i]->setBounds(0, yPos, getWidth(), buttonHeight );
-		yPos += buttonHeight;
+		groupTransaction_->setBounds(0, yPos, width, groupTransHeight);
+		labelDiscrepancy_->setBounds(0, yPos + boundary, width, buttonHeight);
+	}
+	yPos += groupTransHeight + boundary;
+
+	// Real and virtual posts
+	GroupComponent* groups[] = { groupReal_, groupVirt_ };
+	OwnedArray<PostView>* posts[] = { &realPost_, &virtPost_ };
+	for (int g = 0; g < 2; g++)
+	{
+		const int groupHeight = boundary + posts[g]->size() * buttonHeight + boundary;
+		if (apply)
+		{
+			groups[g]->setBounds(0, yPos, width, groupHeight);
+			for (int i = 0; i < posts[g]->size(); i++)
+			{
+				(*posts[g])[i]->setBounds(0, yPos + boundary + i * buttonHeight, width, buttonHeight);
+			}
+		}
+		yPos += groupHeight + boundary;
 	}
 
-	int groupVirtHeight = getHeight()-(groupCnt+1)*boundary-groupTransHeight-groupRealHeight;
-	yPos = boundary*3 + groupTransHeight + groupRealHeight;
-	DBG("groupVirt y:"+String(yPos) + " h: "+ String(groupVirtHeight));
-	groupVirt_->setBounds(0,yPos, getWidth(), groupVirtHeight);
-	yPos += boundary;
-	for(int i=0; i < virtPost_.size(); i++)
-	{
-		DBG("Post Virt: y: "+String(yPos));
-		virtPost_[i]->setBounds(0, yPos, getWidth(), buttonHeight );
-		yPos += buttonHeight;
-	}
-
+	return yPos;
 }
