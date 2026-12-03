@@ -96,6 +96,30 @@ int AccountView::getIdealWidth() const
 	     + table->getViewport()->getScrollBarThickness();  // room for a vertical scroll bar
 }
 
+bool AccountView::allChecked() const
+{
+	if (postHolderArr.size() == 0)
+	{
+		return false;
+	}
+	for (int i = 0; i < postHolderArr.size(); i++)
+	{
+		if (! postHolderArr[i]->post->isChecked())
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+void AccountView::checkAll(bool check)
+{
+	for (int i = 0; i < postHolderArr.size(); i++)
+	{
+		postHolderArr[i]->post->check(check);
+	}
+}
+
 void AccountView::paint(Graphics &g)
 {
 }
@@ -197,23 +221,25 @@ void AccountView::paintCell (	Graphics &g,
 
 Component *AccountView::refreshComponentForCell(int rowNumber, int columnId, bool isRowSelected, Component* existingComponentToUpdate)
 {
-	if (rowNumber != 0 && table)
+	// Row 0 (the primo balance line) gets a check-all box, but only when checks
+	// can be changed. Every other row shows its post's check mark.
+	if (table && columnId == COL_CHECK && (rowNumber != 0 || allowCheck_))
 	{
-		if (columnId == COL_CHECK)
-		{
-			PostHolder *postHolder = postHolderArr[rowNumber-1];
-			PostCheckButton *checkButton = static_cast<PostCheckButton*>(existingComponentToUpdate);
-			if (checkButton == 0)
-			{ // Component not yet created. Let's do that
-				checkButton = new PostCheckButton(postHolder->post, rowNumber);
-				checkButton->setClickingTogglesState(allowCheck_);
-				checkButton->addListener(this);
-			}
-			checkButton->setRowNumber(rowNumber);
-			checkButton->setToggleState(postHolder->post->isChecked(), dontSendNotification);
-			return checkButton;
+		Post *post = (rowNumber == 0 ? 0 : postHolderArr[rowNumber-1]->post);
+		PostCheckButton *checkButton = static_cast<PostCheckButton*>(existingComponentToUpdate);
+		if (checkButton == 0)
+		{ // Component not yet created. Let's do that
+			checkButton = new PostCheckButton(post, rowNumber);
+			checkButton->setClickingTogglesState(allowCheck_);
+			checkButton->addListener(this);
 		}
+		checkButton->setRowNumber(rowNumber);
+		checkButton->setToggleState(post ? post->isChecked() : allChecked(), dontSendNotification);
+		return checkButton;
 	}
+	// Rows are recycled, so this cell may still hold a button from another row.
+	// JUCE does not delete it for us when we return 0.
+	delete existingComponentToUpdate;
 	return 0;
 }
 
@@ -236,10 +262,19 @@ void AccountView::buttonClicked (Button* buttonThatWasClicked)
 	PostCheckButton* checkButton = static_cast<PostCheckButton*>(buttonThatWasClicked);
 	int rowNumber = checkButton->getRowNumber();
 
-	Post *post = postHolderArr[rowNumber-1]->post;
-	post->check(buttonThatWasClicked->getToggleState());
+	if (rowNumber == 0)
+	{
+		// Check-all box: ticks everything unless everything was already ticked
+		checkAll(buttonThatWasClicked->getToggleState());
+	}
+	else
+	{
+		Post *post = postHolderArr[rowNumber-1]->post;
+		post->check(buttonThatWasClicked->getToggleState());
+	}
 
 	account->pollute();
+	table->updateContent();   // refresh the check-all box, or all rows after check-all
 }
 
 void AccountView::cellClicked(int row, int colId, const MouseEvent& e)

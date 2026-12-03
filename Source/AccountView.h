@@ -166,6 +166,9 @@ public:
 	void paint(Graphics &g);
 	void resized();
 
+private:
+	bool allChecked() const;
+	void checkAll(bool check);
 
 };
 
