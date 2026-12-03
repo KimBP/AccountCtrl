@@ -1,0 +1,7 @@
+# Store and check out all text files with Unix (LF) line endings.
+# git detects binary files itself and leaves them alone.
+* text=auto eol=lf
+
+# Vendored third-party code is kept exactly as upstream ships it
+# (its Visual Studio .sln/.vcproj files are CRLF).
+yaml-cpp-0.2.5/** -text
