@@ -27,6 +27,10 @@ public:
 private:
 	String name;                // Name of account
 	OwnedArray<Post> postArr;   // Array containing all posts for this account
+	OwnedArray<Post> removedArr; // Posts removed by 'Remove checked'. Their value is
+	                             // already in startVal; they are kept only so a
+	                             // transaction can still be shown in full, until
+	                             // every post of the transaction has been removed.
 	int startVal;			// The value at the account without any posts
 	int endVal;				// The value when all post values are added to startVal
     bool   polluted_;           // True if account data have changed
@@ -54,6 +58,14 @@ public:
     const Post* FindPost(int transId, const Post* prevPost = 0) const;
 
     void removeChecked();
+
+    // Removed posts (transaction history only - not part of any balance)
+    int removedSize() const;
+    Post* removedGet(int index) const;
+    void addRemovedPost(Post *post);
+    // Deletes removed posts whose transaction has no active or checked post
+    // left (activeTransIds), and those without a transaction id (0).
+    void purgeRemoved(const SortedSet<unsigned int>& activeTransIds);
 
     bool isPolluted() const;
     void pollute();
