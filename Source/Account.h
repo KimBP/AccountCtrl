@@ -36,6 +36,7 @@ private:
     bool   polluted_;           // True if account data have changed
     int budget_[maxBudgetIdx];      // Holds a budget value for each month
     bool readDouble;
+    bool closed_{false};            // Deleted by the user; kept only for its removed posts
 
 public:
 	Account(bool readDouble);
@@ -57,7 +58,11 @@ public:
     Post *postGet(int index) const ;
     const Post* FindPost(int transId, const Post* prevPost = 0) const;
 
+    void checkAll();            // Checks every active post
     void removeChecked();
+
+    bool isClosed() const { return closed_; }
+    void setClosed(bool closed) { closed_ = closed; }
 
     // Removed posts (transaction history only - not part of any balance)
     int removedSize() const;

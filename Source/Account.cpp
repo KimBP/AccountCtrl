@@ -111,6 +111,15 @@ void Account::startValSet(int startVal)
 	polluted_ = true;
 }
 
+void Account::checkAll()
+{
+	for (int i = 0; i < postArr.size(); i++)
+	{
+		postArr[i]->check(true);
+	}
+	polluted_ = true;
+}
+
 void Account::removeChecked()
 {
 	int idx=0;
