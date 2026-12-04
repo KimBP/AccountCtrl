@@ -49,23 +49,27 @@ void Account::checkPost(Post *post) {
 
 const Post* Account::FindPost(int transId, const Post* prevPost) const
 {
+	// Active posts first, then removed ones, as one sequence
+	const int total = postArr.size() + removedArr.size();
 	int i = 0;
 	if (prevPost)
 	{ // First find index for prevPost
-		for (i = 0; i < postArr.size(); i++)
+		for (i = 0; i < total; i++)
 		{
-			if (postArr[i] == prevPost)
+			const Post* post = (i < postArr.size() ? postArr[i] : removedArr[i - postArr.size()]);
+			if (post == prevPost)
 			{
 				i++;
 				break;
 			}
 		}
 	}
-	for (; i < postArr.size(); i++)
+	for (; i < total; i++)
 	{
-		if (postArr[i]->getTransId() == transId)
+		const Post* post = (i < postArr.size() ? postArr[i] : removedArr[i - postArr.size()]);
+		if (post->getTransId() == transId)
 		{
-			return postArr[i];
+			return post;
 		}
 	}
 	return 0;
@@ -107,6 +111,15 @@ void Account::startValSet(int startVal)
 	polluted_ = true;
 }
 
+void Account::checkAll()
+{
+	for (int i = 0; i < postArr.size(); i++)
+	{
+		postArr[i]->check(true);
+	}
+	polluted_ = true;
+}
+
 void Account::removeChecked()
 {
 	int idx=0;
@@ -116,7 +129,9 @@ void Account::removeChecked()
 		if (post->isChecked())
 		{
 			startVal += post->getValue();
-			postArr.remove(idx);
+			postArr.remove(idx, false);   // keep it as transaction history
+			post->setRemoved(true);
+			removedArr.add(post);
 			polluted_ = true;
 		}
 		else
@@ -124,6 +139,36 @@ void Account::removeChecked()
 			idx++;
 		}
 		post = postArr[idx];
+	}
+}
+
+int Account::removedSize() const
+{
+	return removedArr.size();
+}
+
+Post* Account::removedGet(int index) const
+{
+	return removedArr[index];
+}
+
+void Account::addRemovedPost(Post *post)
+{
+	// Unlike addPost(): the value is already part of startVal
+	removedArr.add(post);
+	post->setAccount(this);
+	post->setRemoved(true);
+}
+
+void Account::purgeRemoved(const SortedSet<unsigned int>& activeTransIds)
+{
+	for (int i = removedArr.size() - 1; i >= 0; i--)
+	{
+		const unsigned int transId = removedArr[i]->getTransId();
+		if (transId == 0 || ! activeTransIds.contains(transId))
+		{
+			removedArr.remove(i);   // deletes the post
+		}
 	}
 }
 
@@ -215,6 +260,17 @@ YAML::Emitter& operator << (YAML::Emitter& emitter, Account* acc)
 			}
 		emitter << YAML::EndSeq;
 	}
+	if (acc->removedSize() > 0)
+	{
+		emitter << YAML::Key << "Removed";
+		emitter << YAML::Value;
+		emitter << YAML::BeginSeq;
+			for (int post = 0; post < acc->removedSize(); post++)
+			{
+				emitter << acc->removedGet(post);
+			}
+		emitter << YAML::EndSeq;
+	}
 	emitter << YAML::EndMap;
 	acc->unpollute();
 	return emitter;
@@ -263,6 +319,17 @@ void operator >> (const YAML::Node& node, Account* acc)
 			Post *post = new Post(acc->readDouble);
 			postNodes[i] >> post;
 			acc->addPost(post);
+		}
+	}
+	// Since file version 0.51. Older files simply don't have it.
+	if (node.FindValue("Removed"))
+	{
+		const YAML::Node& postNodes = node["Removed"];
+		for(unsigned int i=0; i < postNodes.size();i++)
+		{
+			Post *post = new Post(acc->readDouble);
+			postNodes[i] >> post;
+			acc->addRemovedPost(post);
 		}
 	}
 	acc->unpollute();

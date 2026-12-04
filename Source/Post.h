@@ -31,6 +31,8 @@ private:
 	dateObj date;		// Date of transaction
 	bool readDouble;    // Temporary - while converting data representation from double to int
 	unsigned int transId;  // Id of current transaction
+	bool removed_;      // Removed from its account; kept only as transaction history.
+	                    // Not stored per post: given by which list the post is in.
 
 public:
 	Post(bool readDouble=false);
@@ -54,6 +56,8 @@ public:
 	void setUser(String user);
 	void setDate(dateObj& date);
 	void setTransId(unsigned int transId);
+	bool isRemoved() const { return removed_; }
+	void setRemoved(bool removed) { removed_ = removed; }
 };
 
 

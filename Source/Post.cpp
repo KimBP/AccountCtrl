@@ -14,6 +14,7 @@ Post::Post(bool readDouble)
   ,value(0)
   ,readDouble(readDouble)
   ,transId(0)
+  ,removed_(false)
   ,acc(0)
 {
 
@@ -29,6 +30,7 @@ Post::Post(int val, String desc, unsigned int transId, String user, bool checked
 , user(user)
 , description(desc)
 , transId(transId)
+, removed_(false)
 , acc(0)
 {
 }

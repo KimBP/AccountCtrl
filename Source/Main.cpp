@@ -151,7 +151,7 @@ public:
 };
 
 int AccountCtrlApplication::major = 0;
-int AccountCtrlApplication::minor = 50;
+int AccountCtrlApplication::minor = 51;  // 0.51: removed posts kept per account under 'Removed'
 
 //==============================================================================
 // This macro creates the application's main() function..

@@ -28,8 +28,10 @@ class TransactionView : public Component
 
 	static const int buttonHeight = 30;
 	static const int boundary = 10;
-	static const int groupCnt = 3;
 
+	// Places all child components (when apply is true) and returns the
+	// height the layout needs. One function, so size and layout always agree.
+	int layout(bool apply);
 
 	// ==============================================================
 	// Component
