@@ -19,6 +19,17 @@ PostView::PostView(Post const *  post)
 	addAndMakeVisible(labelUser_ = new Label("User", post_->getUser() ) );
 	addAndMakeVisible(labelDesc_ = new Label("Desc", post_->getDesc() ) );
 	addAndMakeVisible(labelValue_ = new Label("Value", Valeur(post->getValue() ).asString()));
+
+	if (post_->isRemoved())
+	{
+		// Removed by 'Remove checked': shown as history only
+		labelDesc_->setText(post_->getDesc() + " " + TRANS("(removed)"), dontSendNotification);
+		Label* labels[] = { labelAccount_, labelUser_, labelDesc_, labelValue_ };
+		for (Label* label : labels)
+		{
+			label->setColour(Label::textColourId, Colours::grey);
+		}
+	}
 }
 
 PostView::~PostView() {
