@@ -20,6 +20,10 @@ PostView::PostView(Post const *  post)
 	addAndMakeVisible(labelDesc_ = new Label("Desc", post_->getDesc() ) );
 	addAndMakeVisible(labelValue_ = new Label("Value", Valeur(post->getValue() ).asString()));
 
+	if (post_->getAccount().isClosed())
+	{
+		labelAccount_->setText(post_->getAccount().nameGet() + " " + TRANS("(closed)"), dontSendNotification);
+	}
 	if (post_->isRemoved())
 	{
 		// Removed by 'Remove checked': shown as history only
