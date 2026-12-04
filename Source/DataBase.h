@@ -32,6 +32,10 @@ public:
 private:
 	OwnedArray<Account> realAccounts;
 	OwnedArray<Account> virtAccounts;
+	// Deleted ('closed') accounts. Hidden everywhere, but kept while they hold
+	// removed posts that other accounts' transactions still refer to.
+	OwnedArray<Account> closedRealAccounts;
+	OwnedArray<Account> closedVirtAccounts;
     bool dataChanged{false};
     unsigned int transactionId{1}; // Posts without a TransactionId are loaded with 0, so we start at 1
     String dataFile;
@@ -52,6 +56,9 @@ public:
 	int size(AccountType accType) const;
 
 	bool accountCreate(AccountType accType, String accountName, float startVal=0);
+	// Closes the account: all its posts are checked and removed (kept as
+	// transaction history), and the account is hidden. It is dropped for good
+	// once that history has been purged.
 	bool accountDelete(AccountType accType, String accountName);
 
 	bool load(); // Load database from file
@@ -70,6 +77,10 @@ public:
 
 private:
 	Account *getByName(OwnedArray<Account> &accArr,String accountName) const;
+
+	// Active accounts of a type followed by its closed ones
+	int allAccountsSize(AccountType accType) const;
+	Account* allAccountsGet(AccountType accType, int index) const;
 };
 
 #define SingletonDataBase SingletonHolder<DataBase, String>

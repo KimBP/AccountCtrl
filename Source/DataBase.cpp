@@ -55,28 +55,51 @@ bool DataBase::accountCreate(AccountType accType,String accountName, float start
 
 bool DataBase::accountDelete(AccountType accType, String accountName)
 {
-	Account *acc;
-	if (RealAccount == accType)
+	OwnedArray<Account>& accounts = (RealAccount == accType ? realAccounts : virtAccounts);
+	OwnedArray<Account>& closed   = (RealAccount == accType ? closedRealAccounts : closedVirtAccounts);
+
+	Account *acc = getByName(accounts, accountName);
+	if (acc == 0)
 	{
-		acc = getByName(realAccounts, accountName);
-		if (acc != 0)
-		{
-			realAccounts.removeObject(acc, true);
-			dataChanged = true;
-			return true;
-		}
+		return false;
+	}
+
+	// Same as 'check all' + 'Remove checked': posts become transaction history
+	acc->checkAll();
+	acc->removeChecked();
+
+	accounts.removeObject(acc, false);
+	if (acc->removedSize() > 0)
+	{
+		acc->setClosed(true);
+		closed.add(acc);
 	}
 	else
 	{
-		acc = getByName(virtAccounts, accountName);
-		if (acc != 0)
-		{
-			virtAccounts.removeObject(acc, true);
-			dataChanged = true;
-			return true;
-		}
+		delete acc;   // No posts: nothing to keep
 	}
-	return false;
+	dataChanged = true;
+	return true;
+}
+
+int DataBase::allAccountsSize(AccountType accType) const
+{
+	if (RealAccount == accType)
+	{
+		return realAccounts.size() + closedRealAccounts.size();
+	}
+	return virtAccounts.size() + closedVirtAccounts.size();
+}
+
+Account* DataBase::allAccountsGet(AccountType accType, int index) const
+{
+	const OwnedArray<Account>& accounts = (RealAccount == accType ? realAccounts : virtAccounts);
+	const OwnedArray<Account>& closed   = (RealAccount == accType ? closedRealAccounts : closedVirtAccounts);
+	if (index < accounts.size())
+	{
+		return accounts[index];
+	}
+	return closed[index - accounts.size()];
 }
 
 Account *DataBase::getByName(OwnedArray<Account> &accArr,String accountName) const
@@ -120,50 +143,27 @@ bool DataBase::isDataChanged() const
 
 const Post* DataBase::FindPost(AccountType accType, int transId, const Post* prevPost)
 {
+	// Searches active accounts, then closed ones (they hold transaction history)
 	const Post *post;
-	int i;
 	if (!prevPost)
 	{
 		prevFindAccount_ = -1;
 	}
-	if (RealAccount == accType)
-	{
-		if (prevPost)
-		{ // Try account it was found in
-			post = realAccounts[prevFindAccount_]->FindPost(transId, prevPost);
-			if(post)
-			{
-				return post;
-			}
-		}
-		for(int i=prevFindAccount_+1;i < realAccounts.size();i++)
+	else if (prevFindAccount_ >= 0)
+	{ // Try account it was found in
+		post = allAccountsGet(accType, prevFindAccount_)->FindPost(transId, prevPost);
+		if (post)
 		{
-			post = realAccounts[i]->FindPost(transId);
-			if(post)
-			{
-				prevFindAccount_ = i;
-				return post;
-			}
+			return post;
 		}
 	}
-	if (VirtualAccount == accType)
+	for (int i = prevFindAccount_+1; i < allAccountsSize(accType); i++)
 	{
-		if (prevPost)
-		{ // Try account it was found in
-			post = virtAccounts[prevFindAccount_]->FindPost(transId, prevPost);
-			if (post)
-			{
-				return post;
-			}
-		}
-		for(int i=prevFindAccount_+1;i < virtAccounts.size();i++)
+		post = allAccountsGet(accType, i)->FindPost(transId);
+		if (post)
 		{
-			post = virtAccounts[i]->FindPost(transId);
-			if (post)
-			{
-				prevFindAccount_ = i;
-				return post;
-			}
+			prevFindAccount_ = i;
+			return post;
 		}
 	}
 	// Coming here mean nothing found
@@ -213,12 +213,31 @@ bool DataBase::load()
 				}
 			}
    		}
+   		// Since file version 0.51: closed accounts, kept next to the active ones
+   		if(doc[i].FindValue("Closed"))
+   		{
+			const YAML::Node& accNodes = doc[i]["Closed"];
+			for(int j=0; j < accNodes.size();j++)
+			{
+				Account *acc = new Account(version < 0.42);
+				accNodes[j] >> acc;
+				acc->setClosed(true);
+				if (doc[i]["Type"]=="Real")
+				{
+					closedRealAccounts.add(acc);
+				}
+				else
+				{
+					closedVirtAccounts.add(acc);
+				}
+			}
+   		}
    	}
 
 	// Never hand out a transaction id that is already in use, e.g. when the
 	// file has no TransactionId entry. Removed posts count too: their
 	// transaction still exists as history.
-	for (auto group : { &realAccounts, &virtAccounts })
+	for (auto group : { &realAccounts, &virtAccounts, &closedRealAccounts, &closedVirtAccounts })
 	{
 		for (Account* acc : *group)
 		{
@@ -252,11 +271,22 @@ void DataBase::purgeRemoved()
 		}
 	}
 	// Removed posts of transactions that are no longer alive are history nobody needs
-	for (auto group : { &realAccounts, &virtAccounts })
+	for (auto group : { &realAccounts, &virtAccounts, &closedRealAccounts, &closedVirtAccounts })
 	{
 		for (Account* acc : *group)
 		{
 			acc->purgeRemoved(activeTransIds);
+		}
+	}
+	// A closed account with no history left can go for good
+	for (auto group : { &closedRealAccounts, &closedVirtAccounts })
+	{
+		for (int i = group->size() - 1; i >= 0; i--)
+		{
+			if ((*group)[i]->removedSize() == 0)
+			{
+				group->remove(i);
+			}
 		}
 	}
 }
@@ -283,12 +313,28 @@ bool DataBase::save(String version)
 	out << YAML::Value << "Real";
 	out << YAML::Key <<  "Accounts";
 	out << YAML::Value ;
-	if (realAccounts.size() > 0)
+	if (realAccounts.size() == 0)
+	{
+		// Empty list ("[]"). Writing no value at all breaks the output when
+		// another key (Closed) follows.
+		out << YAML::Flow << YAML::BeginSeq << YAML::EndSeq;
+	}
+	else
 	{
 		out << YAML::BeginSeq;
 		for (int acc = 0; acc < realAccounts.size(); acc++)
 		{
 			out << realAccounts[acc];
+		}
+		out << YAML::EndSeq;
+	}
+	if (closedRealAccounts.size() > 0)
+	{
+		out << YAML::Key << "Closed";
+		out << YAML::Value << YAML::BeginSeq;
+		for (int acc = 0; acc < closedRealAccounts.size(); acc++)
+		{
+			out << closedRealAccounts[acc];
 		}
 		out << YAML::EndSeq;
 	}
@@ -300,12 +346,28 @@ bool DataBase::save(String version)
 
 	out << YAML::Key <<  "Accounts";
 	out << YAML::Value ;
-	if (virtAccounts.size() > 0)
+	if (virtAccounts.size() == 0)
+	{
+		// Empty list ("[]"). Writing no value at all breaks the output when
+		// another key (Closed) follows.
+		out << YAML::Flow << YAML::BeginSeq << YAML::EndSeq;
+	}
+	else
 	{
 		out << YAML::BeginSeq;
 		for (int acc = 0; acc < virtAccounts.size(); acc++)
 		{
 			out << virtAccounts[acc];
+		}
+		out << YAML::EndSeq;
+	}
+	if (closedVirtAccounts.size() > 0)
+	{
+		out << YAML::Key << "Closed";
+		out << YAML::Value << YAML::BeginSeq;
+		for (int acc = 0; acc < closedVirtAccounts.size(); acc++)
+		{
+			out << closedVirtAccounts[acc];
 		}
 		out << YAML::EndSeq;
 	}
