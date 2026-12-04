@@ -71,9 +71,18 @@ void MainComponent::resized()
 							  getHeight() -3*boundary-buttonHeight);
 
     int overViewHeightTot = (getHeight() - 4*boundary - unboundHeigth);
-    DataBase& db = SingletonDataBase::Instance();
-    int accountsTotal = db.size(DataBase::RealAccount)+db.size(DataBase::VirtualAccount)+6 ;// For balance and borders
-    int heightReal = overViewHeightTot * (db.size(DataBase::RealAccount)+3)/accountsTotal;
+    const int idealReal = accountOverviewMbr->getIdealHeight();
+    const int idealVirt = virtAccountOverviewMbr->getIdealHeight();
+    const int idealTot = idealReal + idealVirt;
+    int heightReal;
+    if (overViewHeightTot >= idealTot)
+    {   // Room for all: each list gets what it needs, extra space shared proportionally
+        heightReal = idealReal + (overViewHeightTot - idealTot) * idealReal / idealTot;
+    }
+    else
+    {   // Not enough room: scroll bars are unavoidable, split proportionally
+        heightReal = overViewHeightTot * idealReal / idealTot;
+    }
 
     accountOverviewMbr->setBounds (boundary, boundary, overViewWidth, heightReal);
     virtAccountOverviewMbr->setBounds (boundary, boundary*2+heightReal, overViewWidth, overViewHeightTot-heightReal);
@@ -356,6 +365,34 @@ bool MainComponent::perform(const InvocationInfo& info)
 }
 
 
+void MainComponent::growToShowAllAccounts()
+{
+    const int needed = accountOverviewMbr->getIdealHeight()
+                     + virtAccountOverviewMbr->getIdealHeight()
+                     + 4*boundary + unboundHeigth;
+    const int missing = needed - getHeight();
+    if (missing <= 0 || mainWindow == 0)
+        return;
+
+    // Keep the whole window, including its frame, on the screen
+    const Rectangle<int> screen = Desktop::getInstance().getDisplays()
+                                      .getDisplayContaining(mainWindow->getScreenBounds().getCentre()).userArea;
+    int frame = 40; // Guess for title bar and border when the window manager hasn't told us
+    if (ComponentPeer* peer = mainWindow->getPeer())
+        if (peer->getFrameSize().getTopAndBottom() > 0)
+            frame = peer->getFrameSize().getTopAndBottom();
+    const int maxHeight = screen.getHeight() - frame;
+
+    const int newHeight = jmin(mainWindow->getHeight() + missing, maxHeight);
+    if (newHeight <= mainWindow->getHeight())
+        return;
+
+    // Move the window up if growing would push it below the screen
+    const int y = jmax(screen.getY() + frame,
+                       jmin(mainWindow->getY(), screen.getBottom() - newHeight));
+    mainWindow->setBounds(mainWindow->getX(), y, mainWindow->getWidth(), newHeight);
+}
+
 //==============================================================================
 ComponentBoundsConstrainer *const MainComponent::getConstrains()
 {
@@ -369,6 +406,8 @@ void MainComponent::update()
 {
 	accountOverviewMbr->update();
 	virtAccountOverviewMbr->update();
+	growToShowAllAccounts();
+	resized();
 	updateComboAccount();
 	comboBoxChanged(comboAccountMbr);
 	DataBase& db = SingletonDataBase::Instance();

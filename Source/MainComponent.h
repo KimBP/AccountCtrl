@@ -37,6 +37,10 @@ public:
     void paint (Graphics& g);
     void resized();
 
+    // Make the window tall enough to show all accounts without scroll bars,
+    // as far as the screen allows. Never shrinks the window.
+    void growToShowAllAccounts();
+
     //==============================================================================
     // ComboBoxListener overrides
     void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
@@ -99,7 +103,7 @@ private:
 	static const int boundary = 10;
 	static const int buttonWidth = 80;
 	static const int buttonHeight = 30;
-	static const int overViewWidth = 250;
+	static const int overViewWidth = 320;
 	static const int comboWidth = 200;
 	static const int unboundHeigth = 50;
 

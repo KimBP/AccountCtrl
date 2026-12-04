@@ -56,6 +56,9 @@ public:
 	int getNumRows();
 	void resized();
 
+	// Height needed to show every account without a scroll bar
+	int getIdealHeight();
+
 	void paintRowBackground (	Graphics& g,
 								int rowNumber,
 								int width,
