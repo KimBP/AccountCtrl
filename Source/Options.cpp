@@ -21,7 +21,12 @@ Options::Options()
   , optionsChanged_(false)
   , colour_(Colour (0xffc1d0ff))
 {
+	const bool migrate = ! optionsFile().existsAsFile() && legacyOptionsFile().existsAsFile();
 	load();
+	if (migrate)
+	{
+		save(); // Copy old settings to the new location
+	}
 	if (dataFileName_.isEmpty())
 	{
 		DBG("Hard coding data file to data.yml");
@@ -89,8 +94,14 @@ Colour Options::colourGet() const {return colour_;}
 void Options::markNotChanged() {optionsChanged_ = false;}
 bool Options::load()
 {
-    // Output emitter to file (and std out)
-	std::ifstream fin(resourseFileName.toUTF8()) ;
+	File file = optionsFile();
+	if (! file.existsAsFile())
+	{
+		file = legacyOptionsFile();
+		if (! file.existsAsFile())
+			return false;
+	}
+	std::ifstream fin(file.getFullPathName().toUTF8()) ;
 
     YAML::Parser parser(fin);
     YAML::Node doc;
@@ -165,17 +176,17 @@ bool Options::save(int version)
 		out << YAML::Key << "Language";
 		out << YAML::Value << translationFileName_.toUTF8();
 	}
-	String txx(CharPointer_UTF8 ("Bøndergaard"));
-	out << YAML::Key << "Test";
-	out << YAML::Value << txx.toUTF8();
 	out << YAML::EndMap;
 	out << YAML::EndSeq;
 
-    // Output emitter to file (and std out)
-	std::cout << out.c_str() << std::endl;
-	std::ofstream fout(resourseFileName.toUTF8()) ;
+	const File file = optionsFile();
+	if (file.getParentDirectory().createDirectory().failed())
+		return false;
+	std::ofstream fout(file.getFullPathName().toUTF8()) ;
 	fout << out.c_str()  << std::endl;
 	fout.close();
+	if (! fout)
+		return false;
 	optionsChanged_ = false;
 
 	return true;
@@ -185,7 +196,21 @@ bool Options::save(int version)
 /*
  *  Static data
  */
-const String Options::resourseFileName = String ("res/.accCtrl.res");
+File Options::optionsFile()
+{
+	File configDir;
+	const String xdg = SystemStats::getEnvironmentVariable("XDG_CONFIG_HOME", String::empty);
+	if (File::isAbsolutePath(xdg))
+		configDir = File(xdg);
+	else
+		configDir = File("~/.config");
+	return configDir.getChildFile("AccountCtrl").getChildFile("accCtrl.res");
+}
+
+File Options::legacyOptionsFile()
+{
+	return File::getCurrentWorkingDirectory().getChildFile("res/.accCtrl.res");
+}
 
 /*
 Options& Options::Instance()

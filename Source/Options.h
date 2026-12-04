@@ -53,7 +53,11 @@ private:
 
 	Options(const Options&);
 	Options& operator=(const Options&);
-	static const String resourseFileName;
+	// ~/.config/AccountCtrl/accCtrl.res (or $XDG_CONFIG_HOME/AccountCtrl/...)
+	static File optionsFile();
+	// Where older versions kept it, relative to the working directory.
+	// Only read, and only if optionsFile() does not exist yet.
+	static File legacyOptionsFile();
 
 	// Demand from SingletonHolder
 	static Options* Create() {
