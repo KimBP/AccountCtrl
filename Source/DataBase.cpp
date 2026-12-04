@@ -216,20 +216,19 @@ bool DataBase::load()
    	}
 
 	// Never hand out a transaction id that is already in use, e.g. when the
-	// file has no TransactionId entry
+	// file has no TransactionId entry. Removed posts count too: their
+	// transaction still exists as history.
 	for (auto group : { &realAccounts, &virtAccounts })
 	{
-		for (int i = 0; i < group->size(); i++)
+		for (Account* acc : *group)
 		{
-			for(Account* acc : *group)
+			for (int p = 0; p < acc->size(); p++)
 			{
-				for (int p = 0; p < acc->size(); p++)
-				{
-					if (acc->postGet(p)->getTransId() >= transactionId)
-					{
-						transactionId = acc->postGet(p)->getTransId() + 1;
-					}
-				}
+				transactionId = jmax(transactionId, acc->postGet(p)->getTransId() + 1);
+			}
+			for (int p = 0; p < acc->removedSize(); p++)
+			{
+				transactionId = jmax(transactionId, acc->removedGet(p)->getTransId() + 1);
 			}
 		}
 	}
@@ -238,8 +237,34 @@ bool DataBase::load()
 	return true;
 }
 
+void DataBase::purgeRemoved()
+{
+	// A transaction is still alive while any of its posts is active or checked
+	SortedSet<unsigned int> activeTransIds;
+	for (auto group : { &realAccounts, &virtAccounts })
+	{
+		for (Account* acc : *group)
+		{
+			for (int p = 0; p < acc->size(); p++)
+			{
+				activeTransIds.add(acc->postGet(p)->getTransId());
+			}
+		}
+	}
+	// Removed posts of transactions that are no longer alive are history nobody needs
+	for (auto group : { &realAccounts, &virtAccounts })
+	{
+		for (Account* acc : *group)
+		{
+			acc->purgeRemoved(activeTransIds);
+		}
+	}
+}
+
 bool DataBase::save(String version)
 {
+	purgeRemoved();
+
 	YAML::Emitter out;
 	out << YAML::BeginSeq;
 

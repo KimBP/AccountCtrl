@@ -56,6 +56,7 @@ public:
 
 	bool load(); // Load database from file
 	bool save(String version); // Save database to file
+	void purgeRemoved();       // Drop removed posts of fully removed transactions (done by save)
 
 	Account* accountGet(AccountType accType, int index) const;
 	int accountGroupBalance(AccountType accType) const;
