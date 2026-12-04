@@ -49,6 +49,7 @@ MainWindow::MainWindow()
 	setResizable(true, true);
 	setConstrainer(contentComponent->getConstrains());
 	setUsingNativeTitleBar(true);
+	contentComponent->growToShowAllAccounts();
 }
 
 
