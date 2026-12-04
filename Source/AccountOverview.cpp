@@ -35,11 +35,21 @@ AccountOverview::~AccountOverview() {
 	deleteAndZero(balanceLabel);
 }
 
+static const int balanceHeight = 20;
+static const int boundary = 20;
+
+int AccountOverview::getIdealHeight()
+{
+	// Mirrors the layout in resized(): group frame, table, balance label
+	return 2*boundary + balanceHeight
+			+ table->getHeaderHeight()
+			+ getNumRows() * table->getRowHeight()
+			+ 2*table->getOutlineThickness();
+}
+
 void AccountOverview::resized()
 {
-	static const int balanceHeight = 20;
-	static const int boundary = 20;
-	static const int balanceWidth = 75;
+	static const int balanceWidth = 110;
 	int nameWidth = getWidth()-balanceWidth -2*boundary;
 	int scrollbarWidth = 0;
 	groupComponent->setBounds(0,0,getWidth(),getHeight());
