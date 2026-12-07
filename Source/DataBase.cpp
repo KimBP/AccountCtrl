@@ -240,6 +240,83 @@ bool DataBase::isTransactionEditable(unsigned int transId) const
 	return diff == 0;
 }
 
+bool DataBase::applyTransactionEdit(unsigned int transId, const dateObj& date, const Array<PostEdit>& edits)
+{
+	if (! isTransactionEditable(transId))
+	{
+		return false;
+	}
+
+	// Every current post must be accounted for, and the result must balance
+	Array<Post*> current;
+	transactionPosts(RealAccount, transId, current);
+	transactionPosts(VirtualAccount, transId, current);
+	int diff = 0;
+	for (int i = 0; i < edits.size(); i++)
+	{
+		const PostEdit& edit = edits.getReference(i);
+		if (edit.post != 0 && ! current.contains(edit.post))
+		{
+			jassertfalse; // Not a post of this transaction
+			return false;
+		}
+		current.removeFirstMatchingValue(edit.post);
+		if (edit.account != 0)
+		{
+			diff += (edit.accType == RealAccount ? edit.value : -edit.value);
+		}
+	}
+	if (current.size() != 0 || diff != 0)
+	{
+		return false;
+	}
+
+	dateObj postDate(date);
+	for (int i = 0; i < edits.size(); i++)
+	{
+		const PostEdit& edit = edits.getReference(i);
+		const bool keep = (edit.value != 0 && edit.account != 0);
+		Post* post = edit.post;
+		if (post == 0)
+		{
+			if (! keep)
+			{
+				continue;
+			}
+			post = new Post(edit.value, edit.desc, transId, edit.user);
+			post->setDate(postDate);
+			edit.account->addPost(post);
+			continue;
+		}
+		Account* oldAcc = &post->getAccount();
+		if (! keep)
+		{
+			oldAcc->deletePost(post);
+			continue;
+		}
+		if (edit.account != oldAcc)
+		{
+			oldAcc->releasePost(post);
+			post->setValue(edit.value);
+			edit.account->addPost(post);
+		}
+		else
+		{
+			// Kept in place, so the account's list keeps its order
+			oldAcc->setPostValue(post, edit.value);
+		}
+		post->setUser(edit.user);
+		post->setDesc(edit.desc);
+		post->setDate(postDate);
+	}
+	dataChanged = true;
+
+	// Posts may have been deleted: views holding them must reload now,
+	// before anything repaints
+	listeners.call(&Listener::postsChanged);
+	return true;
+}
+
 bool DataBase::load()
 {
     std::ifstream fin(dataFile.toUTF8());

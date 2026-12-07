@@ -27,6 +27,26 @@ public:
 		VirtualAccount
 	} AccountType ;
 
+	// One post of an edited transaction, as it should end up
+	struct PostEdit
+	{
+		AccountType accType;
+		Post*    post;     // The existing post, or 0 for a new one
+		Account* account;  // The account it belongs in
+		int      value;    // 0 (or no account) deletes the post
+		String   user;
+		String   desc;
+	};
+
+	// Told when posts were changed or deleted, e.g. by editing a transaction.
+	// Called synchronously: anyone holding Post pointers must drop them.
+	class Listener
+	{
+	public:
+		virtual ~Listener() {}
+		virtual void postsChanged() = 0;
+	};
+
 	//static DataBase& Instance(String dataFile = T(""));
 
 private:
@@ -40,6 +60,7 @@ private:
     unsigned int transactionId{1}; // Posts without a TransactionId are loaded with 0, so we start at 1
     String dataFile;
     int prevFindAccount_{-1};
+    ListenerList<Listener> listeners;
 
     // Private constructors etc to avoid external creation and copying
 	DataBase();
@@ -82,6 +103,14 @@ public:
 	bool isTransactionOpen(unsigned int transId) const;
 	// Open, and its real and virtual posts add up to the same amount
 	bool isTransactionEditable(unsigned int transId) const;
+	// Replaces the posts of an editable transaction with edits: existing posts
+	// are updated in place (or deleted), new ones added. Every post of the
+	// transaction must be in edits, and real and virtual must balance;
+	// otherwise nothing is changed and false is returned. Listeners are told.
+	bool applyTransactionEdit(unsigned int transId, const dateObj& date, const Array<PostEdit>& edits);
+
+	void addListener(Listener* listener)    { listeners.add(listener); }
+	void removeListener(Listener* listener) { listeners.remove(listener); }
 
 private:
 	Account *getByName(OwnedArray<Account> &accArr,String accountName) const;
