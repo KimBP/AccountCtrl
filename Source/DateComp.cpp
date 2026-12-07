@@ -98,6 +98,28 @@ dateObj& DateComp::getDate()
 	return date_;
 }
 
+void DateComp::setDate(const dateObj& date)
+{
+	date_.setDate(date.getDate());
+
+	// The year list may need to grow to hold the year
+	const int year = date_.getYear();
+	const int first = jmin(yearOffset, year);
+	const int last = jmax(yearOffset + yearCombo->getNumItems() - 1, year);
+	if (first != yearOffset || last != yearOffset + yearCombo->getNumItems() - 1)
+	{
+		yearOffset = first;
+		yearCombo->clear(dontSendNotification);
+		for (int y = first; y <= last; y++)
+		{
+			yearCombo->addItem(String(y), y + 1 - yearOffset);
+		}
+	}
+	yearCombo->setSelectedId(year + 1 - yearOffset, dontSendNotification);
+	monthCombo->setSelectedId(date_.getMonth(), dontSendNotification);
+	dayCombo->setSelectedId(date_.getDay(), dontSendNotification);
+	updateDays();
+}
 
 void DateComp::updateDays()
 {

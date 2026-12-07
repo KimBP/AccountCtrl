@@ -40,6 +40,7 @@ public:
 	void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
 	String getDateStr();
 	dateObj& getDate();
+	void setDate(const dateObj& date);
 
 private:
 	void updateDays();
