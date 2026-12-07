@@ -11,7 +11,7 @@
 
 
 
-NewPostDialog::NewPostDialog()
+NewPostDialog::NewPostDialog(unsigned int editTransId)
   : addButton(0)
   , endButton(0)
   , realSection(0)
@@ -20,11 +20,13 @@ NewPostDialog::NewPostDialog()
   , dateComp(0)
   , mirroredRealTotal(0)
   , focusGiven(false)
+  , editTransId(editTransId)
 {
-	addAndMakeVisible(addButton = new TextButton(TRANS("Add"),"addButton"));
+	const bool editing = (editTransId != 0);
+	addAndMakeVisible(addButton = new TextButton(editing ? TRANS("Save") : TRANS("Add"),"addButton"));
 	addButton->addListener(this);
 
-	addAndMakeVisible(endButton = new TextButton(TRANS("End"),"endButton"));
+	addAndMakeVisible(endButton = new TextButton(editing ? TRANS("Cancel") : TRANS("End"),"endButton"));
 	endButton->addListener(this);
 
 	addAndMakeVisible(realSection = new PostSection(DataBase::RealAccount, TRANS("Real accounts"), 1));
@@ -36,6 +38,26 @@ NewPostDialog::NewPostDialog()
 	addAndMakeVisible(balanceLabel = new Label("balance", String::empty));
 
 	addAndMakeVisible(dateComp = new DateComp());
+
+	if (editing)
+	{
+		DataBase& db = SingletonDataBase::Instance();
+		Array<Post*> realPosts, virtPosts;
+		db.transactionPosts(DataBase::RealAccount, editTransId, realPosts);
+		db.transactionPosts(DataBase::VirtualAccount, editTransId, virtPosts);
+		realSection->loadPosts(realPosts);
+		virtSection->loadPosts(virtPosts);
+		if (realPosts.size() > 0)
+		{
+			dateComp->setDate(realPosts[0]->getDate());
+		}
+		else if (virtPosts.size() > 0)
+		{
+			dateComp->setDate(virtPosts[0]->getDate());
+		}
+		// A single virtual row that matches the real side keeps following it
+		mirroredRealTotal = realSection->getTotal();
+	}
 
 	updateBalance();
 	centreWithSize(dialogWidth, getIdealHeight());
@@ -96,6 +118,11 @@ void NewPostDialog::updateBalance()
 	                      + "     " + TRANS("Difference") + " " + Valeur(diff).asString(),
 	                      dontSendNotification);
 	balanceLabel->setColour(Label::textColourId, diff == 0 ? Colours::black : Colours::red);
+	// An edited transaction must stay balanced
+	if (editTransId != 0)
+	{
+		addButton->setEnabled(diff == 0);
+	}
 }
 
 // ==============================================================
@@ -104,20 +131,23 @@ void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
 {
 	if (addButton == buttonThatWasClicked)
 	{
-		const int diff = realSection->getTotal() - virtSection->getTotal();
-		if (diff != 0)
-		{
-			const bool postAnyway = AlertWindow::showOkCancelBox(AlertWindow::WarningIcon,
-					TRANS("Real and virtual don't balance"),
-					TRANS("The difference is") + " " + Valeur(diff).asString() + ".\n"
-					+ TRANS("Post anyway?"),
-					TRANS("Post"), TRANS("Cancel"), this);
-			if (!postAnyway)
-			{
-				return;
-			}
-		}
 		dateObj& date = dateComp->getDate();
+		if (editTransId != 0)
+		{
+			Array<DataBase::PostEdit> edits;
+			realSection->collectEdits(edits);
+			virtSection->collectEdits(edits);
+			// Refused if unbalanced (Save is disabled then anyway)
+			if (SingletonDataBase::Instance().applyTransactionEdit(editTransId, date, edits))
+			{
+				closeDialog();
+			}
+			return;
+		}
+		if (!confirmBalance())
+		{
+			return;
+		}
 		unsigned int transId = SingletonDataBase::Instance().nextTransactionId();
 		realSection->doPost(date, transId);
 		virtSection->doPost(date, transId);
@@ -132,12 +162,30 @@ void NewPostDialog::buttonClicked (Button* buttonThatWasClicked)
 	}
 	else if (endButton == buttonThatWasClicked)
 	{
-    	DialogWindow* dw = findParentComponentOfClass<DialogWindow>();
+		closeDialog();
+	}
+}
 
-        if (dw != 0)
-        {
-			dw->exitModalState (1234);
-        }
+bool NewPostDialog::confirmBalance()
+{
+	const int diff = realSection->getTotal() - virtSection->getTotal();
+	if (diff == 0)
+	{
+		return true;
+	}
+	return AlertWindow::showOkCancelBox(AlertWindow::WarningIcon,
+			TRANS("Real and virtual don't balance"),
+			TRANS("The difference is") + " " + Valeur(diff).asString() + ".\n"
+			+ TRANS("Post anyway?"),
+			TRANS("Post"), TRANS("Cancel"), this);
+}
+
+void NewPostDialog::closeDialog()
+{
+	DialogWindow* dw = findParentComponentOfClass<DialogWindow>();
+	if (dw != 0)
+	{
+		dw->exitModalState (1234);
 	}
 }
 

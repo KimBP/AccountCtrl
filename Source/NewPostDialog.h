@@ -31,6 +31,8 @@ private:
 	// row still holds this value it follows the real side automatically.
 	int          mirroredRealTotal;
 	bool 		 focusGiven;
+	// Id of the transaction being edited; 0 when adding new posts
+	unsigned int editTransId;
 
 	static const int dialogWidth = 800;
 	static const int buttonWidth = 80;
@@ -39,9 +41,13 @@ private:
 
 	int  getIdealHeight() const;
 	void updateBalance();
+	bool confirmBalance(); // Asks whether to go on if real and virtual differ
+	void closeDialog();
 
 public:
-	NewPostDialog();
+	// With a transaction id the dialog edits that transaction: its posts
+	// are loaded, and 'Save' replaces them with the rows
+	explicit NewPostDialog(unsigned int editTransId = 0);
 	virtual ~NewPostDialog();
 
 	// ==============================================================

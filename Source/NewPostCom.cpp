@@ -16,6 +16,7 @@ NewPostCom::NewPostCom(DataBase::AccountType accType)
   , newPostComListener(0)
   , userEditor(0)
   , val(0)
+  , origPost(0)
 {
 	addAndMakeVisible(valEditor = new ValeurEditor("valEditor"));
 	valEditor->setMultiLine(false);
@@ -143,6 +144,36 @@ bool NewPostCom::doPost(dateObj& date, unsigned int transId)
 	valEditor->setVal(0);
 	db.setDataChanged(true);
 	return true;
+}
+
+void NewPostCom::loadPost(Post* post)
+{
+	origPost = post;
+	DataBase& db = SingletonDataBase::Instance();
+	for (int i = 0; i < db.size(accType); i++)
+	{
+		if (db.accountGet(accType, i) == &post->getAccount())
+		{
+			accCombo->setSelectedId(i + 1, dontSendNotification);
+			break;
+		}
+	}
+	userEditor->setText(post->getUser(), false);
+	descEditor->setText(post->getDesc(), false);
+	val = post->getValue();
+	valEditor->setVal(val);
+}
+
+DataBase::PostEdit NewPostCom::getEdit() const
+{
+	DataBase::PostEdit edit;
+	edit.accType = accType;
+	edit.post    = origPost;
+	edit.account = SingletonDataBase::Instance().accountGet(accType, accCombo->getSelectedId()-1);
+	edit.value   = valEditor->getVal();
+	edit.user    = userEditor->getText();
+	edit.desc    = descEditor->getText();
+	return edit;
 }
 
 // ==============================================================

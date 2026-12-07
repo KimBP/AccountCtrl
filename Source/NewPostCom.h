@@ -51,6 +51,7 @@ private:
 
 	DataBase::AccountType accType;
 	int val;
+	Post* origPost; // The existing post this row edits, if any
 
 public:
 	NewPostCom(DataBase::AccountType accType);
@@ -75,6 +76,12 @@ public:
 	void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
 
 	bool doPost(dateObj& date, unsigned int transId);
+
+	// Fill the row from an existing post, to edit it
+	void loadPost(Post* post);
+	Post* getOrigPost() const { return origPost; }
+	// The row as an edit of the loaded post, or of a new one if none
+	DataBase::PostEdit getEdit() const;
 	int getVal();
 
 	// ==============================================================
