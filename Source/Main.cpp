@@ -10,6 +10,7 @@
 */
 
 #include "includes.h"
+#include <iostream>
 #include "MainComponent.h"
 #include "DataBase.h"
 #include "MainWindow.h"
@@ -32,6 +33,27 @@ class AccountCtrlApplication : public JUCEApplication
 
 	// Local components
 	MainWindow* mainWindow;
+
+	// The file given with --data, as an absolute path, or empty if none
+	static String dataFileFromCommandLine()
+	{
+		const StringArray args = getCommandLineParameterArray();
+		String name;
+		for (int i = 0; i < args.size(); i++)
+		{
+			if (args[i] == "--data" && i + 1 < args.size())
+				name = args[++i];
+			else if (args[i].startsWith("--data="))
+				name = args[i].fromFirstOccurrenceOf("=", false, false);
+		}
+		if (name.isEmpty())
+			return String::empty;
+
+		const File file = File::getCurrentWorkingDirectory().getChildFile(name);
+		if (! file.existsAsFile())
+			std::cerr << "Data file " << file.getFullPathName() << " does not exist - starting empty" << std::endl;
+		return file.getFullPathName();
+	}
 
 public:
     //==============================================================================
@@ -57,12 +79,21 @@ public:
     	// Read resourse file
     	Options & options = SingletonOptions::Instance();
 
+        // --data <file> (or --data=<file>) uses another data file for this run only,
+        // e.g. for testing. It is not stored in the options.
+        const String dataOverride = dataFileFromCommandLine();
+        const String dataFile = dataOverride.isNotEmpty() ? dataOverride : options.dataFileGet();
+
     	// Fetch data or initialize empty database
-    	DataBase& db = SingletonDataBase::Instance(options.dataFileGet());
-    	//db = new DataBase(options->dataFileGet());
+        SingletonDataBase::Instance(dataFile);
 
         // just create the main window...
     	mainWindow = new MainWindow();
+        if (dataOverride.isNotEmpty())
+        {
+            // Make it obvious that this is not the usual data
+            mainWindow->setName(mainWindow->getName() + " - " + dataOverride);
+        }
 
         /*  ..and now return, which will fall into to the main event
             dispatch loop, and this will run until something calls

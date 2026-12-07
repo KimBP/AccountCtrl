@@ -51,6 +51,7 @@ add_executable(AccountCtrl
     Source/NewPostDialog.cpp
     Source/Options.cpp
     Source/Post.cpp
+    Source/PostSection.cpp
     Source/PostView.cpp
     Source/RenameAccountDialog.cpp
     Source/TransactionView.cpp
@@ -58,12 +59,24 @@ add_executable(AccountCtrl
 
 target_link_libraries(AccountCtrl PRIVATE juce yaml-cpp)
 
-# The app reads res/.accCtrl.res and data.yml relative to the current working
-# directory, so `cmake --build build --target run` starts it from the
-# repository root.
+# `cmake --build build --target run` builds and starts the app from the
+# repository root with the data file below (passed as --data, so the DataFile
+# in the user's settings is not used). Set it to an empty string to use the
+# DataFile from the settings instead.
+set(ACCOUNTCTRL_RUN_DATA "${PROJECT_SOURCE_DIR}/data.yml" CACHE STRING
+    "Data file the run target starts AccountCtrl with (empty: use the settings' DataFile)")
+
+if(ACCOUNTCTRL_RUN_DATA)
+    set(_run_args --data "${ACCOUNTCTRL_RUN_DATA}")
+    set(_run_comment "Running AccountCtrl with ${ACCOUNTCTRL_RUN_DATA}")
+else()
+    set(_run_args)
+    set(_run_comment "Running AccountCtrl with the DataFile from its settings")
+endif()
+
 add_custom_target(run
-    COMMAND AccountCtrl
+    COMMAND AccountCtrl ${_run_args}
     DEPENDS AccountCtrl
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     USES_TERMINAL
-    COMMENT "Running AccountCtrl in ${PROJECT_SOURCE_DIR}")
+    COMMENT "${_run_comment}")

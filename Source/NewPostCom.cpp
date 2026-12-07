@@ -45,11 +45,20 @@ NewPostCom::NewPostCom(DataBase::AccountType accType)
 	accCombo->setSelectedId(1);
     accCombo->setWantsKeyboardFocus(true);
 
+    valEditor->addKeyListener(this);
+    descEditor->addKeyListener(this);
+    userEditor->addKeyListener(this);
+    accCombo->addKeyListener(this);
+
 	setVisible(true);
 	setAlwaysOnTop(true);
 }
 
 NewPostCom::~NewPostCom() {
+	  valEditor->removeKeyListener(this);
+	  descEditor->removeKeyListener(this);
+	  userEditor->removeKeyListener(this);
+	  accCombo->removeKeyListener(this);
 	  deleteAndZero(valEditor);
 	  deleteAndZero(descEditor);
 	  deleteAndZero(accCombo);
@@ -103,6 +112,21 @@ int NewPostCom::getVal()
 	return valEditor->getVal();
 }
 
+String NewPostCom::getUser() const { return userEditor->getText(); }
+String NewPostCom::getDesc() const { return descEditor->getText(); }
+void NewPostCom::setUser(const String& user) { userEditor->setText(user, false); }
+void NewPostCom::setDesc(const String& desc) { descEditor->setText(desc, false); }
+
+void NewPostCom::focusVal()
+{
+	valEditor->grabKeyboardFocus();
+}
+
+void NewPostCom::focusAccount()
+{
+	accCombo->grabKeyboardFocus();
+}
+
 bool NewPostCom::doPost(dateObj& date, unsigned int transId)
 {
 	DataBase& db = SingletonDataBase::Instance();
@@ -131,7 +155,10 @@ void NewPostCom::comboBoxChanged (ComboBox* comboBoxThatHasChanged)
 // ==============================================================
 // TextEditorListener
 void NewPostCom::textEditorTextChanged(TextEditor &editor){
-	DBG("In textEditorTextChanged");
+	if (&editor == valEditor && newPostComListener != 0)
+	{
+		newPostComListener->valEdited(this);
+	}
 }
 void NewPostCom::textEditorReturnKeyPressed(TextEditor &editor){
 	DBG("In textEditorReturnKeyPressed");
@@ -158,4 +185,23 @@ void NewPostCom::textEditorFocusLost(TextEditor &editor)
 	}
 }
 
+// ==============================================================
+// KeyListener
+bool NewPostCom::keyPressed(const KeyPress& key, Component* /*originatingComponent*/)
+{
+	if (newPostComListener == 0 || ! key.getModifiers().isCtrlDown())
+		return false;
 
+	const int code = key.getKeyCode();
+	if (code == '+' || code == '=' || code == KeyPress::numberPadAdd)
+	{
+		newPostComListener->addRowRequested(this);
+		return true;
+	}
+	if (code == '-' || code == KeyPress::numberPadSubtract)
+	{
+		newPostComListener->removeRowRequested(this);
+		return true;
+	}
+	return false;
+}

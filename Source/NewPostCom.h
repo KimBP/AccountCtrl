@@ -24,12 +24,19 @@ public:
 	NewPostComListener(){};
 	virtual ~NewPostComListener(){};
 
+	// The amount was committed (focus left the amount field)
 	virtual void valChanged(NewPostCom* newPostCom, int val) = 0;
+	// The amount text changed, e.g. while typing
+	virtual void valEdited(NewPostCom* /*newPostCom*/) {}
+	// Ctrl++ / Ctrl+- pressed in the row
+	virtual void addRowRequested(NewPostCom* /*newPostCom*/) {}
+	virtual void removeRowRequested(NewPostCom* /*newPostCom*/) {}
 };
 // =========================================================
 class NewPostCom :  public Component,
 					public ComboBoxListener,
-					public TextEditorListener
+					public TextEditorListener,
+					public KeyListener
 {
 
 private:
@@ -56,6 +63,13 @@ public:
     void setVal(int val);
     void addListener(NewPostComListener *listener);
 
+    String getUser() const;
+    String getDesc() const;
+    void setUser(const String& user);
+    void setDesc(const String& desc);
+    void focusVal(); // Put the keyboard focus in the amount field
+    void focusAccount(); // Put the keyboard focus on the account selection
+
 	// ==============================================================
 	// ComboBoxListener
 	void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
@@ -69,6 +83,11 @@ public:
 	void textEditorReturnKeyPressed(TextEditor &editor);
 	void textEditorEscapeKeyPressed(TextEditor &editor);
 	void textEditorFocusLost(TextEditor &editor);
+
+	// ==============================================================
+	// KeyListener (on the child editors): Ctrl + '+' adds a row, Ctrl +'-' removes current row
+	using Component::keyPressed;
+	bool keyPressed(const KeyPress& key, Component* originatingComponent);
 };
 
 #endif /* NEWPOSTCOM_H_ */

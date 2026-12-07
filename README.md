@@ -48,28 +48,50 @@ The program is written to `build/AccountCtrl`.
 
 ### 3. Run
 
-The app reads and writes its files **relative to the current directory**:
+The app uses these files:
 
-| File               | Contents                                                            |
-|--------------------|---------------------------------------------------------------------|
-| `data.yml`         | Accounts and posts (name can be changed with `DataFile` in the settings file) |
-| `res/.accCtrl.res` | Window sizes, data file name and language file. The `res/` folder must exist. |
-| `res/dk-trans`     | Danish translation. Enable it with `Language: ./res/dk-trans` in the settings file (keep the `./`, or use an absolute path, otherwise Debug builds hit a JUCE assertion). |
+| File | Contents |
+|------|----------|
+| `~/.config/AccountCtrl/accCtrl.res` | Settings: window sizes, data file name (`DataFile`) and language file (`Language`). Uses `$XDG_CONFIG_HOME` instead of `~/.config` if that is set. Created on first exit. |
+| `data.yml` | Accounts and posts. The name comes from `DataFile` in the settings, default `data.yml`. A relative name is looked up in the **current directory**. |
+| `res/dk-trans` | Danish translation. Enable it with `Language: ./res/dk-trans` in the settings file (keep the `./`, or use an absolute path, otherwise Debug builds hit a JUCE assertion). |
 
-Run it from the repository root, either directly:
+Older versions kept the settings in `res/.accCtrl.res` in the current
+directory. If the new settings file doesn't exist yet, that file is read once
+and copied to the new location. The old file is left alone.
 
-```sh
-./build/AccountCtrl
-```
-
-or through CMake, which builds it first if needed:
+Run it directly:
 
 ```sh
-cmake --build build --target run
+./build/AccountCtrl                         # DataFile from the settings
+./build/AccountCtrl --data data.yml.test    # another data file, for this run only
 ```
 
-`data.yml` and `res/.accCtrl.res` hold personal data and per-user settings, so
-they are listed in `.gitignore` and never committed.
+`--data <file>` (or `--data=<file>`) uses another data file for one run, for
+example to test without touching your real data. A relative path is taken from
+the current directory. The file is not stored in the settings, and the window
+title shows which file is open. If the file doesn't exist, the app starts with
+an empty database and creates the file when you save.
+
+Or run it through CMake, which builds it first if needed:
+
+```sh
+cmake --build build --target run            # or: cmake --build build -t run
+```
+
+This starts the app from the repository root with `data.yml` in the repository
+root, passed as `--data`, so it doesn't depend on `DataFile` in your settings.
+To use another file, or to use `DataFile` from the settings (empty value), set
+`ACCOUNTCTRL_RUN_DATA` for that build folder:
+
+```sh
+cmake -S . -B build -DACCOUNTCTRL_RUN_DATA="$PWD/data.yml.test"   # a test file
+cmake -S . -B build -DACCOUNTCTRL_RUN_DATA=                       # DataFile from the settings
+cmake -S . -B build -UACCOUNTCTRL_RUN_DATA                        # back to the default
+```
+
+`data.yml` holds personal data, so it is listed in `.gitignore` and never
+committed.
 
 ### Clean build
 
@@ -206,7 +228,7 @@ uncommitted changes.
 | `yaml-cpp-0.2.5/`  | yaml-cpp 0.2.5, unmodified upstream source. |
 | `cmake/JUCE.cmake` | Fetching, checking out and verifying JUCE, and building it as a library. |
 | `juce/`            | JUCE clone managed by CMake (not part of this repository). |
-| `res/`             | Translation file; the app also stores its settings here. |
+| `res/`             | Danish translation file. |
 | `doc/`             | Old notes: bugs and feature backlog in `features.txt`. |
 
 ## History
