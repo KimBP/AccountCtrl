@@ -44,6 +44,12 @@ public:
 	virtual ~Account();
 
 	void addPost(Post *post);
+	// Takes the post out of the account without deleting it
+	Post* releasePost(Post *post);
+	// Takes the post out of the account and deletes it
+	void deletePost(Post *post);
+	// Sets an active post's value, keeping the account's end value right
+	void setPostValue(Post *post, int val);
 	const int endValGet() const;
 	const int startValGet() const;
 

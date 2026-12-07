@@ -52,6 +52,12 @@ public:
 	// Posts every row with an amount and an account. Returns how many were posted.
 	int doPost(dateObj& date, unsigned int transId);
 
+	// Editing an existing transaction: one row per post
+	void loadPosts(const Array<Post*>& posts);
+	// Adds an edit per row, and a deleting edit per loaded post whose row
+	// was removed
+	void collectEdits(Array<DataBase::PostEdit>& edits) const;
+
 	int getIdealHeight() const;
 
 	// ==============================================================
@@ -94,6 +100,7 @@ private:
 	OwnedArray<TextButton> removeButtons; // One per row, same index
 	Array<NewPostCom*> pendingRemoval;    // Removed asynchronously: the request
 	                                      // may come from inside the row itself
+	Array<Post*> removedPosts;            // Loaded posts whose rows were removed
 
 	PostSection(const PostSection&);
 	PostSection& operator=(const PostSection&);

@@ -22,7 +22,8 @@ class MainComponent  : public Component,
                        public ComboBoxListener,
                        public MenuBarModel,
                        public ApplicationCommandTarget,
-                       public AccountOverviewListener
+                       public AccountOverviewListener,
+                       public DataBase::Listener
 {
 public:
     //==============================================================================
@@ -132,6 +133,10 @@ private:
 	// ==============================================================
 	// AccountOverviewListener
     void rowSelected(AccountOverview* accOverview, int row);
+
+    // ==============================================================================
+    // DataBase::Listener
+    void postsChanged();
 
 
 };

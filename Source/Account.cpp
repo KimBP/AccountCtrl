@@ -41,6 +41,31 @@ void Account::addPost(Post *post) {
 	polluted_ = true;
 }
 
+Post* Account::releasePost(Post *post)
+{
+	if (! postArr.contains(post))
+	{
+		return 0;
+	}
+	postArr.removeObject(post, false);
+	endVal -= post->getValue();
+	post->setAccount(0);
+	polluted_ = true;
+	return post;
+}
+
+void Account::deletePost(Post *post)
+{
+	delete releasePost(post);
+}
+
+void Account::setPostValue(Post *post, int val)
+{
+	jassert(postArr.contains(post));
+	endVal += val - post->getValue();
+	post->setValue(val);
+	polluted_ = true;
+}
 
 void Account::checkPost(Post *post) {
 	post->check();

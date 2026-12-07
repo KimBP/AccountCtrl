@@ -8,6 +8,7 @@
 #include "AccountView.h"
 #include "Valeur.h"
 #include "TransactionView.h"
+#include "NewPostDialog.h"
 
 AccountView::AccountView(Account *account,bool viewChecked, bool viewCheck, bool allowCheck)
 : account(account)
@@ -25,8 +26,6 @@ AccountView::AccountView(Account *account,bool viewChecked, bool viewCheck, bool
 
 		if (allowCheck_)  {viewCheck_ = true; }
 
-		startVal = account->startValGet();
-
 		table->setColour(ListBox::outlineColourId, Colours::grey);
 		table->setOutlineThickness(1);
 
@@ -42,38 +41,61 @@ AccountView::AccountView(Account *account,bool viewChecked, bool viewCheck, bool
 			table->getHeader().addColumn(TRANS("Checked"), COL_CHECK, 40,40,-1, colProperty);
 		}
 
-		if (!viewChecked_)
-		{
-			for(int i=0; i< account->size(); i++)
-			{
-				Post* post = account->postGet(i);
-				if(post->isChecked())
-				{
-					startVal += post->getValue();
-				}
-				else
-				{
-					postHolderArr.add(new PostHolder(post));
-				}
-			}
-		}
-		else // Show all
-		{
-			for(int i=0; i< account->size(); i++)
-			{
-				Post* post = account->postGet(i);
-				postHolderArr.add(new PostHolder(post));
-			}
-		}
-
-		updateBalance();
+		loadPosts();
 		table->autoSizeAllColumns();
+		SingletonDataBase::Instance().addListener(this);
 	}
 }
 
 AccountView::~AccountView()
 {
+	SingletonDataBase::Instance().removeListener(this);
 	deleteAndZero(table);
+}
+
+void AccountView::loadPosts()
+{
+	postHolderArr.clear();
+	startVal = account->startValGet();
+	if (!viewChecked_)
+	{
+		for(int i=0; i< account->size(); i++)
+		{
+			Post* post = account->postGet(i);
+			if(post->isChecked())
+			{
+				startVal += post->getValue();
+			}
+			else
+			{
+				postHolderArr.add(new PostHolder(post));
+			}
+		}
+	}
+	else // Show all
+	{
+		for(int i=0; i< account->size(); i++)
+		{
+			Post* post = account->postGet(i);
+			postHolderArr.add(new PostHolder(post));
+		}
+	}
+
+	// Keep the order the user sorted by
+	const int sortColumn = table->getHeader().getSortColumnId();
+	if (sortColumn != 0)
+	{
+		PostComparator comparator(sortColumn, table->getHeader().isSortedForwards());
+		postHolderArr.sort(comparator);
+	}
+	updateBalance();
+}
+
+void AccountView::postsChanged()
+{
+	loadPosts();
+	table->updateContent();
+	table->repaint();
 }
 
 void AccountView::updateBalance()
@@ -287,6 +309,7 @@ void AccountView::cellClicked(int row, int colId, const MouseEvent& e)
 
 	enum {
 		LIST_TRANSACTION=1,
+		EDIT_TRANSACTION,
 	};
 	// Row 0 is the primo balance line - there is no post, so no transaction to list
 	if (e.mods.isRightButtonDown() && row > 0)
@@ -295,7 +318,11 @@ void AccountView::cellClicked(int row, int colId, const MouseEvent& e)
 		PopupMenu m;
 //		Account* acc = db.accountGet(accType, row);
 
+		const unsigned int transId = postHolderArr[row-1]->post->getTransId();
 		m.addItem(LIST_TRANSACTION, TRANS("List transaction"));
+		// Only while no post of it is checked or removed, and it balances
+		m.addItem(EDIT_TRANSACTION, TRANS("Edit transaction"),
+		          SingletonDataBase::Instance().isTransactionEditable(transId));
 		switch (m.showAt(Rectangle<int>  (e.getMouseDownScreenX(),e.getMouseDownScreenY(),0,0)))
 		{
 		case LIST_TRANSACTION:
@@ -308,6 +335,13 @@ void AccountView::cellClicked(int row, int colId, const MouseEvent& e)
 			delete transactionView;
 
 //			bool res = AlertWindow::showOkCancelBox(AlertWindow::WarningIcon, TRANS("Removing checked posts"),infoText);
+			break;
+		}
+		case EDIT_TRANSACTION:
+		{
+			NewPostDialog* dlg = new NewPostDialog(transId);
+			DialogWindow::showModalDialog(TRANS("Edit transaction") + ": " + String(transId), dlg, this, Colour (0xffc1d0ff), true);
+			delete dlg;   // On 'Save' the database has told every view to reload
 			break;
 		}
 //		case LIST_ALL:

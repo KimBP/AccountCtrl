@@ -99,6 +99,7 @@ void PostSection::addRow()
 void PostSection::reset()
 {
 	pendingRemoval.clear();
+	removedPosts.clear();
 	while (rows.size() > minRows)
 	{
 		removeButtons.removeLast(1, true);
@@ -122,6 +123,36 @@ int PostSection::doPost(dateObj& date, unsigned int transId)
 		}
 	}
 	return posted;
+}
+
+void PostSection::loadPosts(const Array<Post*>& posts)
+{
+	for (int i = 0; i < posts.size(); i++)
+	{
+		if (i >= rows.size())
+		{
+			appendRow(0, String::empty, String::empty);
+		}
+		rows[i]->loadPost(posts[i]);
+	}
+	layoutChanged();
+}
+
+void PostSection::collectEdits(Array<DataBase::PostEdit>& edits) const
+{
+	for (int i = 0; i < removedPosts.size(); i++)
+	{
+		DataBase::PostEdit edit;
+		edit.accType = accType;
+		edit.post    = removedPosts[i];
+		edit.account = 0;   // Deletes it
+		edit.value   = 0;
+		edits.add(edit);
+	}
+	for (int i = 0; i < rows.size(); i++)
+	{
+		edits.add(rows[i]->getEdit());
+	}
 }
 
 int PostSection::getIdealHeight() const
@@ -232,6 +263,10 @@ void PostSection::handleAsyncUpdate()
 		const int index = rows.indexOf(pendingRemoval[i]);
 		if (index >= 0)
 		{
+			if (rows[index]->getOrigPost() != 0)
+			{
+				removedPosts.add(rows[index]->getOrigPost());
+			}
 			removeButtons.remove(index, true);
 			rows.remove(index, true);
 			focusIndex = index - 1;
