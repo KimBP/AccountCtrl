@@ -10,10 +10,12 @@
 
 //#include "includes.h"
 #include "Account.h"
+#include "DataBase.h"
 
 class AccountView : public Component,
 					public TableListBoxModel,
-					public ButtonListener
+					public ButtonListener,
+					public DataBase::Listener
 {
 private:
 	enum {
@@ -166,7 +168,12 @@ public:
 	void paint(Graphics &g);
 	void resized();
 
+	// ==============================================================================
+	// DataBase::Listener
+	void postsChanged();
+
 private:
+	void loadPosts();   // (Re)builds postHolderArr and startVal from the account
 	bool allChecked() const;
 	void checkAll(bool check);
 

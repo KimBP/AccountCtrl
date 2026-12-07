@@ -42,38 +42,61 @@ AccountView::AccountView(Account *account,bool viewChecked, bool viewCheck, bool
 			table->getHeader().addColumn(TRANS("Checked"), COL_CHECK, 40,40,-1, colProperty);
 		}
 
-		if (!viewChecked_)
-		{
-			for(int i=0; i< account->size(); i++)
-			{
-				Post* post = account->postGet(i);
-				if(post->isChecked())
-				{
-					startVal += post->getValue();
-				}
-				else
-				{
-					postHolderArr.add(new PostHolder(post));
-				}
-			}
-		}
-		else // Show all
-		{
-			for(int i=0; i< account->size(); i++)
-			{
-				Post* post = account->postGet(i);
-				postHolderArr.add(new PostHolder(post));
-			}
-		}
-
-		updateBalance();
+		loadPosts();
 		table->autoSizeAllColumns();
+		SingletonDataBase::Instance().addListener(this);
 	}
 }
 
 AccountView::~AccountView()
 {
+	SingletonDataBase::Instance().removeListener(this);
 	deleteAndZero(table);
+}
+
+void AccountView::loadPosts()
+{
+	postHolderArr.clear();
+	startVal = account->startValGet();
+	if (!viewChecked_)
+	{
+		for(int i=0; i< account->size(); i++)
+		{
+			Post* post = account->postGet(i);
+			if(post->isChecked())
+			{
+				startVal += post->getValue();
+			}
+			else
+			{
+				postHolderArr.add(new PostHolder(post));
+			}
+		}
+	}
+	else // Show all
+	{
+		for(int i=0; i< account->size(); i++)
+		{
+			Post* post = account->postGet(i);
+			postHolderArr.add(new PostHolder(post));
+		}
+	}
+
+	// Keep the order the user sorted by
+	const int sortColumn = table->getHeader().getSortColumnId();
+	if (sortColumn != 0)
+	{
+		PostComparator comparator(sortColumn, table->getHeader().isSortedForwards());
+		postHolderArr.sort(comparator);
+	}
+	updateBalance();
+}
+
+void AccountView::postsChanged()
+{
+	loadPosts();
+	table->updateContent();
+	table->repaint();
 }
 
 void AccountView::updateBalance()
