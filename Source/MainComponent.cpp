@@ -347,11 +347,13 @@ bool MainComponent::perform(const InvocationInfo& info)
     	String about;
     	JUCEApplication *app = JUCEApplication::getInstance();
     	about = app->getApplicationName() + " version "+app->getApplicationVersion();
+        about += "\n";
+        about += TRANS("Data version") + " " + DataBase::fileVersion();
     	about += "\n\n";
     	about += TRANS("Powered by JUCE\n\n");
     	about += TRANS("Not for commercial use");
     	about += "\n\n";
-    	about += TRANS("Copyright 2010 - Kim Boendergaard");
+        about += TRANS(CharPointer_UTF8("Copyright 2010..2026 - Kim B\xc3\xb8ndergaard"));
     	AlertWindow::showMessageBox (AlertWindow::InfoIcon, TRANS("About Account Control"),about,"OK");
         break;
     }
