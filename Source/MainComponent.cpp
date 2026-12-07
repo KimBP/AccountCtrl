@@ -274,8 +274,7 @@ bool MainComponent::perform(const InvocationInfo& info)
         break;
     case showSave:
     {
-    	JUCEApplication *app = JUCEApplication::getInstance();
-    	SingletonDataBase::Instance().save(app->getApplicationVersion());
+        SingletonDataBase::Instance().save();
     	//AlertWindow::showMessageBox (AlertWindow::NoIcon, T("Not yet supported"),T("To come later"),T("OK"));
         break;
     }
