@@ -437,7 +437,7 @@ void DataBase::purgeRemoved()
 	}
 }
 
-bool DataBase::save(String version)
+bool DataBase::save()
 {
 	purgeRemoved();
 
@@ -448,7 +448,7 @@ bool DataBase::save(String version)
 	out << YAML::Key << "Type";
 	out << YAML::Value << "Configurations";
 		out << YAML::Key << "Version";
-		out << YAML::Value << version.toUTF8();
+		out << YAML::Value << fileVersion().toUTF8();
 
 		out << YAML::Key << "TransactionId";
 		out << YAML::Value << transactionId;
