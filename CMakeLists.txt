@@ -59,6 +59,19 @@ add_executable(AccountCtrl
 
 target_link_libraries(AccountCtrl PRIVATE juce yaml-cpp)
 
+# The version shown in the app comes from git (see cmake/GitVersion.cmake).
+# Checked on every build, so a new tag or uncommitted changes show up at once.
+set(ACCOUNTCTRL_VERSION_HEADER "${PROJECT_BINARY_DIR}/generated/AccountCtrlVersion.h")
+add_custom_target(accountctrl_version
+    COMMAND "${CMAKE_COMMAND}"
+            -DSOURCE_DIR=${PROJECT_SOURCE_DIR}
+            -DOUTPUT=${ACCOUNTCTRL_VERSION_HEADER}
+            -P "${PROJECT_SOURCE_DIR}/cmake/GitVersion.cmake"
+    BYPRODUCTS "${ACCOUNTCTRL_VERSION_HEADER}"
+    COMMENT "Reading the AccountCtrl version from git")
+add_dependencies(AccountCtrl accountctrl_version)
+target_include_directories(AccountCtrl PRIVATE "${PROJECT_BINARY_DIR}/generated")
+
 # `cmake --build build --target run` builds and starts the app from the
 # repository root with the data file below (passed as --data, so the DataFile
 # in the user's settings is not used). Set it to an empty string to use the

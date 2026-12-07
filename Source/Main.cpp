@@ -15,6 +15,7 @@
 #include "DataBase.h"
 #include "MainWindow.h"
 #include "Options.h"
+#include "AccountCtrlVersion.h"   // Generated from git by the build
 
 //==============================================================================
 /** This is the application object that is started up when Juce starts. It handles
@@ -126,7 +127,7 @@ public:
 											TRANS("Cancel"));
             if (choice == 0)
                 return; // Cancel: keep running
-            if (choice == 1 && ! db.save(getApplicationVersion()))
+            if (choice == 1 && ! db.save())
     		{
                 AlertWindow::showMessageBox(AlertWindow::WarningIcon,
                                             TRANS("Save failed"),
@@ -138,7 +139,7 @@ public:
     	Options& options = SingletonOptions::Instance();
     	if (options.isDataChanged())
     	{
-    		options.save(getApplicationMajor()*100 + getApplicationMinor());
+            options.save(DataBase::fileVersionMajor*100 + DataBase::fileVersionMinor);
     	}
    		JUCEApplication::getInstance()->quit();
 
@@ -150,25 +151,10 @@ public:
         return "Account Control";
     }
 
-private:
-    static int major;
-    static int minor;
-
-
-public:
-    const int getApplicationMajor()
-    {
-    	return major;
-    }
-
-    const int getApplicationMinor()
-    {
-    	return minor;
-    }
-
+    // The git tag, or what git describe gives between tags (see cmake/GitVersion.cmake)
     const String getApplicationVersion()
     {
-        return String(major*100) + "." + String(minor);
+        return ACCOUNTCTRL_VERSION;
     }
 
     bool moreThanOneInstanceAllowed()
@@ -180,9 +166,6 @@ public:
     {
     }
 };
-
-int AccountCtrlApplication::major = 0;
-int AccountCtrlApplication::minor = 51;  // 0.51: removed posts kept per account under 'Removed'
 
 //==============================================================================
 // This macro creates the application's main() function..

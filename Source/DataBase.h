@@ -83,7 +83,12 @@ public:
 	bool accountDelete(AccountType accType, String accountName);
 
 	bool load(); // Load database from file
-	bool save(String version); // Save database to file
+	// Version of the data file format, written as its 'Version'
+	static const int fileVersionMajor = 0;
+	static const int fileVersionMinor = 51;  // 0.51: removed posts kept per account under 'Removed'
+	static String fileVersion() { return String(fileVersionMajor*100) + "." + String(fileVersionMinor); }
+
+	bool save(); // Save database to file
 	void purgeRemoved();       // Drop removed posts of fully removed transactions (done by save)
 
 	Account* accountGet(AccountType accType, int index) const;
