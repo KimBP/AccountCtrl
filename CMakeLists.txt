@@ -51,6 +51,7 @@ add_executable(AccountCtrl
     Source/NewPostDialog.cpp
     Source/Options.cpp
     Source/Post.cpp
+    Source/PostSection.cpp
     Source/PostView.cpp
     Source/RenameAccountDialog.cpp
     Source/TransactionView.cpp

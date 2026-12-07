@@ -1,5 +1,5 @@
 /*
- * NewPostCom.h
+ * NewPostDialog.h
  *
  *  Created on: 29/10/2010
  *      Author: kbp
@@ -9,57 +9,55 @@
 #define NEWPOSTDIALOG_H_
 
 #include "includes.h"
-#include "NewPostCom.h"
+#include "PostSection.h"
 #include "DateComp.h"
 
 
 class NewPostDialog :  public Component
 					  ,public ButtonListener
-					  ,public NewPostComListener
-					  //,public KeyListener
+					  ,public PostSectionListener
 {
 
 private:
 	// Locally owned objects
-	TextButton* addButton;
-	TextButton* endButton;
-	NewPostCom* realPost;
-	NewPostCom* virtPost;
-	DateComp*   dateComp;
+	TextButton*  addButton;
+	TextButton*  endButton;
+	PostSection* realSection;
+	PostSection* virtSection;
+	Label*       balanceLabel;
+	DateComp*    dateComp;
 
-	bool		firstTimeRealValChanged;
-	bool 		focusGiven;
-	bool        tabKeyPressed;
-	bool        shiftKeyPressed;
+	// Real total the single virtual row was last set to. While the virtual
+	// row still holds this value it follows the real side automatically.
+	int          mirroredRealTotal;
+	bool 		 focusGiven;
+
+	static const int dialogWidth = 800;
+	static const int buttonWidth = 80;
+	static const int buttonHeight = 30;
+	static const int boundary = 10;
+
+	int  getIdealHeight() const;
+	void updateBalance();
 
 public:
 	NewPostDialog();
 	virtual ~NewPostDialog();
 
-
-    void focusBackwards();
-
 	// ==============================================================
 	// Component
-	void focusGained(FocusChangeType cause);
     void paint (Graphics& g);
     void resized();
-    void visibilityChanged();
-    bool keyStateChanged (bool isKeyDown);
-    void modifierKeysChanged(const ModifierKeys& modifiers);
-
-	// ==============================================================
-	// ComboBoxListener
-	//void comboBoxChanged (ComboBox* comboBoxThatHasChanged);
 
 	// ==============================================================
 	// ButtonListener
     void buttonClicked (Button* buttonThatWasClicked);
 
 	// ==============================================================
-	// NewPostComListener
-    void valChanged (NewPostCom* newPostCom, int val);
-
+	// PostSectionListener
+    void newRowDefaults(PostSection* section, int& val, String& user, String& desc);
+    void sectionChanged(PostSection* section);
+    void sectionResized(PostSection* section);
 };
 
 #endif /* NEWPOSTDIALOG_H_ */
