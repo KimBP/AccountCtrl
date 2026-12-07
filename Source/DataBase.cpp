@@ -171,6 +171,75 @@ const Post* DataBase::FindPost(AccountType accType, int transId, const Post* pre
 	return 0;
 }
 
+void DataBase::transactionPosts(AccountType accType, unsigned int transId, Array<Post*>& posts) const
+{
+	for (int i = 0; i < size(accType); i++)
+	{
+		Account* acc = accountGet(accType, i);
+		for (int p = 0; p < acc->size(); p++)
+		{
+			if (acc->postGet(p)->getTransId() == transId)
+			{
+				posts.add(acc->postGet(p));
+			}
+		}
+	}
+}
+
+bool DataBase::isTransactionOpen(unsigned int transId) const
+{
+	if (transId == 0)
+	{
+		return false;
+	}
+	const AccountType types[] = { RealAccount, VirtualAccount };
+	bool found = false;
+	for (AccountType accType : types)
+	{
+		// Closed accounts too: their posts are all removed, so they make the
+		// transaction closed
+		for (int i = 0; i < allAccountsSize(accType); i++)
+		{
+			Account* acc = allAccountsGet(accType, i);
+			for (int p = 0; p < acc->size(); p++)
+			{
+				const Post* post = acc->postGet(p);
+				if (post->getTransId() == transId)
+				{
+					if (post->isChecked())
+					{
+						return false;
+					}
+					found = true;
+				}
+			}
+			for (int p = 0; p < acc->removedSize(); p++)
+			{
+				if (acc->removedGet(p)->getTransId() == transId)
+				{
+					return false;
+				}
+			}
+		}
+	}
+	return found;
+}
+
+bool DataBase::isTransactionEditable(unsigned int transId) const
+{
+	if (! isTransactionOpen(transId))
+	{
+		return false;
+	}
+	Array<Post*> realPosts, virtPosts;
+	transactionPosts(RealAccount, transId, realPosts);
+	transactionPosts(VirtualAccount, transId, virtPosts);
+	int diff = 0;
+	for (int i = 0; i < realPosts.size(); i++) diff += realPosts[i]->getValue();
+	for (int i = 0; i < virtPosts.size(); i++) diff -= virtPosts[i]->getValue();
+	return diff == 0;
+}
+
 bool DataBase::load()
 {
     std::ifstream fin(dataFile.toUTF8());

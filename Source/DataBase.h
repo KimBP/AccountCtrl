@@ -75,6 +75,14 @@ public:
 
 	const Post* FindPost(AccountType accType, int transId, const Post* prevPost = 0);
 
+	// The active posts of a transaction in accounts of one type
+	void transactionPosts(AccountType accType, unsigned int transId, Array<Post*>& posts) const;
+	// A transaction can be edited while all its posts are open:
+	// neither checked nor removed. Id 0 (posts from before ids) never is.
+	bool isTransactionOpen(unsigned int transId) const;
+	// Open, and its real and virtual posts add up to the same amount
+	bool isTransactionEditable(unsigned int transId) const;
+
 private:
 	Account *getByName(OwnedArray<Account> &accArr,String accountName) const;
 
