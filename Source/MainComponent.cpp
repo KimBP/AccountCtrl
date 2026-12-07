@@ -44,10 +44,12 @@ MainComponent::MainComponent (MainWindow* mainWindow)
     unboundGroupMbr->setVal(db.accountGroupBalance(DataBase::RealAccount)-db.accountGroupBalance(DataBase::VirtualAccount));
 
     setSize(40,40); // To be controlled by owner but reserce space for e.g. menubar
+    db.addListener(this);
 }
 
 MainComponent::~MainComponent()
 {
+    SingletonDataBase::Instance().removeListener(this);
     deleteAndZero (comboAccountMbr);
     deleteAndZero (accountViewMbr);
     deleteAndZero (accountOverviewMbr);
@@ -454,4 +456,15 @@ void MainComponent::rowSelected(AccountOverview* accOverview, int row)
 		updateComboAccount(row + SingletonDataBase::Instance().size(DataBase::RealAccount));
 		// Update combo
 	}
+}
+
+void MainComponent::postsChanged()
+{
+	// The account view reloads itself; balances need updating here.
+	// Not update(): it would delete the account view, which may be the
+	// one whose menu edited the posts.
+	accountOverviewMbr->update();
+	virtAccountOverviewMbr->update();
+	DataBase& db = SingletonDataBase::Instance();
+	unboundGroupMbr->setVal(db.accountGroupBalance(DataBase::RealAccount)-db.accountGroupBalance(DataBase::VirtualAccount));
 }
